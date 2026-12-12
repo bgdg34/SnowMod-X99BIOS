@@ -42,6 +42,9 @@ jobs:
           PY
 
             (cd "$stage" && zip -9 "/tmp/${zip_name}" *)
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" --title "$tag (SnowMod-X99BIOS v5.1)" --notes-file "$dir/README.md" --target "${GITHUB_SHA}"
+            fi
             gh release upload "$tag" "/tmp/${zip_name}" "$dir"/*.ROM "$dir"/*_8M.bin --clobber
           }
 
