@@ -28,6 +28,12 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
   - **[HUANANZHI X99-AD3](Huananzhi-X99-AD3/README_EN.md)** (修理锅的钢: 10-phase booted into Win11, GPU-limited ReBAR) & [X99-TF V3.0](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) (DPP8425: all features normal except 40HX mining card without ReBAR).
 - **Synced `FM25W128` and extra 16MB SPI flash entries across 13 `fparts.txt` files**: Updated the 13 board directories that previously omitted `FM25W128, 0xA12818, 0x8000000, 0x1000, 0x20, 64, 0` (including `Jingyue-X99M-GAMING-D3-ARGB`, `Koenao-X99-D3M4`, `Huananzhi-X99-TF-V3.0`, `Huananzhi-X99-AD3`, etc.) to prevent FPT `Error 103`.
 
+### 🔧 `Angxun-X99M-DM3-V3.2` (H81 Chipset): Restore Stock `PpmInitialize`, Add Single-Variable `diag/` Build & Fix Flash Notice
+- **Restored unmodified stock `PpmInitialize (3FFCAE95)` (aligned with `X99-QD4` H81 / `Koenao-X99D4M4`)**: Following a reboot black-screen report on this H81 board, added [`Angxun-X99M-DM3-V3.2`](Angxun-X99M-DM3-V3.2/README_EN.md) to `ORIG_PPM_BOARDS`, reverting `PpmInitialize` to the byte-identical stock `bak/X9DM3008.bin` module while retaining `A134C001` v5.1, `A134S3Pei`, native ReBAR, unlocked OC menus, and bilingual SimSun bitmap localization. Bumped `SnowModBrandDxe` to **`SnowMod-AXDM311-v5.1`** (`12/13/2026`).
+- **Added single-variable no-`A134S3Pei` comparison images (`diag/`)**: Generated [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](Angxun-X99M-DM3-V3.2/diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM) / `_8M.bin` directly from `AXDM3ZH_DEF` (removing ONLY `A134S3Pei` from `FV[2]`, byte-identical everywhere else) for **SPI programmer** A/B isolation if needed.
+- **Fixed flash script notice & synced docs**: Fixed the leftover `HUANANZHI X99-QD4` string on line 45 of `FLASH_WINDOWS_AXDM3_BIOS_ONLY.bat`, and synced `common/boards.json`, `docs/CONVERGENCE_MATRIX.md`, and GitHub Release `X99M-DM3-V3.2`.
+- **Update advice**: Users with a working system do not need to re-flash; for black-screen / no-POST recovery, use an **SPI programmer** to write the full 16MB `AXDM3ZH_DEF.ROM` (or `AXDM3ZH.ROM` for UEFI GOP GPUs) and clear CMOS, then test `diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM` if still black-screen.
+
 ---
 
 ## 2026-12-12

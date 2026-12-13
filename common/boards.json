@@ -1266,7 +1266,7 @@
         "enabled": false
       },
       "ppm": {
-        "strategy": "patched_3site",
+        "strategy": "stock",
         "sig": "sigA"
       },
       "setup": {
@@ -1318,11 +1318,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-AXDM310-v5.1",
-        "brand_bios_date": "12/12/2026",
+        "brand_tag": "SnowMod-AXDM311-v5.1",
+        "brand_bios_date": "12/13/2026",
         "brand_sys_product": "X99M-DM3 V3.2 (SnowMod-X99BIOS)",
         "brand_bb_version": "V3.2 / SnowMod-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXDM310-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-AXDM311-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X9DM3008",
@@ -2753,7 +2753,6 @@
         "primary_8m": "TFZH_V3R_8M.bin",
         "def_8m": "TFZH_V3R_DEF_8M.bin",
         "all_8m": [
-          "BACKUP_INITIAL_BIOS_8M.BIN",
           "TFZH_V3R_8M.bin",
           "TFZH_V3R_DEF_8M.bin"
         ],

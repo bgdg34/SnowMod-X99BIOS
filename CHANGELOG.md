@@ -28,6 +28,12 @@
   - **[华南金牌 X99-AD3](Huananzhi-X99-AD3/README.md)**（修理锅的钢：十相供电版已进入 Win11，HD7850/P104 受显卡限制未开 ReBAR）及 [X99-TF V3.0](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)（DPP8425：40HX 矿卡外其余功能正常）。
 - **全仓补齐 13 个 `fparts.txt` 的 `FM25W128` 等 16MB 芯片定义**：向此前未包含 `FM25W128` 的 13 个主板目录 `fparts.txt`（含 `Jingyue-X99M-GAMING-D3-ARGB`、`Koenao-X99-D3M4`、`Huananzhi-X99-TF-V3.0`、`Huananzhi-X99-AD3` 等）统一补充 `FM25W128, 0xA12818, 0x8000000, 0x1000, 0x20, 64, 0` 等 16MB SPI 芯片条目，避免 FPT 刷写报 `Error 103`。
 
+### 🔧 昂迅 `Angxun-X99M-DM3-V3.2`（H81 芯片组）恢复原厂 `PpmInitialize`、新增单变量排查包与刷写提示修正
+- **恢复原厂未改动 `PpmInitialize (3FFCAE95)`（对齐 `X99-QD4` H81 / `Koenao-X99D4M4`）**：针对实机反馈刷后重启黑屏，将 [`Angxun-X99M-DM3-V3.2`](Angxun-X99M-DM3-V3.2/README.md) 加入 `ORIG_PPM_BOARDS` 白名单，移除 `PpmInitialize` 三点补丁并恢复与 `bak/X9DM3008.bin` 逐字节一致的原厂 `PpmInitialize`（保留 `A134C001` v5.1、`A134S3Pei`、原生 ReBAR、隐藏超频菜单解锁与双语字库），`SnowModBrandDxe` 递增至 **`SnowMod-AXDM311-v5.1`**（`12/13/2026`）。
+- **新增无 `A134S3Pei` 单变量对比排查镜像（`diag/`）**：基于 `AXDM3ZH_DEF` 生成 [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](Angxun-X99M-DM3-V3.2/diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM) / `_8M.bin`（仅移除 `FV[2]` 内的 `A134S3Pei`，其余区域与 `AXDM3ZH_DEF` 100% 一致），供已黑屏用户使用**编程器**二分定位问题。
+- **修正脚本与文档同步**：修正 `FLASH_WINDOWS_AXDM3_BIOS_ONLY.bat` 内第 45 行残留的 `HUANANZHI X99-QD4` 英文提示，同步更新 `common/boards.json`、`docs/CONVERGENCE_MATRIX.md` 与 GitHub Release `X99M-DM3-V3.2`。
+- **更新建议**：未遇到异常的用户无需重复折腾；若此前刷后重启黑屏，请使用**编程器**整片写入新版 `AXDM3ZH_DEF.ROM`（或 `AXDM3ZH.ROM`，现代 UEFI 显卡用）后断电清 CMOS，若仍异常再对比刷入 `diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`。
+
 ---
 
 ## 2026-12-12

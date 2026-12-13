@@ -641,6 +641,9 @@ def format_markdown(results: list[BoardAudit]) -> str:
     ppm_patched = sum(1 for r in results if r.ppm["patched"])
     ppm_orig_v5 = sum(1 for r in results if (not r.ppm["patched"]) and r.a134["gen"] != "Classic")
     ppm_bad_csum = sum(1 for r in results if r.ppm["patched"] and not r.ppm["csum_ok"])
+    ppm_orig_v5_boards = "、".join(
+        f"`{r.board}`" for r in sorted(results, key=lambda x: x.board) if (not r.ppm["patched"]) and r.a134["gen"] != "Classic"
+    )
     nvram_issues = [r for r in results if r.nvram["issues"]]
     container_errs = [r for r in results if r.container_errs]
 
@@ -648,7 +651,7 @@ def format_markdown(results: list[BoardAudit]) -> str:
         f"- **覆盖主板**：{total} 款（已验证 {verified} 款 / 未实机测试 {total - verified} 款）",
         f"- **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **{len(container_errs)}** 款（{total} 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）",
         f"- **`A134C001` 主线**：`v5` 主镜像 **{v5_primary}** 款 / 经典主镜像 **{total - v5_primary}** 款；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**{msr620_bug}** 款",
-        f"- **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **{ppm_patched}** 款（PE CheckSum 未更新：**{ppm_bad_csum}** 款）；保留原厂 `PpmInitialize` 的 `v5.1` 主镜像：**{ppm_orig_v5}** 款（`Huananzhi-X99-QD4`、`Koenao-X99D4M4`）",
+        f"- **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **{ppm_patched}** 款（PE CheckSum 未更新：**{ppm_bad_csum}** 款）；保留原厂 `PpmInitialize` 的 `v5.1` 主镜像：**{ppm_orig_v5}** 款（{ppm_orig_v5_boards}）",
         f"- **活跃 NVRAM 未同步风险**：检出 **{len(nvram_issues)}** 款主板存在活跃 `FV0/FV1` 或活跃 `Setup`/`IntelSetup` 尾节点与 `StdDefaults` 不一致",
         "",
         f"## 二、全 {total} 款主板逐项审计矩阵",
@@ -675,7 +678,7 @@ def format_markdown(results: list[BoardAudit]) -> str:
         "2. **活跃 NVRAM（`FV0/FV1` 与链表尾节点）全同步与归零恢复**",
         "   - 全部 45 款主板活跃 `FV0/FV1` 的 `StdDefaults` 与 `Setup`/`IntelSetup` 活跃尾节点均已全量恢复并对齐 `StdDefaults`（清除实机备份尾节点残留的旧机历史设置，0 字节差异），首刷即可按干净默认生效无需依赖清 CMOS。",
         "3. **`PpmInitialize` 与 PE CheckSum 统一收口**",
-        f"   - 全部 {ppm_patched} 款适用主板主镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 {ppm_orig_v5} 款特殊兼容性主板（`Huananzhi-X99-QD4`、`Koenao-X99D4M4`）保留原厂 `PpmInitialize` 搭配 `A134C001` v5.1。",
+        f"   - 全部 {ppm_patched} 款适用主板主镜像已统一应用 3 点补丁并重算 PE OptionalHeader `CheckSum`；仅 {ppm_orig_v5} 款特殊兼容性主板（{ppm_orig_v5_boards}）保留原厂 `PpmInitialize` 搭配 `A134C001` v5.1。",
         "4. **使用 `tools/SNOWMOD_DIAG.bat` 打通实机反馈闭环**",
         f"   - 玩家在 Windows 下以管理员运行 `tools/SNOWMOD_DIAG.bat` 即可免 UEFI Shell 读取 `*A134D`/`*Dig`/`*Log` 运行态变量、GPT/UEFI 与 `mcupdate` 旁路状态，用于加速完成剩余 {total - verified} 款未实机主板的验证。",
         "",
