@@ -48,8 +48,9 @@ G_PAD_LE = b"\xFF" * 16
 # All 45 boards unified on v5.1 (no Classic primary boards remain)
 CLASSIC_BOARDS: set[str] = set()
 
-# v5.1 boards that must retain unmodified stock PpmInitialize (e.g. QD4 12x lock / D4M4 reboot)
+# v5.1 boards that must retain unmodified stock PpmInitialize (e.g. QD4 12x lock / D4M4 reboot / DM3 H81 black screen)
 ORIG_PPM_BOARDS = {
+    "Angxun-X99M-DM3-V3.2",
     "Huananzhi-X99-QD4",
     "Koenao-X99D4M4",
 }

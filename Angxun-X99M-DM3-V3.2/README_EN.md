@@ -10,7 +10,7 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 ## ✨ What Does This Flash Bring?
 
 * **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Embeds a `SimSun 16px` bitmap font with 0 missing glyphs across the entire firmware.
-* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting**: No external EFI driver needed — built-in `A134C001` v5 engine (paired with the 3-site `PpmInitialize` safety patch to prevent power-limit and multiplier lockups) lets you adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`, `5 mV` steps) plus power limits and multipliers directly in BIOS, starting safely at `0 mV` by default. E5 v4 CPUs also work as drop-in replacements.
+* **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting**: No external EFI driver needed — built-in `A134C001` v5.1 engine (retaining unmodified stock `PpmInitialize` for H81 chipset boot/reboot stability, paired with `A134S3Pei` S3 resume restoration) lets you adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`, `5 mV` steps) plus power limits and multipliers directly in BIOS, starting safely at `0 mV` by default. E5 v4 CPUs also work as drop-in replacements.
 * **Factory Native ReBAR Out-of-the-Box (No External Tools)**: Retains the factory native `PciBus` ReBAR engine with `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) enabled and `CSM` disabled by default. Takes effect immediately after clearing CMOS — **no need to run `ReBarState.exe`**.
 * **Hidden Menus Unlocked + Out-of-the-Box Stability Tuning**: Unlocks `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) (alongside `内存时序与电压手动调节` / `Memory Timings & Voltage Override`). Pre-tunes C-States (Package C2 limit, C3/C6 disabled), disables PCIe ASPM/L1 power saving, and disables MemTest for fast boot, reducing the risk of idle freezes and GPU dropouts while undervolting.
 * **Win11 Anti-BSOD Microcode Toggle Included**: Bundled with a Microsoft-signed microcode bypass script, fully compatible with Windows 11 24H2 / 25H2.
@@ -53,7 +53,7 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 | `CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告` (`Package C State limit / C3 / C6 report`) | `C2 状态` / `禁用` / `禁用` (`C2 state` / `Disable` / `Disable`, default) | Prevents voltage-droop freezes during rapid light/heavy load transitions under heavy undervolting |
 
 > [!WARNING]
-> **Check before tuning voltage: `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative sign, pre-set in this firmware)!** Never switch it to `[+]` (the engine safely skips positive offsets); the `A134C001` v4 effective undervolt range is `5–110 mV` (`5 mV` steps).
+> **Check before tuning voltage: `偏移符号` (`Offset Prefix`) MUST be `[-]` (negative sign, pre-set in this firmware)!** Never switch it to `[+]` (the engine safely skips positive offsets); the `A134C001` v5.1 effective undervolt range is `5–110 mV` (`5 mV` steps).
 
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
@@ -67,8 +67,10 @@ Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` p
 
 ## ❓ FAQ & Rollback
 
-**Q: What if the screen stays black after flashing or an older GPU shows no display?**  
-A: The Sweet-Spot edition disables CSM by default (pure UEFI). If you use an older GPU or mining card without UEFI GOP support, re-flash **`[2]` Stock-Defaults Edition (`AXDM3ZH_DEF_8M.bin`)**, or temporarily install a GOP-capable GPU to enter BIOS and enable `CSM 兼容支持` (`CSM Support`).
+**Q: What if the screen stays black after flashing, POST hangs, or an older GPU shows no display?**  
+A: If the machine is black-screen / unable to boot into Windows, **do NOT** retry flashing from Windows — use an **SPI programmer** directly as follows:
+1. If you use an older GPU or mining card without UEFI GOP, flash the full 16MB **[`AXDM3ZH_DEF.ROM`](AXDM3ZH_DEF.ROM)** (Stock-Defaults edition with CSM enabled and stock unmodified `PpmInitialize` aligned with H81 `X99-QD4`) using an SPI programmer, then **unplug power and clear CMOS (remove coin cell)** before powering on — or restore your original pre-flash backup to verify hardware health;
+2. If the latest `AXDM3ZH_DEF.ROM` still fails to POST after clearing CMOS, flash the single-variable diagnostic image **[`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM)** (identical to `AXDM3ZH_DEF.ROM` except **`A134S3Pei` is removed from `FV[2]`**) via SPI programmer, and share the pre-flash `BACKUP_BIOS_PRE_AXDM3.BIN` so we can check for board-revision (`$FID` / Super-I/O) or `A134S3Pei` differences.
 
 **Q: GPU-Z still shows `Resizable BAR` as `Disabled` in Windows. How do I troubleshoot?**  
 A: Check the following in order:
@@ -76,7 +78,7 @@ A: Check the following in order:
 2. Whether `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) are enabled and `CSM` is disabled in BIOS (no need to run `ReBarState.exe` on this build);
 3. Whether your OS drive uses GPT partitioning + UEFI boot mode, and whether your GPU hardware and driver support ReBAR.
 
-**Q: How do I roll back to my pre-flash backup or the official factory base image?**  
+**Q: How do I roll back to my pre-flash backup or the official factory base image? (Only when the system still boots)**  
 A:
 * **Restore pre-flash backup** (recommended): From an Administrator terminal in a short ASCII-only directory, run `fptw64.exe -f BACKUP_BIOS_PRE_AXDM3.BIN -bios`.
 * **Restore factory 16MB base image**: Copy [`bak/X9DM3008.bin`](bak/X9DM3008.bin) to the current directory and run `fptw64.exe -f X9DM3008.bin` as Administrator.
@@ -92,15 +94,16 @@ A:
 Deeply customized from `X9DM3008.bin` inside Angxun's official `X99M-DM3 V3.2` package `X99M_DM3V3.2_008_2024-7-19.rar` (`$FID = X9DM3008`, SMBIOS `INTEL / X99-DM3 / V3.2`, 2024-07-19) — all FV/FFS checksums, LZMA stream round-trips, SimSun 16px zero-missing-glyph bitmap font, 4-store default sync, `audit-ffs`, and byte-for-byte factory IFD/ME verification completed:
 
 1. **Factory Base & `SnowMod-X99BIOS` Branding (IFD / ME / SMBIOS)**
-   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME) of `AXDM3ZH.ROM` and `AXDM3ZH_DEF.ROM` is byte-for-byte identical to [`bak/X9DM3008.bin`](bak/X9DM3008.bin);
+   * The first 8MB (`0x00000000–0x007FFFFF`, IFD + Intel ME `9.1.30.1008`) of `AXDM3ZH.ROM` and `AXDM3ZH_DEF.ROM` is byte-for-byte identical to [`bak/X9DM3008.bin`](bak/X9DM3008.bin);
    * `AMITSE.efi` header/footer strings updated to `SnowMod-X99BIOS` (preserving `%04x` / `%x.%02x.%04x` format specifiers with PE `CheckSum` recalculated), keeping the factory boot Splash Logo (`7BB28B99`);
-   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-AXDM310` / `12/08/2026`), Type 1, Type 2 Version (`V3.2 / SnowMod-V10`), and the first Type 11 OEM string at `ReadyToBoot`, **preserving the factory Type 2 board manufacturer and product name**.
+   * `SnowModBrandDxe` (`5A90D301`, `4,184 B`) updates Type 0 (`SnowMod-AXDM311-v5.1` / `12/13/2026`), Type 1, Type 2 Version (`V3.2 / SnowMod-v5.1`), and the first Type 11 OEM string at `ReadyToBoot`, **preserving the factory Type 2 board manufacturer and product name**.
 2. **Chinese–English Reference & Annotation Menus + SimSun 16px Bitmap Font**
    * Fully localized `AMITSE`, `Setup`, and `Platform` modules while keeping the `x-UEFI-AMI` language package byte-for-byte intact; right-pane help pins `[Original English Name]` on line 1 and appends `[本固件]` practical behavior notes;
    * Built a **912-glyph** (`103` narrow + `809` wide glyphs) `SimSun 16px` 1bpp `SimpleFont` bitmap font from scratch, verified via `x99_bios_localize.py verify` with **0 missing glyphs, 0 blank bitmaps, 0 terminology blacklist hits, and 100% format-specifier parity**.
-3. **`A134C001` v5 Full-Dynamic Turbo Unlock + IA/CLR/SA Independent Undervolt + 3-Site `PpmInitialize` Patch**
-   * Injected `A134C001` v5 targeting this board's `IntelSetup` layout (total size **`0x17CB`** bytes: `OverClocking Feature = 0x161E`, `PL1/PL2 = 0x13B5/0x13BC`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `Uncore (SA) = 0x1684/0x1686`, `CLR Min Ratio = 0x17A7`), supporting full-dynamic turbo unlock, IFR PL1/PL2 readback, and 3-rail IA / CLR / SA `[-]` negative voltage offsets (`5–110 mV`, `5 mV` steps) — all audited via `audit_dxe_driver.py audit-ffs`;
-   - Applied the 3-site safety patch to **`PpmInitialize (3FFCAE95)`** with PE OptionalHeader `CheckSum` recalculated to prevent `ExitPmAuth` from locking power limits and PCU CSRs.
+3. **`A134C001` v5.1 Full-Dynamic Turbo Unlock + IA/CLR/SA Independent Undervolt + `A134S3Pei` (Stock `PpmInitialize` Retained)**
+   * Injected `A134C001` v5.1 targeting this board's `IntelSetup` layout (total size **`0x17CB`** bytes: `OverClocking Feature = 0x161E`, `PL1/PL2 = 0x13B5/0x13BC`, `Core Max OC Ratio = 0x1640`, `Core Voltage Offset/Prefix = 0x1644/0x1646`, `CLR Max OC Ratio = 0x167B`, `CLR Voltage Offset/Prefix = 0x167F/0x1681`, `Uncore (SA) = 0x1684/0x1686`, `CLR Min Ratio = 0x17A7`), supporting full-dynamic turbo unlock, IFR PL1/PL2 & `PL1 Tau` readback, CPU fused-TDP `Auto` policy, and 3-rail IA / CLR / SA `[-]` negative voltage offsets (`5–110 mV`, `5 mV` steps) — all audited via `audit_dxe_driver.py audit-ffs`;
+   * **Stock `PpmInitialize (3FFCAE95)` retained unmodified**: Following hardware lessons from the fellow H81 + `ME 9.1.30.1008` platform (`X99-QD4`) and `Koenao-X99D4M4`, this board is included in `ORIG_PPM_BOARDS` and keeps the byte-identical stock `PpmInitialize` from [`bak/X9DM3008.bin`](bak/X9DM3008.bin) (including outer `0x13 DXE_DEPEX`) to avoid reboot black-screen / multiplier lock issues;
+   * Injected 32-bit XIP PEIM `A134S3Pei` (`A134C001-0002`, `ImageBase = 0xFFEAED98`) into `FV[2]` free `PAD` (`0xEAED40`, preserving microcode/FIT/VTF offsets); also includes the single-variable diagnostic build `diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM` with only `A134S3Pei` removed.
 4. **Hidden Overclocking Menu Unlocks (Memory Timings Already Open in Stock)**
    * Removed `SUPPRESS_IF` restrictions for Xeon E5 CPUs on `OverClocking Feature (0x03F0)`, `Page Policy (0x007D)`, `Memory Training (0x007E)`, and `XE Ratio Limit (0x0381)`;
    * Stock `Memory Timings & Voltage Override (0x0081)` is already natively accessible on this board, so **no 15-byte `EFI_IFR_REF` was inserted** and `$SPF (FE612B72)` only synchronizes default values without pointer shifting.
@@ -130,16 +133,21 @@ Angxun-X99M-DM3-V3.2/
 ├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
+├─ diag/
+│  ├─ AXDM3ZH_DIAG_NOS3PEI_DEF.ROM      # Single-variable diag 16MB image (A134S3Pei removed; for SPI programmer)
+│  └─ AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin   # Single-variable diag 8MB BIOS region (A134S3Pei removed)
 └─ bak/
-   └─ X9DM3008.bin                 # Factory 16MB base dump ($FID = X9DM3008)
+   └─ X9DM3008.bin                      # Factory 16MB base dump ($FID = X9DM3008)
 ```
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`AXDM3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `e013fff0eaef0d077d084a29c51c8b4a` | `65748cd6bfe2692c260fb08dcdb5683fe4f457208de1d625c738b701981ad852` |
-| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `2eb69913ca10bc20ac2f54ada8244614` | `30c52a3b40fc407ce8ed3494a0d83925c6604f844765fb1480af7244a2f7b037` |
-| **`AXDM3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `c7463d29e4588571e6eee23173b2e803` | `7f763c3d1620f135902c48217c8316ddae07f41b675d04ddd63a70fa532fc73a` |
-| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `29dd017991564aea23396897f93d3fa1` | `087ad72096553e3fe81114a94ff89a97591240ad4a2f34031b06c64e3ffe889f` |
+| **`AXDM3ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `8bf84a06e1552031d4f186d885784b32` | `5a30bb3d4d6df47c7c6cb0350d19aae33c4bd98b8965bec0b830ed6f33d13274` |
+| **`AXDM3ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (factory defaults, legacy/non-GOP GPU compatible) | `b217348f4264166546a3dfb370e2e244` | `6054e5bc1ab04cb6cd3acc89370f8aad7c3afb360b91e694051615d4f730b059` |
+| **`AXDM3ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to factory) | `8719d3f5eb4b5113cc1539b867d88266` | `4c72aa5dd902579e1c001af33e494723f1996f23ed150c8e7816d4859a1ad967` |
+| **`AXDM3ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB factory IFD/ME, stock defaults, legacy GPU compatible) | `175cdd877c6dc87f6ca5abd14d7e8342` | `3d5a78132dbc17e39c1e0fef74fea695e06da2b6ccdafc4e5f0dfc7e0b6fae75` |
+| [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF_8M.bin) | `8,388,608` | Single-variable diag 8MB image (`_DEF` with only `A134S3Pei` removed) | `b4704bb14fd1068d84546e1eb90a4f0e` | `97e160096df2e048da9270157e4e5cf827d1119edfc8d427e59fa7b3db8f5580` |
+| [`diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM`](diag/AXDM3ZH_DIAG_NOS3PEI_DEF.ROM) | `16,777,216` | Single-variable diag 16MB image (`_DEF` with only `A134S3Pei` removed; SPI programmer) | `5e5559607255e8b352d2e6eaa0027c80` | `1cb90c2009c3a8050c15d4a30dcbfb8bf1b99106b21e1762703779f37af4540a` |
 | [`bak/X9DM3008.bin`](bak/X9DM3008.bin) | `16,777,216` | Factory 16MB base dump (`X9DM3008`, 2024-07-19) | `88ead35f85ee9054fc23866c6522b6f4` | `75debd9bf304d2df75f48cf555c2c0c365a444ecad11d8bba2f8f504109204e8` |
 
 </details>
