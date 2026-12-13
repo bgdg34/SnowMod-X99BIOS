@@ -1,7 +1,7 @@
 # 科脑 KOENAO X99D4M4（定制版 BIOS）
 
 > **适用主板**：科脑 KOENAO X99D4M4（`ZX-X99D4M4 V1.13` / `$FID: X99M4004`，16 MB SPI Flash）
-> **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 默认值与指令级重定位静态校验，尚待实机上电反馈）
+> **验证状态**：✅ 社区已实测（B 站玩家 [激棍浩克](https://www.bilibili.com/video/BV1mQCqz5ExC) Windows 工具刷入运行正常；注：另有用户反馈黑屏/无法进 BIOS 或无内存时序调节/Logo 不一致，无 GOP 老显卡请选 `[2]` 原版默认版 `_DEF` 并务必保留原厂备份）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip) · [📄 官方原厂底包备份](bak/X99D4M4.ROM)
 
 本定制版 BIOS 基于 e5450.com 收录的 **KOENAO (科脑) X99D4M4 (`ZX-X99D4M4 V1.13`, `$FID: X99M4004`, Build `10/30/2023`)** 原厂 16 MB 底包 [`bak/X99D4M4.ROM`](bak/X99D4M4.ROM) 制作，实现**中英对照与批注菜单、E5 v3 全核鸡血与核/环/SA 三路独立降压（`A134C001` v5）、原生 Resizable BAR 开箱启用以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME 与板载驱动。
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 KOENAO X99D4M4（`ZX-X99D4M4 V1.13` / `X99M4004`，16 MB SPI Flash）**。本固件目前 **⚠️ 暂未实机测试**，刷写前务必保证供电稳定、勿在高负载下操作，并建议做好备份或准备编程器。
+> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 KOENAO X99D4M4（`ZX-X99D4M4 V1.13` / `X99M4004`，16 MB SPI Flash）**。本固件已获 **✅ 社区已实测**（B 站玩家 [激棍浩克](https://www.bilibili.com/video/BV1mQCqz5ExC) Windows 工具刷入运行正常；另有反馈部分批次/显卡存在黑屏或无法进 BIOS 现象，老显卡/无 GOP 显卡请选择 `[2]` 原版默认版 `_DEF`），刷写前务必保证供电稳定，并做好原厂备份或准备编程器。
 > 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G/ReBAR 与鸡血/C-State/ASPM 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`D4M4ZH_DEF_8M.bin` / `D4M4ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`FLASH_WINDOWS_D4M4_BIOS_ONLY.bat`**，仅覆盖 8 MB BIOS 区域，完全不动主板原厂 IFD 与 Intel ME 分区，安全性最高。
 

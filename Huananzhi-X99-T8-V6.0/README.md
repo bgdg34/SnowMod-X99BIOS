@@ -1,7 +1,7 @@
 # 华南金牌 X99-T8 GAMING V6.0（定制版 BIOS）
 
 > **适用主板**：HUANANZHI X99-T8 GAMING V6.0（8 条 DDR3 插槽，Intel C612，16 MB SPI Flash）  
-> **验证状态**：⚠️ 暂未实机测试  
+> **验证状态**：✅ 社区已实测（B 站玩家 [z栎樗z](https://www.bilibili.com/video/BV1mQCqz5ExC) 使用套件实机刷入成功，除主板故障灯/数码管不亮外其余功能全部正常）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-T8-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip)
 
 基于华南金牌官网最新 **X99-T8 GAMING V6.0** 官方 BIOS `T8V60.bin`（2026-04-17，`$FID = HN368001`）深度定制。保留 V6.0 原厂全部硬件特性与原生 ReBAR，加入中英对照与批注菜单、动态 E5 v3 全核鸡血、IA/CLR/SA 三路负压（`A134C001` v5）以及隐藏超频与内存菜单解锁。
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与未实机提醒**：本固件仅限 **HUANANZHI X99-T8 GAMING V6.0**（8 条 DDR3 插槽，Intel C612，16 MB SPI Flash）使用。当前处于 **⚠️ 暂未实机测试** 状态，虽已通过全部底层校验，仍请务必确认主板版本与芯片一致，并做好备份后再动手。
+> 1. **核对主板型号与实测说明**：本固件仅限 **HUANANZHI X99-T8 GAMING V6.0**（8 条 DDR3 插槽，Intel C612，16 MB SPI Flash）使用。现已获 **✅ 社区已实测**（B 站玩家 [z栎樗z](https://www.bilibili.com/video/BV1mQCqz5ExC) 实机反馈除主板故障灯/数码管不亮外其余功能全部正常），刷前仍请务必确认主板版本与芯片一致，并做好备份后再动手。
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
 >    - **`[1]` 甜点默认版**（`T8ZH_V60_8M.bin` / `T8ZH_V60.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C2 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`T8ZH_V60_DEF_8M.bin` / `T8ZH_V60_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。

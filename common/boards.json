@@ -2596,7 +2596,7 @@
     },
     {
       "board": "Huananzhi-X99-T8-V6.0",
-      "status": "untested",
+      "status": "community",
       "fid": "HN368001",
       "bak_file": "bak/T8V60.bin",
       "bak_size": 16777216,
@@ -3726,7 +3726,7 @@
     },
     {
       "board": "Jingyue-X99M-GAMING-D3-ARGB",
-      "status": "untested",
+      "status": "community",
       "fid": "X9MPS007",
       "bak_file": "bak/X9MPS007.bin",
       "bak_size": 16777216,
@@ -4127,7 +4127,7 @@
     },
     {
       "board": "Jingyue-X99M-PLUS-D3-V4.0",
-      "status": "untested",
+      "status": "community",
       "fid": "X9MP2004",
       "bak_file": "bak/X9D33104.bin",
       "bak_size": 16777216,
@@ -5209,7 +5209,7 @@
     },
     {
       "board": "Koenao-X99-D3M4",
-      "status": "untested",
+      "status": "community",
       "fid": "X99M4005",
       "bak_file": "bak/X99D3M4_dump.bin",
       "bak_size": 16777216,
@@ -5347,7 +5347,7 @@
     },
     {
       "board": "Koenao-X99-EV3",
-      "status": "untested",
+      "status": "community",
       "fid": "A9EV3403",
       "bak_file": "bak/ZX-99EV3_V1.51.rom",
       "bak_size": 16777216,
@@ -5769,7 +5769,7 @@
     },
     {
       "board": "Koenao-X99D4M4",
-      "status": "untested",
+      "status": "community",
       "fid": "X99M4004",
       "bak_file": "bak/X99D4M4.ROM",
       "bak_size": 16777216,
@@ -5912,7 +5912,7 @@
     },
     {
       "board": "Koenao-ZX-X99D3-V2.0",
-      "status": "untested",
+      "status": "community",
       "fid": "JX9D3205",
       "bak_file": "bak/JX9D3205.bin",
       "bak_size": 16777216,

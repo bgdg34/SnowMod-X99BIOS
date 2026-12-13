@@ -42,7 +42,7 @@ $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '[重要兼容性提示 / Compatibility Notice]'
     '  1. 本固件基于 劲鲨 JINGSHA X99 V1.0（KLX99018 2023新版） 原厂底包 (KLX99018, 2023-04-21) 定制'
-    '     Built for HUANANZHI X99-QD4 V1.0 (H81X9903) (16MB SPI Flash).'
+    '     Built for JINGSHA X99 V1.0 (KLX99018) (16MB SPI Flash).'
     '  2. 仅覆盖 8MB BIOS 区域，完全不动主板原厂 IFD 与 ME'
     '     Only overwrites 8MB BIOS region; keeps stock IFD and ME intact.'
     '  3. 刷写期间切勿断电或重启，建议接入稳定电源或 UPS'

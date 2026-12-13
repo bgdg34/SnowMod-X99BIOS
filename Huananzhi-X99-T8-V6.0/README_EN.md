@@ -1,7 +1,7 @@
 # HUANANZHI X99-T8 GAMING V6.0 (Custom BIOS)
 
 > **Supported Motherboard**: HUANANZHI X99-T8 GAMING V6.0 (8 DDR3 Slots, Intel C612, 16 MB SPI Flash)  
-> **Verification Status**: ⚠️ Untested on real hardware  
+> **Verification Status**: ✅ Community-tested (confirmed flashed successfully via kit by Bilibili user [z栎樗z](https://www.bilibili.com/video/BV1mQCqz5ExC); all features working except onboard POST code/debug LED stays off)  
 > **Quick Entry**: [📦 Download Release Flash Kit (X99-T8-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the latest official HUANANZHI **X99-T8 GAMING V6.0** BIOS `T8V60.bin` (2026-04-17, `$FID = HN368001`). Retains all V6.0 stock hardware features and native ReBAR while adding Chinese–English reference & annotation menus, dynamic E5 v3 all-core turbo unlock, 3-rail IA/CLR/SA undervolting (`A134C001` v5), and hidden overclocking/memory menu unlocks.
@@ -21,7 +21,7 @@ Deeply customized based on the latest official HUANANZHI **X99-T8 GAMING V6.0** 
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Untested Notice**: Strictly for **HUANANZHI X99-T8 GAMING V6.0** (8 DDR3 slots, Intel C612, 16 MB SPI Flash). Currently **⚠️ Untested on real hardware**; even though all low-level checks passed, verify your exact board revision and SPI chip match and make a backup before flashing.
+> 1. **Verify Motherboard Model & Community Feedback**: Strictly for **HUANANZHI X99-T8 GAMING V6.0** (8 DDR3 slots, Intel C612, 16 MB SPI Flash). Now **✅ Community-tested** (Bilibili user [z栎樗z](https://www.bilibili.com/video/BV1mQCqz5ExC) reported all features working except the onboard debug LED stays off); still verify your exact board revision and SPI chip match and make a backup before flashing.
 > 2. **Choose Carefully Between `[1]` Sweet-Spot Default and `[2]` Stock-Defaults (`_DEF`) When Flashing**:
 >    - **`[1]` Sweet-Spot Default** (`T8ZH_V60_8M.bin` / `T8ZH_V60.ROM`, best for most users): Enables the OC master switch, C2 Package limit (C3/C6 disabled), pure UEFI (CSM off), and native ReBAR by default — ideal for mainstream GPUs with UEFI GOP support from the last decade.
 >    - **`[2]` Stock-Defaults Variant** (`T8ZH_V60_DEF_8M.bin` / `T8ZH_V60_DEF.ROM`, for legacy/non-GOP display cards): Retains 100% of modded features while restoring stock default settings (**CSM enabled, Above 4G/ReBAR disabled by default**), preventing black screens on older GPUs.

@@ -1,7 +1,7 @@
 # KOENAO / PlexHD X99-EV3 (Modded BIOS)
 
 > **Supported Motherboard**: KOENAO / PlexHD / Atermiter `ZX-99EV3 V1.51` (`$FID: A9EV3403`, 16 MB SPI Flash; verified to share the same hardware base as earlier `V1.31 (KLX99109)`)
-> **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR defaults, and instruction-level relocation static checks passed; real-hardware power-on feedback pending)
+> **Verification Status**: ✅ Community-tested (Bilibili user [梅麗阿泰斯](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed earlier `ZX-99EV3 V1.31` hardware flashes and runs this `X99-EV3 V1.51` build normally, confirming `V1.31 / V1.51` base compatibility)
 > **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 Stock Base Image Backup](bak/ZX-99EV3_V1.51.rom) ｜ [中文说明](README.md)
 
 This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV3403`, Build `03/31/2023`)** stock 16 MB base image [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) archived by e5450.com, providing **Chinese–English reference-and-annotation menus, E5 v3 dynamic all-core turbo with 3-rail Core/Ring/SA independent undervolting (`A134C001` v5), transplanted native Resizable BAR, and full unlocking of hidden overclocking and memory timing menus**, while keeping stock IFD/ME, fan/thermal control, and LAN/audio drivers completely intact.
@@ -21,7 +21,7 @@ This modded BIOS is deeply customized from the **`ZX-99EV3 V1.51` (`$FID: A9EV34
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Hardware Revision**: Confirm your board is **KOENAO / PlexHD / Atermiter `ZX-99EV3` (`V1.51` / `A9EV3403` base, 16 MB SPI Flash)**. This firmware is currently **⚠️ not yet hardware-tested**; ensure stable power before flashing, avoid flashing under heavy load, and keep a backup or hardware programmer ready.
+> 1. **Verify Motherboard Model & Hardware Revision**: Confirm your board is **KOENAO / PlexHD / Atermiter `ZX-99EV3` (`V1.51 / A9EV3403` and compatible `V1.31 / KLX99109` base, 16 MB SPI Flash)**. This firmware is **✅ Community-tested** (Bilibili user [梅麗阿泰斯](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed earlier `ZX-99EV3 V1.31` running normally with it); still ensure stable power before flashing and keep a backup or hardware programmer ready.
 > 2. **Select `[1]` Sweet-Spot Defaults or `[2]` Stock-Defaults (`_DEF`) Based on Your GPU**: The flash script interactively asks you to select a version—**for modern UEFI GOP GPUs, choose `[1]` Sweet-Spot Defaults Edition** (CSM disabled, Above 4G/ReBAR and turbo/C-State/ASPM tuning enabled by default); **for legacy / non-GOP display GPUs, choose `[2]` Stock-Defaults Edition (`EV3ZH_DEF_8M.bin` / `EV3ZH_DEF.ROM`)**, which restores CSM enabled and Above 4G/ReBAR disabled by default to prevent a black screen while keeping 100% of modded features (Chinese–English reference-and-annotation UI, turbo/undervolt, microcode cleanup, native ReBAR, and menu unlocks).
 > 3. **Prefer the 8 MB BIOS-Only Flash Script**: On Windows, strongly prefer running **`FLASH_WINDOWS_EV3_BIOS_ONLY.bat`**, which overwrites only the 8 MB BIOS region and leaves stock IFD and Intel ME partitions untouched for maximum safety.
 

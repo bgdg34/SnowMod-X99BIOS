@@ -1,7 +1,7 @@
 # 科脑 KOENAO X99-D3M4（定制版 BIOS）
 
 > **适用主板**：科脑 KOENAO X99-D3M4（单路 LGA2011-3，`$FID = X99M4005`，16 MB SPI Flash）
-> **验证状态**：⚠️ 暂未实机测试（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计，尚待实机上电反馈）
+> **验证状态**：✅ 社区已实测（B 站玩家 [米咻丶](https://www.bilibili.com/video/BV1mQCqz5ExC#reply322710423329)、[新时代的废弃物](https://www.bilibili.com/video/BV1mQCqz5ExC)（ReBAR 已启用）与 [起笔就很愁](https://www.bilibili.com/video/BV1mQCqz5ExC) 均反馈刷入运行正常；同时已补齐 `fparts.txt` 中的 `FM25W128` 16MB 芯片定义，已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 官方原厂底包备份](bak/X99D3M4_dump.bin)
 
 本定制版 BIOS 基于科脑 **X99-D3M4** 原厂 16 MB 固件 [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin)（`$FID = X99M4005`，BIOS 版本 `5.11` / 日期 `03/06/2024`）深度打造，提供**中英对照与批注菜单、E5 v3 全核鸡血与三路独立降压、原生 Resizable BAR 开箱启用以及完整隐藏内存时序解锁**，同时完整保留原厂 IFD/ME 与硬件驱动。
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 KOENAO X99-D3M4（单路 LGA2011-3，16 MB SPI Flash）**。本固件目前 **⚠️ 暂未实机测试**，刷写前请保证供电稳定，并建议提前留存备份或准备编程器。
+> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 KOENAO X99-D3M4（单路 LGA2011-3，16 MB SPI Flash）**。本固件已获 **✅ 社区已实测**（B 站 3 位玩家实机刷入成功，含 ReBAR 启用与完整调优选项验证），刷写前仍请保证供电稳定，并建议提前留存备份或准备编程器。
 > 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G / Re-Size BAR 与调优参数）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`D3M4ZH_DEF_8M.bin` / `D3M4ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`FLASH_WINDOWS_D3M4_BIOS_ONLY.bat`**，只更新 8 MB BIOS 区域，完全不动原厂 IFD 与 Intel ME 分区，安全性最高。
 

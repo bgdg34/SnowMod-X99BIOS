@@ -41,8 +41,8 @@ $Variants = @(
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '[重要兼容性提示 / Compatibility Notice]'
-    '  1. 本固件基于 巨械师 MACHINIST X99-K9 (D4) 原厂底包 (X9XK9008, 2025-05-05) 定制'
-    '     Built for HUANANZHI X99-QD4 V1.0 (H81X9903) (16MB SPI Flash).'
+    '  1. 本固件仅适用 巨械师 MACHINIST X99-K9 (D4) V5.2（C612 南桥 / SPS 3.1.3.72 / X9XK9008 / 2025-05-05 / 16MB SPI），B85/H81/Q87 桌面南桥或 V1/V2 老批次切勿跨刷！'
+    '     Built for MACHINIST X99-K9 (D4) V5.2 (C612 PCH / X9XK9008 / 16MB SPI Flash). Do NOT flash onto B85/H81/Q87 or V1/V2 revisions.'
     '  2. 仅覆盖 8MB BIOS 区域，完全不动主板原厂 IFD 与 ME'
     '     Only overwrites 8MB BIOS region; keeps stock IFD and ME intact.'
     '  3. 刷写期间切勿断电或重启，建议接入稳定电源或 UPS'
@@ -87,7 +87,7 @@ $BoardPrecheck = @{
     DangerProductRegex   = ''
     DangerVersionRegex   = ''
     DangerBiosDate       = ''
-    PcbCheckNote         = ''
+    PcbCheckNote         = '仅适用 X99-K9 V5.2（C612 南桥 / SPS 3.1.3.72 / 原厂 BIOS 日期 2025-05-05 / 16MB SPI）；B85/H81/Q87 南桥或 V1/V2 老批次切勿跨刷！'
 }
 
 Write-Host '[只读环境体检与智能推荐 / Read-Only Environment Pre-Check]' -ForegroundColor Cyan

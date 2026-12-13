@@ -32,7 +32,7 @@
 | `Huananzhi-X99-F8D-V2.0` | 未测 | `F8DV2ZH_8M.bin` | `v5-C(11776B)` | `F8dv2A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Huananzhi-X99-QD4` | 社区 | `QD4ZH_8M.bin` | `v5-C(11776B)` | `HuanaA134Dig` | 无 | Orig(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-T8-V2.0` | 未测 | `T8V20ZH_8M.bin` | `v5-C(11776B)` | `Js8d3A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
-| `Huananzhi-X99-T8-V6.0` | 未测 | `T8ZH_V60_8M.bin` | `v5-C(11776B)` | `Sm17A4A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Huananzhi-X99-T8-V6.0` | 社区 | `T8ZH_V60_8M.bin` | `v5-C(11776B)` | `Sm17A4A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Huananzhi-X99-TF-V3.0-ReBAR-Native` | 自测 | `TFZH_V3R_8M.bin` | `v5-C(11776B)` | `TFV3RA134Dg` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-TF-V6.0` | 未测 | `TFZH_V60_8M.bin` | `v5-C(11776B)` | `Sm17A4A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingsha-X99-8D3` | 未测 | `JS8D3ZH_8M.bin` | `v5-C(11776B)` | `Js8d3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
@@ -40,10 +40,10 @@
 | `Jingsha-X99-V1.0` | 未测 | `JSV10ZH_8M.bin` | `v5-C(11776B)` | `Js8d3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99-8D3-2.5G` | 未测 | `8D3ZH_8M.bin` | `v5-C(11776B)` | `Sm17C5A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS` | 社区 | `TID3ZH_8M.bin` | `v5-C(11776B)` | `JingyA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Jingyue-X99M-GAMING-D3-ARGB` | 未测 | `MGD3ZH_8M.bin` | `v5-C(11776B)` | `Sm17ECA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
+| `Jingyue-X99M-GAMING-D3-ARGB` | 社区 | `MGD3ZH_8M.bin` | `v5-C(11776B)` | `Sm17ECA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Jingyue-X99M-GAMING-D4` | 未测 | `MGD4ZH_8M.bin` | `v5-C(11776B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Jingyue-X99M-H-D3` | 未测 | `MHD3ZH_8M.bin` | `v5-C(11776B)` | `Mhd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Jingyue-X99M-PLUS-D3-V4.0` | 未测 | `X99MD3ZH_V40_8M.bin` | `v5-C(11776B)` | `Md3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Jingyue-X99M-PLUS-D3-V4.0` | 社区 | `X99MD3ZH_V40_8M.bin` | `v5-C(11776B)` | `Md3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99M-PLUS-D3-V4.1` | 社区 | `X99MD3ZH_8M.bin` | `v5-C(11776B)` | `JingyA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99M-PLUS-D4-V4.1` | 未测 | `MD4V41ZH_8M.bin` | `v5-C(11776B)` | `Sm17CBA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99M-PLUS-D4-V5.X` | 未测 | `X99MZH_8M.bin` | `v5-C(11776B)` | `Sm17CBA134D` | 无 | Patched(sigA) | OK | 正常 | OK | - |
@@ -51,12 +51,12 @@
 | `Juxieshi-X99-K9` | 未测 | `K9D4ZH_8M.bin` | `v5-C(11776B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Kingbox-X99-Ultra-D3` | 未测 | `KBD3ZH_8M.bin` | `v5-C(11776B)` | `Dd41A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Kingbox-X99-Ultra-D4` | 未测 | `KBUD4ZH_8M.bin` | `v5-C(11776B)` | `X9Ud4A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
-| `Koenao-X99-D3M4` | 未测 | `D3M4ZH_8M.bin` | `v5-C(11776B)` | `D3m4A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Koenao-X99-EV3` | 未测 | `EV3ZH_8M.bin` | `v5-C(11776B)` | `Sm17CAA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Koenao-X99-D3M4` | 社区 | `D3M4ZH_8M.bin` | `v5-C(11776B)` | `D3m4A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Koenao-X99-EV3` | 社区 | `EV3ZH_8M.bin` | `v5-C(11776B)` | `Sm17CAA134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-X99-EV3-V1.23` | 未测 | `EV3V123ZH_8M.bin` | `v5-C(11776B)` | `Ev3vA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-X99-EV3-V2.0` | 未测 | `EV3V2ZH_8M.bin` | `v5-C(11776B)` | `Zxd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Koenao-X99D4M4` | 未测 | `D4M4ZH_8M.bin` | `v5-C(11776B)` | `Sm17CAA134D` | 无 | Orig(sigB) | OK | 正常 | OK | - |
-| `Koenao-ZX-X99D3-V2.0` | 未测 | `ZXD3V2ZH_8M.bin` | `v5-C(11776B)` | `Zxd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Koenao-X99D4M4` | 社区 | `D4M4ZH_8M.bin` | `v5-C(11776B)` | `Sm17CAA134D` | 无 | Orig(sigB) | OK | 正常 | OK | - |
+| `Koenao-ZX-X99D3-V2.0` | 社区 | `ZXD3V2ZH_8M.bin` | `v5-C(11776B)` | `Zxd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Koenao-ZX-X99D3-V2.0-X99D3201` | 未测 | `XD3201ZH_8M.bin` | `v5-C(11776B)` | `Zxd3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Soyo-X99E-D3` | 未测 | `X99ED3ZH_8M.bin` | `v5-C(11776B)` | `SoyoA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 

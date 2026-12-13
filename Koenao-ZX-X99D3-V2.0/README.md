@@ -1,7 +1,7 @@
 # 科脑 KOENAO ZX-X99D3 V2.0（定制版 BIOS）
 
 > **适用主板**：科脑 KOENAO `ZX-X99D3 V2.0`（`$FID = JX9D3205`，2026-09-17 商家公包，SIO `NCT6796D`，16 MB SPI Flash）
-> **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级静态审计，尚待实机上电反馈）
+> **验证状态**：✅ 社区已实测（B 站玩家 [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) 刷入 8M 甜点版 `JX9D3205` 正常使用；注：个别批次有反馈未见内存时序调节或进 BIOS 乱码，请务必先核对 `$FID = JX9D3205` 并留存备份）
 > **快速入口**：[📦 下载一键刷写套件 (Koenao-ZX-X99D3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip) · [📄 原厂 16MB 底包备份](bak/JX9D3205.bin)
 
 基于科脑 `ZX-X99D3 V2.0` 原厂 16 MB 公包 [`bak/JX9D3205.bin`](bak/JX9D3205.bin) 深度定制。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **未实机测试提醒 & 核对型号**：本固件 **⚠️ 暂未实机测试**（已完成全部校验和、LZMA 流、点阵字库、`audit-ffs` 与 `capstone` 反汇编审计，尚待实机反馈）。刷前请核对主板型号为 **科脑 `ZX-X99D3 V2.0`（`$FID = JX9D3205` / `NCT6796D`）**。
+> 1. **核对型号与实测说明**：本固件已获 **✅ 社区已实测**（B 站玩家 [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) 刷入 8M 甜点版 `JX9D3205` 正常使用；另个别批次有反馈进 BIOS 乱码或未见内存时序调节）。刷前请务必核对主板型号与底包版本为 **科脑 `ZX-X99D3 V2.0`（`$FID = JX9D3205` / `NCT6796D`）** 并保留原厂备份。
 > 2. **刷写时选 `[1]` 还是 `[2]`？**：
 >    - **`[1]` 甜点默认版（`ZXD3V2ZH_8M.bin` / `ZXD3V2ZH.ROM`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
 >    - **`[2]` 原版默认版（`ZXD3V2ZH_DEF_8M.bin` / `ZXD3V2ZH_DEF.ROM`，老显卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 显卡准备**。

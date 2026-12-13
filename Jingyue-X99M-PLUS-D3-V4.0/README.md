@@ -2,7 +2,7 @@
 
 > **适用主板**：精粤 X99M-PLUS D3 V3.1 / V4.0（`$FID = X9MP2004`，2022-02-23，单路 LGA2011-3 DDR3，16 MB SPI Flash）
 >
-> **验证状态**：`⚠️ 暂未实机测试`（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、`$SPF` 偏移重定位、四重默认存储同步、原生 `PciBus` 重定位、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计，尚待实机上电反馈）
+> **验证状态**：`✅ 社区已实测`（B 站玩家 [Destroy毁海](https://www.bilibili.com/video/BV1mQCqz5ExC) 实测打卡 V3.1/V4.0 `X9MP2004` 六相供电四通道 DDR3 可正常超内存，玩家 [本心依旧在](https://www.bilibili.com/video/BV1mQCqz5ExC) 实测 V3.1 正常刷入运行 FPU；已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、`$SPF` 偏移重定位、四重默认存储同步、原生 `PciBus` 重定位、原厂 IFD/ME 逐字节一致性校验与 `capstone` 反汇编审计）
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-PLUS-D3-V4.0-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99M-PLUS-D3-V4.0-flash-kit.zip)
 
@@ -23,7 +23,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **务必区分硬件版本（V3.1/V4.0 vs V4.1/V4.2）且本版 `⚠️ 暂未实机测试`**：本套件仅适配 **精粤 X99M-PLUS D3 V3.1 / V4.0（`$FID = X9MP2004`，`2022-02-23`，仅含单 NVRAM 区）**；如果您的主板是后期的 **V4.1 / V4.2（`$FID = X9MP2009`，`2024-07-03`）**，请改用 [`Jingyue-X99M-PLUS-D3-V4.1/`](../Jingyue-X99M-PLUS-D3-V4.1/README.md)。当前版本尚待实机上电反馈，刷前请务必留存原厂备份或准备编程器应急。
+> 1. **务必区分硬件版本（V3.1/V4.0 vs V4.1/V4.2）**：本版已获 **`✅ 社区已实测`**（V3.1/V4.0 实机刷入与超内存验证通过）。本套件仅适配 **精粤 X99M-PLUS D3 V3.1 / V4.0（`$FID = X9MP2004`，`2022-02-23`，仅含单 NVRAM 区）**；如果您的主板是后期的 **V4.1 / V4.2（`$FID = X9MP2009`，`2024-07-03`）**，请改用 [`Jingyue-X99M-PLUS-D3-V4.1/`](../Jingyue-X99M-PLUS-D3-V4.1/README.md)。刷前仍请务必留存原厂备份或准备编程器应急。
 > 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G（联动 ReBAR）与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `X99MD3ZH_V40_DEF_8M.bin` / `X99MD3ZH_V40_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_X99MD3_V40_BIOS_ONLY.bat`](FLASH_WINDOWS_X99MD3_V40_BIOS_ONLY.bat)）**：仅覆写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份、8 MB 大小拦截与 `fc /b` 回读校验；请将目录解压到**纯英文短路径**（如 `D:\X99MD3_V40\`）再以管理员身份运行，刷写期间切勿断电。
 

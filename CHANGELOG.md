@@ -6,6 +6,30 @@
 
 ---
 
+## 2026-12-13
+
+### 🛠️ 板卡专项修复：精粤 X99M-H D3 刷后不点亮 & 巨械师 X99-K9 批次防跨刷
+- **[精粤 X99M-H D3](Jingyue-X99M-H-D3/README.md)（刷后通电不点亮）**：`PciBus`（`3C1DE39F`）解压流内第 2 个内部节（`0x10f44..0x10f56`）未按 4 字节对齐，补齐 2 字节填充后重新封装 LZMA FFS；同时还原原厂 `0xFFD000..0xFFD00F` 字节、将 `FIT[4]` 空条目标准化为 `0xFF`，`UEFIExtract` 解析告警清零。重新导出甜点版 / `_DEF` × 16MB / 8MB 共 4 个镜像并更新校验值，修正刷写脚本残留的 `HUANANZHI X99-QD4` 型号文案。已不点亮的板请用编程器整片写入 16MB `.ROM` 后断电清 CMOS。
+- **[巨械师 X99-K9](Juxieshi-X99-K9/README.md)（刷后无反应 / 黑屏）**：本固件仅适用 **V5.2（C612 南桥 / SPS 3.1.3.72 / `X9XK9008` / 2025-05-05 / 16MB SPI）**，同名 B85/H81/Q87 桌面南桥或 V1/V2 老批次严禁跨刷；已写入 README 与两个刷写脚本（`$NoticeLines` + `PcbCheckNote`），清除残留 `HUANANZHI X99-QD4` 文案，并注明编程器夹子只能整片写 16MB `.ROM`（严禁夹写 `_8M.bin`）。
+- **全仓清理刷写脚本模板残留**：另有 10 款主板（`Aigo-X99-D3MAX`、`Angxun-X99-P3`、`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-AD3-V3.0`、`Huananzhi-X99-CD4-GAMING`、`Huananzhi-X99-T8-V2.0`、`Jingsha-X99-V1.0`、`Jingyue-X99M-GAMING-D4`、`Jingyue-X99M-PLUS-D4-V4.1`、`Juxieshi-F-X9D-D4`）的 `FLASH_WINDOWS_*_BIOS_ONLY.bat` 英文提示残留 `Built for HUANANZHI X99-QD4 V1.0 (H81X9903)`，已统一改为各板真实型号与 `$FID`。
+
+### ✅ 社区实测同步（B 站 BV1mQCqz5ExC 7 款新晋已实测）& `fparts.txt` 补齐 `FM25W128`
+- **新增 7 款主板晋级 `✅ 社区已实测`（B 站视频 [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC) 评论区统计）**：
+  - **[精粤 X99M GAMING D3/ARGB](Jingyue-X99M-GAMING-D3-ARGB/README.md)**（[肆肆幺零](https://space.bilibili.com/393610056)：关闭内核隔离并补加 `FM25W128` 解决 Error 103 后刷入成功，`E5-2696 v3` `IA -70 / CLR -50` AIDA64 全核 `3.5GHz` 稳定）；
+  - **[精粤 X99M-PLUS D3 V3.1 / V4.0](Jingyue-X99M-PLUS-D3-V4.0/README.md)**（Destroy毁海：V3.1/V4.0 `X9MP2004` 六相供电四通道 DDR3 可正常超内存；本心依旧在：V3.1 正常刷入并跑 FPU）；
+  - **[华南金牌 X99-T8 GAMING V6.0](Huananzhi-X99-T8-V6.0/README.md)**（z栎樗z：套件刷入成功，除主板故障灯/数码管不亮外其余功能全部正常）；
+  - **[科脑 X99-D3M4](Koenao-X99-D3M4/README.md)**（米咻丶、新时代的废弃物、起笔就很愁 共 3 人反馈刷入正常，ReBAR 已启用）；
+  - **[科脑 ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README.md)**（大西瓜没你甜：8M 甜点版 `JX9D3205` 刷入正常使用；另注明个别批次反馈未见内存时序调节或 BIOS 乱码）；
+  - **[科脑 X99D4M4](Koenao-X99D4M4/README.md)**（激棍浩克：Windows 工具刷入运行正常；另注明部分配置反馈黑屏/无时序调节，无 GOP 显卡请用 `_DEF`）；
+  - **[科脑 X99-EV3](Koenao-X99-EV3/README.md)**（梅麗阿泰斯：老版 `ZX-99EV3 V1.31` 刷入 `X99-EV3 V1.51` 运行正常）。
+- **已实测主板复测打卡（3 款）**：
+  - **[昂迅 X99-XD3](Angxun-X99-XD3/README.md)**（魔力小鱼人、我的一切呢、柳橙飞 共 3 人反馈刷入成功，其中 `E5-2698B v3` `IA -60 / Ring -30` 正常使用）；
+  - **[精粤 X99-TI D3 PLUS](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md)**（评论不存在ljbz：内存超频/时序正常，SA 降压已生效）；
+  - **[华南金牌 X99-AD3](Huananzhi-X99-AD3/README.md)**（修理锅的钢：十相供电版已进入 Win11，HD7850/P104 受显卡限制未开 ReBAR）及 [X99-TF V3.0](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)（DPP8425：40HX 矿卡外其余功能正常）。
+- **全仓补齐 13 个 `fparts.txt` 的 `FM25W128` 等 16MB 芯片定义**：向此前未包含 `FM25W128` 的 13 个主板目录 `fparts.txt`（含 `Jingyue-X99M-GAMING-D3-ARGB`、`Koenao-X99-D3M4`、`Huananzhi-X99-TF-V3.0`、`Huananzhi-X99-AD3` 等）统一补充 `FM25W128, 0xA12818, 0x8000000, 0x1000, 0x20, 64, 0` 等 16MB SPI 芯片条目，避免 FPT 刷写报 `Error 103`。
+
+---
+
 ## 2026-12-12
 
 ### ⚡ 全仓 45 款主板统一升级 `v5.1`：S3 唤醒保活、PL1 `Tau` / `SVID` 控制、全系收敛 `v5.1` 与 `PL1/PL2 = Auto`

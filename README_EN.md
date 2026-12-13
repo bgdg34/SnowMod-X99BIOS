@@ -39,6 +39,7 @@
 
 ### 📢 Recent Updates
 
+* **2026-12-13 (Community Check-ins & `FM25W128` Added to `fparts.txt`)**: Based on community feedback from Bilibili video [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC), promoted 7 boards to `✅ Community-tested`: [JGINYUE X99M GAMING D3/ARGB](Jingyue-X99M-GAMING-D3-ARGB/README_EN.md) (肆肆幺零), [JGINYUE X99M-PLUS D3 V3.1 / V4.0](Jingyue-X99M-PLUS-D3-V4.0/README_EN.md) (Destroy毁海 / 本心依旧在), [HUANANZHI X99-T8 GAMING V6.0](Huananzhi-X99-T8-V6.0/README_EN.md) (z栎樗z), [KOENAO X99-D3M4](Koenao-X99-D3M4/README_EN.md) (米咻丶 / 新时代的废弃物 / 起笔就很愁), [KOENAO ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README_EN.md) (大西瓜没你甜), [KOENAO X99D4M4](Koenao-X99D4M4/README_EN.md) (激棍浩克), and [KOENAO X99-EV3](Koenao-X99-EV3/README_EN.md) (梅麗阿泰斯); also logged additional successful flash reports for [ANGXUN X99-XD3](Angxun-X99-XD3/README_EN.md) (魔力小鱼人 / 我的一切呢 / 柳橙飞), [JGINYUE X99-TI D3 PLUS](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README_EN.md) (评论不存在ljbz), and [HUANANZHI X99-AD3](Huananzhi-X99-AD3/README_EN.md) (修理锅的钢), and synced `FM25W128` (`0xA12818`) and extra 16MB SPI flash chip definitions into all 13 `fparts.txt` files that previously lacked them to resolve FPT Error 103.
 * **2026-12-12 (Full 45-Board `v5.1` Release)**: Unified all **45 boards** (including the 7 previously Classic-primary verified boards, removing redundant `*_V5` variants) and `_DEF` builds onto **`SnowMod v5.1`** (`12/12/2026`): changed default `PL1 / PL2` to **`Auto`** matching stock behavior (running at CPU factory fused TDP `1.0x / 1.2x` via `MSR 0x614`, with `300W / 350W` clamp when manually overridden; Socket-1 PCU CSR `Tau` mirrored on dual-socket `X99MpAll`), fixed `PL1 Tau` (`1–56 s`) and direct `SVID` control, injected XIP 32-bit `A134S3Pei` into `FV[2]` for S3 resume persistence (enabling `ACPI Sleep State = S3` on S3-capable sweetspot builds), and added VRM thermal/power safety warnings.
 * **2026-12-11 (Convergence & Fixes)**: Rebuilt all **38 `v5` primary images**, `_DEF` variants, and **7 optional `*_V5` builds** with `A134C001` v5-C (`MSR 0x620` Dynamic Uncore fix), unified 3-site `PpmInitialize` patches + PE CheckSum, and active NVRAM sync across all **45 boards** (`v5` users are advised to re-flash the 8MB BIOS region when convenient; the 7 verified Classic builds need no re-flash if stable).
 * **2026-12-11 (New Boards & Diagnostics)**: Added [HUANANZHI X99-F8D V2.0 Dual-Socket](Huananzhi-X99-F8D-V2.0/README_EN.md) and [KOENAO ZX-99EV3 V2.0](Koenao-X99-EV3-V2.0/README_EN.md), added Windows runtime diagnostic script [`tools/SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat), and published the E5 fused TDP / dynamic uncore deep dive.
@@ -110,7 +111,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Huananzhi-X99-T8-V6.0/README_EN.md"><strong>X99-T8 GAMING V6.0</strong></a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-t8-v6-0/#checkin">Check-in</a></td>
     </tr>
@@ -203,7 +204,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Jingyue-X99M-PLUS-D3-V4.0/README_EN.md"><strong>X99M-PLUS D3 V3.1 / V4.0</strong> (<code>X9MP2004</code> · same-source ReBAR)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99M-PLUS-D3-V4.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-d3-v4-0/#checkin">Check-in</a></td>
     </tr>
@@ -231,7 +232,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Jingyue-X99M-GAMING-D3-ARGB/README_EN.md"><strong>X99M GAMING D3/ARGB</strong></a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-gaming-d3-argb/#checkin">Check-in</a></td>
     </tr>
@@ -340,7 +341,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Koenao-X99D4M4/README_EN.md"><strong>X99D4M4</strong> (<code>ZX-X99D4M4 V1.13</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99d4m4/#checkin">Check-in</a></td>
     </tr>
@@ -354,7 +355,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Koenao-X99-EV3/README_EN.md"><strong>X99-EV3</strong> (<code>ZX-99EV3 V1.51</code> · same-source ReBAR)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99-ev3/#checkin">Check-in</a></td>
     </tr>
@@ -368,14 +369,14 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Koenao-X99-D3M4/README_EN.md"><strong>X99-D3M4</strong> (<code>X99M4005</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99-d3m4/#checkin">Check-in</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-ZX-X99D3-V2.0/README_EN.md"><strong>ZX-X99D3 V2.0</strong> (<code>JX9D3205</code> · 2026-09-17 stock · native ReBAR + <code>0x0081</code> memory menu)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v2-0/#checkin">Check-in</a></td>
     </tr>

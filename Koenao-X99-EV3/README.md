@@ -1,7 +1,7 @@
 # 科脑 / PlexHD X99-EV3（定制版 BIOS）
 
 > **适用主板**：科脑 / PlexHD / Atermiter `ZX-99EV3 V1.51`（`$FID: A9EV3403`，16 MB SPI Flash；经核对与早期 `V1.31 (KLX99109)` 硬件基座一致）
-> **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 默认值与指令级重定位静态校验，尚待实机上电反馈）
+> **验证状态**：✅ 社区已实测（B 站玩家 [梅麗阿泰斯](https://www.bilibili.com/video/BV1mQCqz5ExC) 实机验证老版 `ZX-99EV3 V1.31` 刷入本 `X99-EV3 V1.51` 固件运行正常，实证 `V1.31 / V1.51` 同基座兼容）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip) · [📄 官方原厂底包备份](bak/ZX-99EV3_V1.51.rom)
 
 本定制版 BIOS 基于 e5450.com 收录的 **`ZX-99EV3 V1.51`（`$FID: A9EV3403`, Build `03/31/2023`）** 原厂 16 MB 底包 [`bak/ZX-99EV3_V1.51.rom`](bak/ZX-99EV3_V1.51.rom) 深度定制，提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5）、移植原生 Resizable BAR 以及隐藏超频与内存时序菜单全解锁**，同时完整保留原厂 IFD/ME、温控与网卡/声卡驱动。
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 / PlexHD / Atermiter `ZX-99EV3`（`V1.51` / `A9EV3403` 基座，16 MB SPI Flash）**。本固件目前 **⚠️ 暂未实机测试**，刷写前务必保证供电稳定、勿在高负载下操作，并建议保留备份或编程器以防万一。
+> 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 / PlexHD / Atermiter `ZX-99EV3`（`V1.51 / A9EV3403` 及兼容的 `V1.31 / KLX99109` 基座，16 MB SPI Flash）**。本固件已获 **✅ 社区已实测**（B 站玩家 [梅麗阿泰斯](https://www.bilibili.com/video/BV1mQCqz5ExC) 使用老版 `ZX-99EV3 V1.31` 刷入正常运行），刷写前仍请保证供电稳定并保留原厂备份或编程器以防万一。
 > 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G/ReBAR 与鸡血/C-State/ASPM 调优）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`EV3ZH_DEF_8M.bin` / `EV3ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`FLASH_WINDOWS_EV3_BIOS_ONLY.bat`**，仅覆盖 8 MB BIOS 区域，完全不动主板原厂 IFD 与 Intel ME 分区，安全性最高。
 

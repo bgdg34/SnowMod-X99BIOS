@@ -2,7 +2,7 @@
 
 > **Supported Motherboard**: JGINYUE X99M GAMING D3/ARGB (`$FID = X9MPS007`, 2026-03-18, Single-Socket LGA2011-3 DDR3, 16 MB SPI Flash)
 >
-> **Verification Status**: `⚠️ Untested on real hardware` (all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store defaults sync, and byte-for-byte stock IFD/ME verification passed, awaiting real-hardware power-on feedback)
+> **Verification Status**: `✅ Community-tested` (confirmed flashed successfully on real hardware by Bilibili user [肆肆幺零](https://space.bilibili.com/393610056) with `E5-2696 v3` at `IA -70 / CLR -50`, stable at `3.5 GHz` all-core under AIDA64 stress test; `FM25W128` 16MB SPI flash definition has also been added to `fparts.txt`; all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store defaults sync, and byte-for-byte stock IFD/ME verification passed)
 >
 > **Quick Entry**: [📦 Download One-Click Flash Kit (`X99M-GAMING-D3-ARGB-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip) ｜ [中文说明](README.md)
 
@@ -23,7 +23,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **This release is currently `⚠️ Untested on real hardware`**: Double-check that your board is **JGINYUE X99M GAMING D3/ARGB** (Single-Socket LGA2011-3 DDR3, 16 MB SPI Flash) before flashing; never cross-flash across models, and keep a stock backup or SPI programmer ready.
+> 1. **Verify board model & community verification**: This release is **`✅ Community-tested`** (confirmed flashed on real hardware by Bilibili user [肆肆幺零](https://space.bilibili.com/393610056)). Still double-check that your board is **JGINYUE X99M GAMING D3/ARGB** (Single-Socket LGA2011-3 DDR3, 16 MB SPI Flash) before flashing; never cross-flash across models, and keep a stock backup or SPI programmer ready.
 > 2. **Interactive Prompt Choice `[1]` Sweet-Spot Default vs `[2]` Stock Default (`_DEF`)**: The flash script asks you to pick a variant—**for modern UEFI-capable GPUs, choose `[1]` (Sweet-Spot Default)**, which disables CSM and enables Above 4G/ReBAR plus turbo efficiency tuning by default; if you use a **legacy GPU / non-GOP display card that shows no output with CSM disabled**, choose **`[2]` (Stock Default `MGD3ZH_DEF_8M.bin` / `MGD3ZH_DEF.ROM`)**, which preserves all modded features (SimSun 16px bitmap font, turbo/undervolt tuning, unlocked menus) while restoring stock default switches (CSM Enabled, Above 4G/ReBAR Disabled).
 > 3. **Prefer the 8 MB BIOS-Only Flash Script ([`FLASH_WINDOWS_MGD3_BIOS_ONLY.bat`](FLASH_WINDOWS_MGD3_BIOS_ONLY.bat))**: Writes only the upper 8 MB BIOS region without touching the stock lower 8 MB IFD/ME—lowest risk, with hardware pre-checks, auto-backup, and read-back verification; extract to a **short ASCII-only path** (e.g. `D:\MGD3\`), run as Administrator, and never cut power during flashing.
 
@@ -64,6 +64,10 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 ---
 
 ## ❓ FAQ & Rollback
+
+- **Q: Windows `fptw64` fails on the first run, or reports `Error 103` (unrecognized SPI flash chip)?**
+  - **Driver / security block on first run**: Open **Windows Security → Device security → Core isolation**, turn off the Core isolation toggles (such as Memory integrity), **reboot Windows**, and run the flash script as Administrator again.
+  - **`Error 103` (unknown flash part)**: This kit now includes **`FM25W128`** (`FM25W128,    0xA12818, 0x8000000,  0x1000, 0x20, 64, 0`) and other common 16MB SPI chip entries at the end of `fparts.txt`. If your board revision uses another unlisted chip, inspect the chip model/JEDEC ID via `AFUWINGUI` and append its entry to `fparts.txt` before re-running.
 
 - **Q: Black screen / unable to enter OS after flashing, or older GPU shows no display?**
   - If you use a non-GOP legacy GPU and flashed `[1]` Sweet-Spot Default, disabling CSM by default may prevent display output. Clear CMOS first and use a modern GPU to enable `CSM Support` in BIOS, or re-run the flash script and choose **`[2]` Stock Default (`MGD3ZH_DEF_8M.bin`)**.

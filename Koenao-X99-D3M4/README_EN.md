@@ -1,7 +1,7 @@
 # KOENAO X99-D3M4 (Modded BIOS)
 
 > **Supported Motherboard**: KOENAO X99-D3M4 (Single-socket LGA2011-3, `$FID = X99M4005`, 16 MB SPI Flash)
-> **Verification Status**: ⚠️ Not yet hardware-tested (all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, byte-identical stock IFD/ME verification, and `capstone` disassembly audits have passed; real-hardware power-on feedback is pending)
+> **Verification Status**: ✅ Community-tested (confirmed flashed and running normally by Bilibili users [米咻丶](https://www.bilibili.com/video/BV1mQCqz5ExC#reply322710423329), [新时代的废弃物](https://www.bilibili.com/video/BV1mQCqz5ExC) with ReBAR active, and [起笔就很愁](https://www.bilibili.com/video/BV1mQCqz5ExC); `FM25W128` 16MB flash definition has also been added to `fparts.txt`; all FV/FFS checksums, LZMA round-trips, zero-missing-glyph SimSun 16px bitmap font, 4-store default synchronization, byte-identical stock IFD/ME verification, and `capstone` disassembly audits have passed)
 > **Quick Entry**: [📦 Download All-in-One Flash Kit (Release Zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip) · [📄 Stock Base Image Backup](bak/X99D3M4_dump.bin) ｜ [中文说明](README.md)
 
 This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) (`$FID = X99M4005`, BIOS Version `5.11` / Date `03/06/2024`), providing **Chinese–English reference-and-annotation menus, E5 v3 all-core turbo unlock with 3-rail independent undervolting, native Resizable BAR out of the box, and full unlocking of hidden memory timing menus**, while leaving stock IFD/ME and hardware drivers completely intact.
@@ -21,7 +21,7 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Hardware Revision**: Confirm your board is **KOENAO X99-D3M4 (Single-socket LGA2011-3, 16 MB SPI Flash)**. This firmware is currently **⚠️ not yet hardware-tested**; ensure stable power before flashing and keep a backup or hardware programmer on hand.
+> 1. **Verify Motherboard Model & Hardware Revision**: Confirm your board is **KOENAO X99-D3M4 (Single-socket LGA2011-3, 16 MB SPI Flash)**. This firmware is **✅ Community-tested** (3 Bilibili community reports confirmed flashing, ReBAR, and tuning options working); still ensure stable power before flashing and keep a backup or hardware programmer on hand.
 > 2. **Select `[1]` Sweet-Spot Defaults or `[2]` Stock-Defaults (`_DEF`) Based on Your GPU**: The flash script interactively asks you to choose a version—**for modern UEFI GOP GPUs, choose `[1]` Sweet-Spot Defaults Edition** (CSM disabled, Above 4G / Re-Size BAR and stability tuning enabled by default); **for legacy / non-GOP display GPUs, choose `[2]` Stock-Defaults Edition (`D3M4ZH_DEF_8M.bin` / `D3M4ZH_DEF.ROM`)**, which restores CSM enabled and Above 4G/ReBAR disabled by default to prevent a black screen while keeping 100% of the modded features (Chinese–English reference-and-annotation UI, turbo/undervolt, microcode cleanup, native ReBAR, and unlocked menus).
 > 3. **Prefer the 8 MB BIOS-Only Flash Script**: On Windows, strongly prefer running **`FLASH_WINDOWS_D3M4_BIOS_ONLY.bat`**, which updates only the 8 MB BIOS region and leaves stock IFD and Intel ME partitions untouched for maximum safety.
 

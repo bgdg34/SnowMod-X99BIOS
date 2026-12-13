@@ -41,6 +41,7 @@ $Variants = @(
 $MenuPrompt = '请输入选项编号 [1/2] (其他键退出): '
 $NoticeLines = @(
     '建议优先使用 FLASH_WINDOWS_K9D4_BIOS_ONLY.bat 仅刷 8MB BIOS 区。'
+    '本 16MB 镜像仅适用 X99-K9 V5.2（C612 南桥 / SPS 3.1.3.72 / X9XK9008），B85/H81/Q87 南桥或 V1/V2 老批次切勿跨刷！'
     '本脚本适用于需要完整写入 16MB 镜像的场景；刷写期间切勿断电！'
 )
 $AckPrompt = '确认整片写入 16MB %TARGET_IMG%? 输入 Y 确认，其他键退出 [Y/N]: '

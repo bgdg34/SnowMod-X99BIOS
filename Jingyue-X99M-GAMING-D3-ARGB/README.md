@@ -2,7 +2,7 @@
 
 > **适用主板**：精粤 X99M GAMING D3/ARGB（`$FID = X9MPS007`，2026-03-18，单路 LGA2011-3 DDR3，16 MB SPI Flash）
 >
-> **验证状态**：`⚠️ 暂未实机测试`（已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步及原厂 IFD/ME 逐字节一致性校验，尚待实机上电反馈）
+> **验证状态**：`✅ 社区已实测`（B 站玩家 [肆肆幺零](https://space.bilibili.com/393610056) 实机刷入成功，搭配 `E5-2696 v3`（`IA -70 / CLR -50`）AIDA64 烤鸡全核 `3.5GHz` 稳定；同时已为 `fparts.txt` 补齐 `FM25W128` 16MB 芯片定义，已完成全部 FV/FFS 校验和、LZMA 回环、SimSun 16px 零缺字点阵、四重默认存储同步及原厂 IFD/ME 逐字节一致性校验）
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99M-GAMING-D3-ARGB-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip)
 
@@ -23,7 +23,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **本版本当前为 `⚠️ 暂未实机测试`**：刷写前请务必核对主板型号为 **精粤 X99M GAMING D3/ARGB**（单路 LGA2011-3 DDR3，16 MB SPI Flash），切勿跨型号刷写，建议保留原厂备份或自备编程器应急。
+> 1. **核对主板型号与实测说明**：本版本已获 **`✅ 社区已实测`**（B 站玩家 [肆肆幺零](https://space.bilibili.com/393610056) 实机刷入成功）。刷写前仍请务必核对主板型号为 **精粤 X99M GAMING D3/ARGB**（单路 LGA2011-3 DDR3，16 MB SPI Flash），切勿跨型号刷写，建议保留原厂备份或自备编程器应急。
 > 2. **刷写脚本交互选择 `[1]` 甜点默认版 vs `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时会提示选择版本——**现代支持 UEFI 的显卡请选 `[1]`（甜点默认版）**，默认关闭 CSM 并开启 Above 4G/ReBAR 与鸡血能效优化；如果您使用的是**关闭 CSM 后无法显示的老显卡 / 无 GOP 亮机卡**，请选择 **`[2]`（原版默认版 `MGD3ZH_DEF_8M.bin` / `MGD3ZH_DEF.ROM`）**，它会完整保留 SimSun 16px 点阵字库、鸡血调压、菜单解锁等全部魔改功能，但恢复原厂默认开关（默认开启 CSM、关闭 Above 4G/ReBAR）。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_MGD3_BIOS_ONLY.bat`](FLASH_WINDOWS_MGD3_BIOS_ONLY.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\MGD3\`）再以管理员身份运行，刷写期间切勿断电。
 
@@ -64,6 +64,10 @@
 ---
 
 ## ❓ 常见问题与回退
+
+- **Q：Windows 运行 `fptw64` 刷写时报错，或提示 `Error 103` 无法识别 BIOS 芯片怎么办？**
+  - **首次刷写报驱动/权限拦截**：请在 **Windows 安全中心 → 设备安全性 → 内核隔离** 中关闭相关开关（如内存完整性等）并**重启电脑**后，再以管理员身份运行刷写脚本。
+  - **报 `Error 103`（未识别 Flash 芯片）**：本套件已于 `fparts.txt` 末尾补充 **`FM25W128`**（`FM25W128,    0xA12818, 0x8000000,  0x1000, 0x20, 64, 0`）等常见 16MB 芯片定义；若主板批次更换了其他冷门芯片导致仍报 103，可用 `AFUWINGUI` 读取芯片型号/JEDEC ID，并在 `fparts.txt` 末尾按同样格式追加后重跑。
 
 - **Q：刷完开机黑屏进不去系统，或老显卡无画面显示怎么办？**
   - 若使用无 GOP 支持的老显卡且刷入了 `[1]` 甜点默认版，默认关闭 CSM 可能导致无法点亮。可先尝试清 CMOS 后用现代亮机卡进 BIOS 开启 `CSM Support`，或重新运行刷写脚本选择 **`[2]` 原版默认版（`MGD3ZH_DEF_8M.bin`）**。

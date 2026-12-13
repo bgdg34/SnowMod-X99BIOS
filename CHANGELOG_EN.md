@@ -6,6 +6,30 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-13
+
+### 🛠️ Board-Specific Fixes: JGINYUE X99M-H D3 No-POST & MACHINIST X99-K9 Revision Guard
+- **[JGINYUE X99M-H D3](Jingyue-X99M-H-D3/README_EN.md) (no POST after flashing)**: Padded the misaligned 2nd inner section (`0x10f44..0x10f56`, +2 bytes) inside the decompressed `PciBus` (`3C1DE39F`) stream to 4-byte alignment and re-wrapped the LZMA FFS; restored stock bytes at `0xFFD000..0xFFD00F` and normalized the empty `FIT[4]` entry to `0xFF`. `UEFIExtract` now reports 0 `parseSections` warnings. Re-exported all 4 images (Sweet-Spot / `_DEF` × 16MB / 8MB) and refreshed checksums; fixed the leftover `HUANANZHI X99-QD4` model text in the flash script. Bricked boards should be recovered by writing the full 16MB `.ROM` with an SPI programmer, then clearing CMOS.
+- **[MACHINIST X99-K9](Juxieshi-X99-K9/README_EN.md) (black screen / no response)**: This firmware only targets **V5.2 (C612 PCH / SPS 3.1.3.72 / `X9XK9008` / 2025-05-05 / 16MB SPI)**. Same-name B85/H81/Q87 desktop-PCH or V1/V2 revisions must NOT be cross-flashed. Added this to README and both flash scripts (`$NoticeLines` + `PcbCheckNote`), removed leftover `HUANANZHI X99-QD4` text, and clarified that SPI programmers must write the full 16MB `.ROM` (never the `_8M.bin`).
+- **Repo-wide flash-script template cleanup**: 10 more boards (`Aigo-X99-D3MAX`, `Angxun-X99-P3`, `Angxun-X99M-DM3-V3.2`, `Huananzhi-X99-AD3-V3.0`, `Huananzhi-X99-CD4-GAMING`, `Huananzhi-X99-T8-V2.0`, `Jingsha-X99-V1.0`, `Jingyue-X99M-GAMING-D4`, `Jingyue-X99M-PLUS-D4-V4.1`, `Juxieshi-F-X9D-D4`) still had `Built for HUANANZHI X99-QD4 V1.0 (H81X9903)` in their `FLASH_WINDOWS_*_BIOS_ONLY.bat` English notice; replaced with each board's real model and `$FID`.
+
+### ✅ Community Check-ins (7 Newly Verified Boards from Bilibili BV1mQCqz5ExC) & `FM25W128` Added to `fparts.txt`
+- **Promoted 7 boards to `✅ Community-tested` (from Bilibili video [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC) comments)**:
+  - **[JGINYUE X99M GAMING D3/ARGB](Jingyue-X99M-GAMING-D3-ARGB/README_EN.md)** ([肆肆幺零](https://space.bilibili.com/393610056): disabled Core Isolation + added `FM25W128` to resolve Error 103, stable at `3.5 GHz` all-core on `E5-2696 v3` with `IA -70 / CLR -50` under AIDA64);
+  - **[JGINYUE X99M-PLUS D3 V3.1 / V4.0](Jingyue-X99M-PLUS-D3-V4.0/README_EN.md)** (Destroy毁海: V3.1/V4.0 `X9MP2004` 6-phase quad-channel DDR3 memory OC working; 本心依旧在: V3.1 flashed & running FPU);
+  - **[HUANANZHI X99-T8 GAMING V6.0](Huananzhi-X99-T8-V6.0/README_EN.md)** (z栎樗z: kit flashed cleanly; all features working except onboard debug POST LED stays off);
+  - **[KOENAO X99-D3M4](Koenao-X99-D3M4/README_EN.md)** (3 users: 米咻丶, 新时代的废弃物 with ReBAR enabled, 起笔就很愁);
+  - **[KOENAO ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README_EN.md)** (大西瓜没你甜: 8M Sweet-Spot `JX9D3205` working normally; isolated reports noted missing memory timing menu or garbled BIOS UI on other revisions);
+  - **[KOENAO X99D4M4](Koenao-X99D4M4/README_EN.md)** (激棍浩克: Windows flash running normally; isolated reports noted black screen/missing timings/logo mismatch—use `_DEF` for non-GOP GPUs);
+  - **[KOENAO X99-EV3](Koenao-X99-EV3/README_EN.md)** (梅麗阿泰斯: earlier `ZX-99EV3 V1.31` runs `X99-EV3 V1.51` normally).
+- **Additional check-ins on already-verified boards**:
+  - **[ANGXUN X99-XD3](Angxun-X99-XD3/README_EN.md)** (3 users: 魔力小鱼人, 我的一切呢, 柳橙飞 on `E5-2698B v3` at `IA -60 / Ring -30`);
+  - **[JGINYUE X99-TI D3 PLUS](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README_EN.md)** (评论不存在ljbz: memory OC/timings and v5 SA undervolt working);
+  - **[HUANANZHI X99-AD3](Huananzhi-X99-AD3/README_EN.md)** (修理锅的钢: 10-phase booted into Win11, GPU-limited ReBAR) & [X99-TF V3.0](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) (DPP8425: all features normal except 40HX mining card without ReBAR).
+- **Synced `FM25W128` and extra 16MB SPI flash entries across 13 `fparts.txt` files**: Updated the 13 board directories that previously omitted `FM25W128, 0xA12818, 0x8000000, 0x1000, 0x20, 64, 0` (including `Jingyue-X99M-GAMING-D3-ARGB`, `Koenao-X99-D3M4`, `Huananzhi-X99-TF-V3.0`, `Huananzhi-X99-AD3`, etc.) to prevent FPT `Error 103`.
+
+---
+
 ## 2026-12-12
 
 ### ⚡ Full 45-Board `v5.1` Upgrade: S3 Resume Persistence, PL1 `Tau` / `SVID` Control, Unified `v5.1` & `PL1/PL2 = Auto`

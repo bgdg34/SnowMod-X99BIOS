@@ -1,7 +1,7 @@
 # KOENAO ZX-X99D3 V2.0 (Modded BIOS)
 
 > **Supported Motherboard**: KOENAO `ZX-X99D3 V2.0` (`$FID = JX9D3205`, 2026-09-17 vendor public release, SIO `NCT6796D`, 16 MB SPI Flash)
-> **Verification Status**: ⚠️ Not yet hardware-tested (full firmware structure, checksums, font, `$SPF`/NVAR 4-store defaults, and instruction-level static audits passed; real-hardware power-on feedback pending)
+> **Verification Status**: ✅ Community-tested (Bilibili user [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed 8M Sweet-Spot build `JX9D3205` flashed and running normally; note: isolated reports mentioned missing memory timing menu or garbled BIOS UI on differing revisions—verify `$FID = JX9D3205` and keep a backup)
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Koenao-ZX-X99D3-V2.0-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip) · [📄 Stock 16MB Base Backup](bak/JX9D3205.bin) ｜ [中文说明](README.md)
 
 Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak/JX9D3205.bin`](bak/JX9D3205.bin). **No manual external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese UI, with native ReBAR enabled out of the box.
@@ -21,7 +21,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Untested Notice & Model Verification**: This firmware is **⚠️ not yet hardware-tested** (all checksums, LZMA streams, bitmap font checks, `audit-ffs`, and `capstone` disassembly audits are complete; real-hardware feedback is pending). Before flashing, verify your board model is **KOENAO `ZX-X99D3 V2.0` (`$FID = JX9D3205` / `NCT6796D`)**.
+> 1. **Model Verification & Community Feedback**: This firmware is **✅ Community-tested** (Bilibili user [大西瓜没你甜](https://www.bilibili.com/video/BV1mQCqz5ExC) confirmed 8M Sweet-Spot `JX9D3205` working normally; isolated reports noted missing memory timings or garbled BIOS UI on other board revisions). Before flashing, verify your board matches **KOENAO `ZX-X99D3 V2.0` (`$FID = JX9D3205` / `NCT6796D`)** and keep a stock backup.
 > 2. **Choose `[1]` or `[2]` When Flashing?**:
 >    - **`[1]` Sweet-Spot Defaults Edition (`ZXD3V2ZH_8M.bin` / `ZXD3V2ZH.ROM`, recommended for modern GPUs)**: Disables CSM, enables Above 4G and native ReBAR by default, and applies turbo/C-State/ASPM tuning.
 >    - **`[2]` Stock-Defaults Edition (`ZXD3V2ZH_DEF_8M.bin` / `ZXD3V2ZH_DEF.ROM`, legacy GPU compatibility)**: Keeps all modded features and Chinese–English reference menus while restoring all 4 default stores to stock factory defaults (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy or non-GOP GPUs that black-screen when CSM is disabled**.

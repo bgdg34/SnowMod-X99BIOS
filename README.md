@@ -39,6 +39,7 @@
 
 ### 📢 最近更新
 
+* **2026-12-13（社区实测同步 & `fparts.txt` 补全 `FM25W128`）**：根据 B 站视频 [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC) 评论区社区实测反馈，新增 7 款主板晋级 `✅ 社区已实测`：[精粤 X99M GAMING D3/ARGB](Jingyue-X99M-GAMING-D3-ARGB/README.md)（肆肆幺零）、[精粤 X99M-PLUS D3 V3.1 / V4.0](Jingyue-X99M-PLUS-D3-V4.0/README.md)（Destroy毁海 / 本心依旧在）、[华南金牌 X99-T8 GAMING V6.0](Huananzhi-X99-T8-V6.0/README.md)（z栎樗z）、[科脑 X99-D3M4](Koenao-X99-D3M4/README.md)（米咻丶 / 新时代的废弃物 / 起笔就很愁）、[科脑 ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README.md)（大西瓜没你甜）、[科脑 X99D4M4](Koenao-X99D4M4/README.md)（激棍浩克）与 [科脑 X99-EV3](Koenao-X99-EV3/README.md)（梅麗阿泰斯）；另记录 [昂迅 X99-XD3](Angxun-X99-XD3/README.md)（魔力小鱼人 / 我的一切呢 / 柳橙飞）、[精粤 X99-TI D3 PLUS](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md)（评论不存在ljbz）与 [华南金牌 X99-AD3](Huananzhi-X99-AD3/README.md)（修理锅的钢）等主板复测打卡；同时向仓库内此前缺失 `FM25W128` 等 16MB SPI 芯片定义的 13 个主板目录 `fparts.txt` 统一补全 `FM25W128`（`0xA12818`）等芯片条目，修复 Windows 刷写时可能出现的 FPT Error 103。
 * **2026-12-12（全仓 45 款主板统一升级 `v5.1`）**：全仓 **45 款主板**（含此前 7 款已验证经典主板，移除冗余 `*_V5` 分支，全系统一为单一 `v5.1`）及 `_DEF` 镜像统一升级至 **`SnowMod v5.1`**（日期 `12/12/2026`）——`PL1 / PL2` 改为与原厂一致的 **`Auto`**（按 `MSR 0x614` CPU 出厂熔丝 TDP 1.0x / 1.2x 自动运行，手动指定时上限 `300W / 350W`；双路同步 Socket 1 PCU CSR `Tau` 镜像）；修复 `PL1 Tau` 时间窗口（`1–56s`）与 `SVID` 通信直控；在 `FV[2]` 注入 32 位 XIP `A134S3Pei` 实现 S3 睡眠唤醒全状态恢复（并在支持 S3 选项的甜点版默认开启 S3）；同步补充供电散热安全警告。
 * **2026-12-11（全仓收敛与修复）**：全部 **38 款 `v5` 主镜像**、`_DEF` 及 **7 个可选 `*_V5` 镜像**升级至修复 `MSR 0x620` 动态北桥字节序的 `A134C001` v5-C，统一 `PpmInitialize` 3 点补丁与 PE 校验和，并完成全系 **45 款主板**活跃 NVRAM 同步（`v5` 用户建议按需重刷 8MB BIOS 区；7 款已验证 Classic 主镜像运行稳定无需重刷）。
 * **2026-12-11（新增主板与工具）**：新增 [华南金牌 X99-F8D V2.0 双路](Huananzhi-X99-F8D-V2.0/README.md) 与 [科脑 ZX-99EV3 V2.0](Koenao-X99-EV3-V2.0/README.md)；新增 Windows 免 UEFI Shell 诊断脚本 [`tools/SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat)，并在下方补充 E5 熔丝功耗墙与动态北桥深度对比。
@@ -110,7 +111,7 @@
     <tr>
       <td><a href="Huananzhi-X99-T8-V6.0/README.md"><strong>X99-T8 GAMING V6.0</strong></a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-T8-V6.0/X99-T8-V60-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-t8-v6-0/#checkin">打卡反馈</a></td>
     </tr>
@@ -203,7 +204,7 @@
     <tr>
       <td><a href="Jingyue-X99M-PLUS-D3-V4.0/README.md"><strong>X99M-PLUS D3 V3.1 / V4.0</strong>（<code>X9MP2004</code> · 同源移植 ReBAR）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D3-V4.0/X99M-PLUS-D3-V4.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-d3-v4-0/#checkin">打卡反馈</a></td>
     </tr>
@@ -231,7 +232,7 @@
     <tr>
       <td><a href="Jingyue-X99M-GAMING-D3-ARGB/README.md"><strong>X99M GAMING D3/ARGB</strong></a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-GAMING-D3-ARGB/X99M-GAMING-D3-ARGB-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-gaming-d3-argb/#checkin">打卡反馈</a></td>
     </tr>
@@ -340,7 +341,7 @@
     <tr>
       <td><a href="Koenao-X99D4M4/README.md"><strong>X99D4M4</strong>（<code>ZX-X99D4M4 V1.13</code>）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D4M4-V1.13/X99-D4M4-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99d4m4/#checkin">打卡反馈</a></td>
     </tr>
@@ -354,7 +355,7 @@
     <tr>
       <td><a href="Koenao-X99-EV3/README.md"><strong>X99-EV3</strong>（<code>ZX-99EV3 V1.51</code> · 同源移植 ReBAR）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.51/X99-EV3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99-ev3/#checkin">打卡反馈</a></td>
     </tr>
@@ -368,14 +369,14 @@
     <tr>
       <td><a href="Koenao-X99-D3M4/README.md"><strong>X99-D3M4</strong>（<code>X99M4005</code>）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D3M4/X99-D3M4-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99-d3m4/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
       <td><a href="Koenao-ZX-X99D3-V2.0/README.md"><strong>ZX-X99D3 V2.0</strong>（<code>JX9D3205</code> · 2026-09-17 公包 · 原厂原生 ReBAR + <code>0x0081</code> 时序菜单）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V2.0/Koenao-ZX-X99D3-V2.0-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v2-0/#checkin">打卡反馈</a></td>
     </tr>
