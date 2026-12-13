@@ -2,6 +2,12 @@ name: Build and Upload Flash Kits
 
 on:
   workflow_dispatch:
+    inputs:
+      target_tag:
+        description: "Optional single release tag to package/upload (leave empty for all boards)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -16,6 +22,7 @@ jobs:
       - name: Package and upload complete flash kits
         env:
           GH_TOKEN: ${{ github.token }}
+          TARGET_TAG: ${{ inputs.target_tag }}
         run: |
           set -euo pipefail
 
@@ -25,6 +32,10 @@ jobs:
             local tag="$1"
             local dir="$2"
             local zip_name="$3"
+
+            if [[ -n "${TARGET_TAG:-}" && "${TARGET_TAG}" != "${tag}" ]]; then
+              return 0
+            fi
 
             local stage="/tmp/stage_${tag}"
             rm -rf "$stage"
@@ -45,7 +56,7 @@ jobs:
             if ! gh release view "$tag" >/dev/null 2>&1; then
               gh release create "$tag" --title "$tag (SnowMod-X99BIOS v5.1)" --notes-file "$dir/README.md" --target "${GITHUB_SHA}"
             fi
-            gh release upload "$tag" "/tmp/${zip_name}" "$dir"/*.ROM "$dir"/*_8M.bin --clobber
+            gh release upload "$tag" "/tmp/${zip_name}" "$dir"/*.ROM "$dir"/*_8M.bin "$dir"/diag/*.ROM "$dir"/diag/*_8M.bin --clobber
           }
 
           package_and_upload "X99-TF-V3R-ReBAR-Native" "Huananzhi-X99-TF-V3.0-ReBAR-Native" "X99-TF-V3R-flash-kit.zip"
