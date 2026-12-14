@@ -23,6 +23,7 @@
 > 1. **核对主板型号与硬件规格**：请务必确认主板为 **昂迅 X99-DD31 V1.1 双路（16 MB SPI Flash）** 后再刷写，切勿跨不同版型盲刷。
 > 2. **刷机时按显卡选择 `[1]` 或 `[2]`**：运行刷写脚本时会提示选择版本——主流支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`DD31ZH_8M.bin`，默认关 CSM、直接开原生 ReBAR，已统一升级至 **`SnowMod v5.1`**，搭载 `A134C001` v5.1 + [`src/Dd31MpAll.efi`](src/Dd31MpAll.efi) + `A134S3Pei`，支持 IA/CLR/SA 三路 `5–110 mV` 负压、`PL1/PL2 = Auto` 按出厂熔丝 TDP 运行与 S3 唤醒保活）；若使用老显卡、矿卡、无 GOP 显卡或不确定兼容性，请先选 **`[2]` 原版默认版**（`DD31ZH_DEF_8M.bin`，保留全部魔改功能但保持原厂默认开启 CSM，确保先安全点亮画面）。
 > 3. **优先仅刷 8 MB BIOS 区**：推荐优先运行 **`FLASH_WINDOWS_DD31_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_DD31.BIN`），不动主板原厂 IFD/ME 与网卡 MAC，风险更低、也方便随时回退。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 

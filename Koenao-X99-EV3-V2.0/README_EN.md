@@ -27,6 +27,7 @@ Deeply customized from the KOENAO `ZX-99EV3 V2.0` stock 16 MB firmware [`bak/ZX-
 >    - **`[2]` Stock-Defaults Edition (`EV3V2ZH_DEF_8M.bin` / `EV3V2ZH_DEF.ROM`, legacy GPU / dual-GPU compatibility)**: Keeps all modded features and Chinese–English reference menus while restoring all 4 default stores to stock factory defaults (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy or non-GOP display GPUs (such as older R5 240 / R9 models) that black-screen when CSM is disabled**.
 >    - **Dual-GPU (e.g., `CMP 40HX + R5 240`) Slot Tip**: After flashing and clearing CMOS, **install the display card with video outputs (`R5 240`) in primary PCIe slot 1 and the headless `CMP 40HX` mining card in the secondary slot**; if `R5 240` lacks pure UEFI GOP support and causes a black screen on the Sweet-Spot edition, flash **`[2]` Stock-Defaults Edition** instead (or temporarily use a GOP-capable GPU to enter BIOS and enable CSM).
 > 3. **Prefer Flashing Only the 8 MB BIOS Region**: Extract to a short ASCII-only path, then right-click **`FLASH_WINDOWS_EV3_V2_BIOS_ONLY.bat`** → Run as administrator (automatically verifies `8388608` bytes, backs up the existing region, and performs read-back verification after flashing without touching IFD/ME).
+> 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
 
@@ -102,10 +103,10 @@ Koenao-X99-EV3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `2b2ef91681565f2c1467c48c8c714ac6` | `41264949634a230b065b1c89b9d4db1d67d0a1ee64bb4b00ce4ac5b1c0e0f0ec` |
-| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `6839a33ed927a72ddfda9ecebdfeb9f5` | `0a794f5d6594d946ce1350343c5b9401846c1777165d315ba033b205469dabf3` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `d583853853cfb534187b2e86501df979` | `6d58f95eb8fc8fd24521bc91431720a69c5782caf368c5316f24310bbc23767a` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `e67e62cfaa395851bbaf5f8632e3893f` | `26ec5d8e4fe0d66c51796e2a98d17bace5685b45bd237fb483c2a5af9dc93052` |
+| **`EV3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `7ba5f114db2be41e0b8fbd89d248b9b2` | `41785600250622cac8c84cdf3f83ceef4cf5530444615900fa5a82354b9c1b88` |
+| **`EV3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `4e707bd68c5760f70cf079176fc7841d` | `ed2c14ce1ed5fb5b2c228653bb62984e1719aba97941c8d01b84fa8efeec8b31` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `6e8567fec7b5b183b748857f54235ee6` | `73b886dd3fc9edbf77cd65b9c76d3bfcfbf0e590ebceec8508d8ed60d11d66e3` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `2bb1c14d47a01b8a2bea116f43990605` | `4697059c630bfbdf654609b595c75035be27c4853d5d01051abb6d4ea906f271` |
 | [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | Stock 16MB base image (`99EV3408`) | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

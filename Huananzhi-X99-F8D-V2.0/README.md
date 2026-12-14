@@ -25,6 +25,7 @@
 >    - 现代支持 UEFI GOP 的显卡 + GPT 系统盘（含虚拟化 ESXi/PVE UEFI 引导）请选 **`[1]` 甜点默认版**（`F8DV2ZH_8M.bin`，默认关 CSM、开 Above 4G/原生 ReBAR）；
 >    - 老显卡、无 GOP 亮机卡、传统 MBR 引导或不确定兼容性，请选 **`[2]` 原版默认版**（`F8DV2ZH_DEF_8M.bin`，保留全部魔改功能与菜单解锁但默认开启 CSM）。
 > 3. **强烈推荐仅刷 8 MB BIOS 区**：优先运行 **`FLASH_WINDOWS_F8DV2_BIOS_ONLY.bat`**（自动备份原片至 `BACKUP_BIOS_PRE_F8DV2.BIN`、8MB 硬拦截与 `SHA256` 回读校验），不触碰原厂 IFD 与 ME。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 

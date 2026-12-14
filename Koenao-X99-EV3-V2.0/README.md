@@ -27,6 +27,7 @@
 >    - **`[2]` 原版默认版（`EV3V2ZH_DEF_8M.bin` / `EV3V2ZH_DEF.ROM`，老显卡 / 双卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 亮机卡（如老款 R5 240 / R9 等）准备**。
 >    - **双卡（如 `CMP 40HX + R5 240`）插槽提示**：刷完清 CMOS 后请**将带视频输出口的亮机卡（`R5 240`）插在 1 号主 PCIe 插槽、`CMP 40HX` 无输出矿卡插在副槽**；若 `R5 240` 不支持纯 UEFI GOP 导致甜点版黑屏，请改刷 **`[2]` 原版默认版**（或借支持 GOP 的显卡进 BIOS 开启 CSM）。
 > 3. **优先仅刷 8 MB BIOS 区**：解压到纯英文短路径后，右键以管理员身份运行 **`FLASH_WINDOWS_EV3_V2_BIOS_ONLY.bat`**（自动校验 `8388608` 字节、备份原片并在刷后回读校验，完全不动 IFD/ME）。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -102,10 +103,10 @@ Koenao-X99-EV3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`EV3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `2b2ef91681565f2c1467c48c8c714ac6` | `41264949634a230b065b1c89b9d4db1d67d0a1ee64bb4b00ce4ac5b1c0e0f0ec` |
-| **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `6839a33ed927a72ddfda9ecebdfeb9f5` | `0a794f5d6594d946ce1350343c5b9401846c1777165d315ba033b205469dabf3` |
-| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `d583853853cfb534187b2e86501df979` | `6d58f95eb8fc8fd24521bc91431720a69c5782caf368c5316f24310bbc23767a` |
-| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `e67e62cfaa395851bbaf5f8632e3893f` | `26ec5d8e4fe0d66c51796e2a98d17bace5685b45bd237fb483c2a5af9dc93052` |
+| **`EV3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `7ba5f114db2be41e0b8fbd89d248b9b2` | `41785600250622cac8c84cdf3f83ceef4cf5530444615900fa5a82354b9c1b88` |
+| **`EV3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `4e707bd68c5760f70cf079176fc7841d` | `ed2c14ce1ed5fb5b2c228653bb62984e1719aba97941c8d01b84fa8efeec8b31` |
+| **`EV3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `6e8567fec7b5b183b748857f54235ee6` | `73b886dd3fc9edbf77cd65b9c76d3bfcfbf0e590ebceec8508d8ed60d11d66e3` |
+| **`EV3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `2bb1c14d47a01b8a2bea116f43990605` | `4697059c630bfbdf654609b595c75035be27c4853d5d01051abb6d4ea906f271` |
 | [`bak/ZX-99EV3_V2.0.rom`](bak/ZX-99EV3_V2.0.rom) | `16,777,216` | 原厂 16MB 底包（`99EV3408`） | `57df71ed31e82dfde4d856b25106b397` | `1dbdc07afb687ae321a6a3710f63772370552630f679a4070b0d4e82dd5fb33c` |
 
 </details>

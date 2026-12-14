@@ -24,6 +24,7 @@ This modded BIOS is crafted from the KOENAO **X99-D3M4** stock 16 MB firmware [`
 > 1. **Verify Motherboard Model & Hardware Revision**: Confirm your board is **KOENAO X99-D3M4 (Single-socket LGA2011-3, 16 MB SPI Flash)**. This firmware is **✅ Community-tested** (3 Bilibili community reports confirmed flashing, ReBAR, and tuning options working); still ensure stable power before flashing and keep a backup or hardware programmer on hand.
 > 2. **Select `[1]` Sweet-Spot Defaults or `[2]` Stock-Defaults (`_DEF`) Based on Your GPU**: The flash script interactively asks you to choose a version—**for modern UEFI GOP GPUs, choose `[1]` Sweet-Spot Defaults Edition** (CSM disabled, Above 4G / Re-Size BAR and stability tuning enabled by default); **for legacy / non-GOP display GPUs, choose `[2]` Stock-Defaults Edition (`D3M4ZH_DEF_8M.bin` / `D3M4ZH_DEF.ROM`)**, which restores CSM enabled and Above 4G/ReBAR disabled by default to prevent a black screen while keeping 100% of the modded features (Chinese–English reference-and-annotation UI, turbo/undervolt, microcode cleanup, native ReBAR, and unlocked menus).
 > 3. **Prefer the 8 MB BIOS-Only Flash Script**: On Windows, strongly prefer running **`FLASH_WINDOWS_D3M4_BIOS_ONLY.bat`**, which updates only the 8 MB BIOS region and leaves stock IFD and Intel ME partitions untouched for maximum safety.
+> 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
 
@@ -125,10 +126,10 @@ Koenao-X99-D3M4/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `3d3e5f1fe821449bbbb3c1db919c6af0` | `2f301b1cd464a85d3b497bef7c5fbbcf86892967d8c3ee54c19ef69faf30ddf8` |
-| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `84ed356ed526bdab310283b3b9c67eb0` | `e31a9de2b3c7b86ca20e76c0e8f691ec86e464030a73684498469ceeacfceca8` |
-| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `0d0080ee4b6303415b82d020adce8bee` | `8d006caa0ff514789c88aaa1149d387c0d6d2558a1481f84a2b659dc9bc2d02d` |
-| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `42b6a3566572601a28464a263cd1cfb9` | `44e035b88c0801428d6273e9a7f93aff8bc128e58e1bf3f89aabd3a2c08d8a03` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `aef734adbf19957fcfad319eb8037589` | `1647a7f64d21f200164c36699d88f41314adfe39aa854997b2254f6aae32e8de` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (keeps stock defaults, legacy/non-GOP GPU compatible) | `19b595dead87bddb527571d9f3a65bf4` | `72095691a6b196822baa91f74c907cf7416c5b59450be6c5989b7968a0b94551` |
+| **`D3M4ZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `83a316a1e000352911ec4f3b69d1ee8d` | `b0196db01246a9aee2bc7d35e7d0fee6aaf0d753d4d01ffeac4ab34482988cb3` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, keeps stock defaults, legacy GPU compatible) | `d08d6e38ea50fbc114a40ad32e8afd67` | `5d7a5f22b6e8a712205408fe3231dd2ac60b55e3f6fe6eeb6f6b9cf535c748ab` |
 | [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | Stock 16MB base image | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

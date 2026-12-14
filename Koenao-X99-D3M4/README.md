@@ -24,6 +24,7 @@
 > 1. **核对主板型号与硬件版本**：请务必确认主板为 **科脑 KOENAO X99-D3M4（单路 LGA2011-3，16 MB SPI Flash）**。本固件已获 **✅ 社区已实测**（B 站 3 位玩家实机刷入成功，含 ReBAR 启用与完整调优选项验证），刷写前仍请保证供电稳定，并建议提前留存备份或准备编程器。
 > 2. **按显卡新旧选择 `[1]` 甜点默认版或 `[2]` 原版默认版（`_DEF`）**：运行刷写脚本时需交互选择版本——**现代支持 UEFI GOP 的显卡请选 `[1]` 甜点默认版**（默认关闭 CSM、开启 Above 4G / Re-Size BAR 与调优参数）；**老显卡 / 无 GOP 亮机卡请选 `[2]` 原版默认版（`D3M4ZH_DEF_8M.bin` / `D3M4ZH_DEF.ROM`）**，它会恢复默认开启 CSM、关闭 Above 4G/ReBAR 以防黑屏，同时完整保留中英对照与批注界面、鸡血调压、微码精简、原生 ReBAR 与菜单解锁等全部魔改功能。
 > 3. **优先使用仅刷 8 MB BIOS 区脚本**：Windows 下强烈推荐优先运行 **`FLASH_WINDOWS_D3M4_BIOS_ONLY.bat`**，只更新 8 MB BIOS 区域，完全不动原厂 IFD 与 Intel ME 分区，安全性最高。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -125,10 +126,10 @@ Koenao-X99-D3M4/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `3d3e5f1fe821449bbbb3c1db919c6af0` | `2f301b1cd464a85d3b497bef7c5fbbcf86892967d8c3ee54c19ef69faf30ddf8` |
-| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `84ed356ed526bdab310283b3b9c67eb0` | `e31a9de2b3c7b86ca20e76c0e8f691ec86e464030a73684498469ceeacfceca8` |
-| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `0d0080ee4b6303415b82d020adce8bee` | `8d006caa0ff514789c88aaa1149d387c0d6d2558a1481f84a2b659dc9bc2d02d` |
-| **`D3M4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `42b6a3566572601a28464a263cd1cfb9` | `44e035b88c0801428d6273e9a7f93aff8bc128e58e1bf3f89aabd3a2c08d8a03` |
+| **`D3M4ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `aef734adbf19957fcfad319eb8037589` | `1647a7f64d21f200164c36699d88f41314adfe39aa854997b2254f6aae32e8de` |
+| **`D3M4ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `19b595dead87bddb527571d9f3a65bf4` | `72095691a6b196822baa91f74c907cf7416c5b59450be6c5989b7968a0b94551` |
+| **`D3M4ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `83a316a1e000352911ec4f3b69d1ee8d` | `b0196db01246a9aee2bc7d35e7d0fee6aaf0d753d4d01ffeac4ab34482988cb3` |
+| **`D3M4ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `d08d6e38ea50fbc114a40ad32e8afd67` | `5d7a5f22b6e8a712205408fe3231dd2ac60b55e3f6fe6eeb6f6b9cf535c748ab` |
 | [`bak/X99D3M4_dump.bin`](bak/X99D3M4_dump.bin) | `16,777,216` | 原厂 16MB 底包 | `74ba47493916b43838b174c2ddf3d645` | `86346ab4ebef455070440ef825da928e86d43068c386c799ae9fe3e5e1edceff` |
 
 </details>

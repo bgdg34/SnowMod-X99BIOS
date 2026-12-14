@@ -1063,6 +1063,9 @@ If you encounter **no display / black screen at boot** or **GPU-Z reports Resiza
 
 > **Tip**: In short, **flash the default primary build if your GPU supports UEFI; if your GPU lacks UEFI support or you are unsure of your hardware/boot setup, flash the "Stock Defaults Preserved" `_DEF` companion build (`*_DEF.ROM` / `*_DEF_8M.bin`) first and adjust settings manually in BIOS**. If you already flashed the primary build and get a black screen, try **switching to HDMI** (or moving the GOP display GPU to the primary slot in dual-GPU setups), or enable `CSM Support` in BIOS.
 
+> [!WARNING]
+> **Prevent Garbled Chinese BIOS Text (Read if using `_DEF` or enabling CSM)**: **Never enable `Above 4G Decoding` while `Video = Legacy`**! Enabling `CSM + Video = Legacy + Above 4G` together maps modern GPUs' 64-bit VRAM BAR above 4 GB, causing Legacy VBE initialization to fail and fall back to 80×25 plain text mode (turning the localized Chinese BIOS UI into full-screen garbled characters). If your modern UEFI-GOP GPU needs 4G/ReBAR, flash the Sweet-Spot primary build and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep `Above 4G Decoding` disabled under `_DEF`. If garbled text has already occurred, power off and clear CMOS to recover.
+
 ---
 
 ## ❤️ Support This Project

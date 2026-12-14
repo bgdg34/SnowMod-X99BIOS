@@ -25,6 +25,7 @@
 > [!CAUTION]
 > 1. **务必核对主板版本（V4.1/V4.2 vs V3.1/V4.0）**：本套件仅适配 **精粤 X99M-PLUS D3 V4.1 / V4.2（`$FID = X9MP2009`，`2024-07-03` 套件）**；如果您的主板是早期 **V3.1 / V4.0（`$FID = X9MP2004`，`2022-02-23`）**，请前往 [`Jingyue-X99M-PLUS-D3-V4.0/`](../Jingyue-X99M-PLUS-D3-V4.0/README.md)。虽然本版已有社区 V4.2 实机反馈通过，刷前仍请务必备份原片或准备编程器应急。
 > 3. **优先使用 8 MB 纯 BIOS 区刷写脚本（[`FLASH_WINDOWS_X99MD3_BIOS_ONLY.bat`](FLASH_WINDOWS_X99MD3_BIOS_ONLY.bat)）**：仅刷写后 8 MB BIOS 区，不动主板原厂前 8 MB IFD/ME 区域，风险最低，且自带硬件预检、自动备份与回读校验；请将目录解压到**纯英文短路径**（如 `D:\X99MD3\`）再以管理员身份运行，刷写期间切勿断电。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 

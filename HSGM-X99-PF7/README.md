@@ -23,6 +23,7 @@
 >    - **`[1]` ReBarDxe 甜点默认版（`PF7ZH_8M.bin`）**：沿用 `ReBarDxe` 方案，默认关闭 CSM，进系统后需运行一次 `ReBarState.exe` 输入 `32` 开启 ReBAR。
 >    - **`[2]` / `[4]` 原版默认版（`*_DEF_*`，老显卡兼容）**：保留全部魔改功能与汉字菜单，仅把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
 > 3. **优先只刷 8 MB BIOS 区**：解压后请把文件夹放到**纯英文短路径**（例如 `C:\PF7\`），优先运行 **`FLASH_WINDOWS_PF7_BIOS_ONLY.bat`** 仅刷写 8 MB BIOS 区域——这样能完整保留你主板原机的 IFD/ME 与网卡 MAC 地址，风险最低。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ## 🚀 三步刷写与上手
 

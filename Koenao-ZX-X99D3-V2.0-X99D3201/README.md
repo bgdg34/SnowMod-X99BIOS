@@ -30,6 +30,7 @@
 >    - **`[2]` 原版默认版（`XD3201ZH_DEF_8M.bin` / `XD3201ZH_DEF.ROM`，老显卡 / 矿卡混插兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 显卡 / CMP 矿卡首槽亮机准备**。
 >    - 💡 **双卡混插提示**（如 `R5 240 + CMP 40HX`）：使用甜点版关 CSM 时请将带 UEFI GOP 的亮机卡插在第一条主 PCIe x16 槽，40HX 插副槽；40HX 因 VBIOS 本身不支持 ReBAR，GPU-Z 提示不支持属正常现象，且 40HX 魔改解锁驱动的代码 43 问题属显卡端驱动补丁限制。
 > 3. **优先仅刷 8 MB BIOS 区**：解压到纯英文短路径后，右键以管理员身份运行 **`FLASH_WINDOWS_XD3201_BIOS_ONLY.bat`**（自动校验 `8388608` 字节、备份原片并在刷后回读校验，不动 IFD/ME）。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -103,10 +104,10 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`XD3201ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `ca0fec17533a7f125ef4451228e8f83a` | `3001e00c72d801f098ddffe27798ab5d7b2a5e41695a16361bbac276670b316e` |
-| **`XD3201ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `221c2907f57d839bc30c113350a1babb` | `0b35617cb7cab306aff46a914824ac728a069404517c20c9cfe521b2459e47b5` |
-| **`XD3201ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `008c7886e70032d894db7695ac57d8eb` | `0b4a1ae0330a534e53e5139d8fe798e49746c1e4270c45ab66cc234670ac4329` |
-| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `24fd7ce77c4a24961171b9616191b711` | `741fa1d8e442bb15df673df21e064f215e5d992885fff6d3750ec8d5ebeb3e55` |
+| **`XD3201ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `a7f72ac91f8c062c457274433f06ce2f` | `6352ce181fe6a83f9d7fbfc382e563f3cdb2f4997b826748bc5a019951f3a5b9` |
+| **`XD3201ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `d50de313efcba320826aee851192bfd8` | `0bec2e5912d4e7d4760461b20b580d30458b6c3672b80233e98aa65583280ef7` |
+| **`XD3201ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `8ac62a3fe99ca0f29482ef11290fcbb6` | `d9e2fe84a456212f5884b9fa01edbbaaca9ed0bff5d653c9882b03c1ad223f75` |
+| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `d02526293b4708d3798a8c837283b21b` | `d65a9365f28783cef831c2d9979b40ae126bb6efbc7d6fd73d44fa961a223957` |
 | [`bak/ZX99D3.rom`](bak/ZX99D3.rom) | `16,777,216` | 原厂 16MB 备份底包（`X99D3201`） | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
 
 </details>

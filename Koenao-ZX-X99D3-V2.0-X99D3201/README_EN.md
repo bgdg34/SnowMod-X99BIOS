@@ -30,6 +30,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB hardware dump [`ba
 >    - **`[2]` Stock-Defaults Edition (`XD3201ZH_DEF_8M.bin` / `XD3201ZH_DEF.ROM`, legacy GPU / mining-card mixed-slot compatibility)**: Keeps all modded features and Chinese–English reference menus while restoring all 4 default stores to stock factory defaults (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy GPUs / non-GOP GPUs / CMP mining cards in the primary slot that black-screen when CSM is disabled**.
 >    - 💡 **Dual-GPU Mixed-Slot Tip** (e.g., `R5 240 + CMP 40HX`): When using the Sweet-Spot edition with CSM disabled, install the UEFI GOP-capable display GPU in the first primary PCIe x16 slot and the 40HX in a secondary slot; since the 40HX VBIOS itself does not support ReBAR, GPU-Z reporting ReBAR as unsupported on it is normal, and Code 43 on unlocked 40HX drivers is a GPU-side driver patch limitation.
 > 3. **Prefer Flashing Only the 8 MB BIOS Region**: Extract to a short ASCII-only path, then right-click **`FLASH_WINDOWS_XD3201_BIOS_ONLY.bat`** → Run as administrator (automatically verifies `8388608` bytes, backs up the existing region, and performs read-back verification after flashing without touching IFD/ME).
+> 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
 
@@ -103,10 +104,10 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`XD3201ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `ca0fec17533a7f125ef4451228e8f83a` | `3001e00c72d801f098ddffe27798ab5d7b2a5e41695a16361bbac276670b316e` |
-| **`XD3201ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `221c2907f57d839bc30c113350a1babb` | `0b35617cb7cab306aff46a914824ac728a069404517c20c9cfe521b2459e47b5` |
-| **`XD3201ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `008c7886e70032d894db7695ac57d8eb` | `0b4a1ae0330a534e53e5139d8fe798e49746c1e4270c45ab66cc234670ac4329` |
-| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `24fd7ce77c4a24961171b9616191b711` | `741fa1d8e442bb15df673df21e064f215e5d992885fff6d3750ec8d5ebeb3e55` |
+| **`XD3201ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `a7f72ac91f8c062c457274433f06ce2f` | `6352ce181fe6a83f9d7fbfc382e563f3cdb2f4997b826748bc5a019951f3a5b9` |
+| **`XD3201ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `d50de313efcba320826aee851192bfd8` | `0bec2e5912d4e7d4760461b20b580d30458b6c3672b80233e98aa65583280ef7` |
+| **`XD3201ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `8ac62a3fe99ca0f29482ef11290fcbb6` | `d9e2fe84a456212f5884b9fa01edbbaaca9ed0bff5d653c9882b03c1ad223f75` |
+| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `d02526293b4708d3798a8c837283b21b` | `d65a9365f28783cef831c2d9979b40ae126bb6efbc7d6fd73d44fa961a223957` |
 | [`bak/ZX99D3.rom`](bak/ZX99D3.rom) | `16,777,216` | Stock 16MB backup base image (`X99D3201`) | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
 
 </details>

@@ -22,6 +22,7 @@
 >    - **`[1]` 甜点默认版（`X99ED3ZH_8M.bin` / `X99ED3ZH.ROM`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
 >    - **`[2]` 原版默认版（`X99ED3ZH_DEF_8M.bin` / `X99ED3ZH_DEF.ROM`，老显卡兼容）**：保留全部魔改功能及中英对照与批注菜单，同时把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。
 > 3. **优先只刷 8 MB BIOS 区**：解压后请把目录放到**纯英文短路径**（例如 `C:\X99ED3\`），优先右键以管理员身份运行 **`FLASH_WINDOWS_X99ED3_BIOS_ONLY.bat`** 仅刷写 8 MB BIOS 区——不动原厂 IFD 与 ME，风险最低且自带字节校验与回读核对。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ## 🚀 三步刷写与上手
 

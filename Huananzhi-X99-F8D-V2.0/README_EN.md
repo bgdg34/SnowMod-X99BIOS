@@ -25,6 +25,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 >    - For modern UEFI GOP-capable GPUs + GPT OS drives (including ESXi/PVE UEFI hypervisor boots), choose **`[1]` Sweet-Spot Default** (`F8DV2ZH_8M.bin`, CSM off, Above 4G/native ReBAR on by default);
 >    - For legacy GPUs, non-GOP display cards, legacy MBR boot, or if unsure of compatibility, choose **`[2]` Stock-Defaults Variant** (`F8DV2ZH_DEF_8M.bin`, keeps all modded features and menu unlocks while enabling CSM by default).
 > 3. **Strongly Recommend Flashing Only the 8 MB BIOS Region**: Run **`FLASH_WINDOWS_F8DV2_BIOS_ONLY.bat`** first (auto-backs up to `BACKUP_BIOS_PRE_F8DV2.BIN`, enforces 8MB boundary guard, and runs `SHA256` read-back verification), leaving stock IFD and ME untouched.
+> 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
 

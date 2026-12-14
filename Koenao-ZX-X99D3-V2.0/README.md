@@ -26,6 +26,7 @@
 >    - **`[1]` 甜点默认版（`ZXD3V2ZH_8M.bin` / `ZXD3V2ZH.ROM`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
 >    - **`[2]` 原版默认版（`ZXD3V2ZH_DEF_8M.bin` / `ZXD3V2ZH_DEF.ROM`，老显卡兼容）**：保留全部魔改功能及中英对照菜单，仅将四重默认存储恢复为原厂默认（开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 黑屏的老显卡 / 无 GOP 显卡准备**。
 > 3. **优先仅刷 8 MB BIOS 区**：解压到纯英文短路径后，右键以管理员身份运行 **`FLASH_WINDOWS_ZXD3V2_BIOS_ONLY.bat`**（自动校验 `8388608` 字节、备份原片并在刷后回读校验，不动 IFD/ME）。
+> 4. **避免中文 BIOS 乱码**：使用 `_DEF` 原版默认版或开启 CSM 时，**切勿在 `视频 (Video) = 传统模式 (Legacy)` 状态下直接开启 `大于 4G 地址解码`（Above 4G Decoding）**（会导致传统 VBE 初始化失败、回退 80×25 纯文本模式而满屏乱码）。现代 UEFI 显卡如需开启 4G/ReBAR，请直接刷甜点版并断电清 CMOS，或在 BIOS 内按顺序操作：**先将 `CSM → 视频` 改为 `UEFI` 保存重启 → 再禁用 `CSM` → 最后开启 `Above 4G` / `ReBAR`**；无 GOP 老卡/矿卡保持 `_DEF` 默认关闭 4G 即可。若已出现乱码，断电清 CMOS 即可恢复。
 
 ---
 
@@ -99,10 +100,10 @@ Koenao-ZX-X99D3-V2.0/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `7d469ce3cae72494459f0bd15c3d8777` | `fb2cf4a9ceb90cb07dbc9ebee4e0659fd047d9616480ad6a31f519244760d093` |
-| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `944070d0e2c9fecf59027d5990289b81` | `4ea148b7d3dfd320c9467fb5b52804652548aeba949af66eee0febb5e71cef90` |
-| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `63ea25eb64242bfdcf5990cb3e8a6856` | `c8674f1e5c620c8ba93cd3bf3611dae76d6473bcfa887d8fb793a1859c4ce3b5` |
-| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `fa4dc42eda84fda74742fc5409d355ca` | `4c305901165ff5cb17d63e141575509010a0f6d0435c05e04c768c0091bbc6d1` |
+| **`ZXD3V2ZH.ROM`** | `16,777,216` | 甜点版 16MB 完整镜像 | `fd7482ad8e8cc949423b0d3c405a4cc9` | `db8598cbaffabb6f6adcf95826367f2d09c5f2ecc01ff5cb4c582f384f0bee67` |
+| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | 甜点版 8MB 纯 BIOS Region | `db72cc077eaf5cadae64da403102629c` | `aa1ad60add32dfd89ca0bb64205e19241495620169247456687e1bdeb5fb4913` |
+| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（老显卡兼容） | `514d3f7db3a65a59b9dc1310aa82aa24` | `f410204117d5edb1f2c2b1f82d86c1709b2a57f25a86a48930bdb95135ee2124` |
+| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（老显卡兼容） | `b1881bde8cf92063789f5ce6cbcbc487` | `6a68c117378228f69867d2b2cbcf0cbd2137e37504bbcaa45140dca70a959c6f` |
 | [`bak/JX9D3205.bin`](bak/JX9D3205.bin) | `16,777,216` | 原厂 16MB 公包底包（`JX9D3205`） | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
 
 </details>

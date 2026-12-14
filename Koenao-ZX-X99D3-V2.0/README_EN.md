@@ -26,6 +26,7 @@ Deeply customized from the KOENAO `ZX-X99D3 V2.0` stock 16 MB public image [`bak
 >    - **`[1]` Sweet-Spot Defaults Edition (`ZXD3V2ZH_8M.bin` / `ZXD3V2ZH.ROM`, recommended for modern GPUs)**: Disables CSM, enables Above 4G and native ReBAR by default, and applies turbo/C-State/ASPM tuning.
 >    - **`[2]` Stock-Defaults Edition (`ZXD3V2ZH_DEF_8M.bin` / `ZXD3V2ZH_DEF.ROM`, legacy GPU compatibility)**: Keeps all modded features and Chinese–English reference menus while restoring all 4 default stores to stock factory defaults (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy or non-GOP GPUs that black-screen when CSM is disabled**.
 > 3. **Prefer Flashing Only the 8 MB BIOS Region**: Extract to a short ASCII-only path, then right-click **`FLASH_WINDOWS_ZXD3V2_BIOS_ONLY.bat`** → Run as administrator (automatically verifies `8388608` bytes, backs up the existing region, and performs read-back verification after flashing without touching IFD/ME).
+> 4. **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
 
 ---
 
@@ -99,10 +100,10 @@ Koenao-ZX-X99D3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `7d469ce3cae72494459f0bd15c3d8777` | `fb2cf4a9ceb90cb07dbc9ebee4e0659fd047d9616480ad6a31f519244760d093` |
-| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `944070d0e2c9fecf59027d5990289b81` | `4ea148b7d3dfd320c9467fb5b52804652548aeba949af66eee0febb5e71cef90` |
-| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `63ea25eb64242bfdcf5990cb3e8a6856` | `c8674f1e5c620c8ba93cd3bf3611dae76d6473bcfa887d8fb793a1859c4ce3b5` |
-| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `fa4dc42eda84fda74742fc5409d355ca` | `4c305901165ff5cb17d63e141575509010a0f6d0435c05e04c768c0091bbc6d1` |
+| **`ZXD3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `fd7482ad8e8cc949423b0d3c405a4cc9` | `db8598cbaffabb6f6adcf95826367f2d09c5f2ecc01ff5cb4c582f384f0bee67` |
+| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `db72cc077eaf5cadae64da403102629c` | `aa1ad60add32dfd89ca0bb64205e19241495620169247456687e1bdeb5fb4913` |
+| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `514d3f7db3a65a59b9dc1310aa82aa24` | `f410204117d5edb1f2c2b1f82d86c1709b2a57f25a86a48930bdb95135ee2124` |
+| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `b1881bde8cf92063789f5ce6cbcbc487` | `6a68c117378228f69867d2b2cbcf0cbd2137e37504bbcaa45140dca70a959c6f` |
 | [`bak/JX9D3205.bin`](bak/JX9D3205.bin) | `16,777,216` | Stock 16MB public base image (`JX9D3205`) | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
 
 </details>
