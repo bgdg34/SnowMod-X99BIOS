@@ -108,3 +108,4 @@ jobs:
           package_and_upload "X99-XD4-V2.0" "Angxun-X99-XD4" "X99-XD4-flash-kit.zip"
           package_and_upload "X99-TITANIUM-D4-V1.21" "Jingyue-X99-TITANIUM-D4-V1.21" "X99-TITANIUM-D4-V1.21-flash-kit.zip"
           package_and_upload "HSGM-X99-YF3" "HSGM-X99-YF3" "HSGM-X99-YF3-flash-kit.zip"
+          package_and_upload "Yingjie-ZX-X99D3M-V2.1" "Yingjie-ZX-X99D3M-V2.1" "Yingjie-ZX-X99D3M-V2.1-flash-kit.zip"

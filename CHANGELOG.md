@@ -8,6 +8,13 @@
 
 ## 2026-12-14
 
+### ✨ 新增适配鹰捷 `Yingjie-ZX-X99D3M-V2.1`（仓库主板总数 49 → 50，覆盖品牌 10 → 11）
+
+* **鹰捷 `Yingjie-ZX-X99D3M-V2.1`**（[说明](Yingjie-ZX-X99D3M-V2.1/README.md) · Issue #24）：
+  * 基于用户提供的鹰捷 `ZX-X99D3M V2.1` 原厂 16 MB 完整备份 `bak/yijieX99D3MBIOS.rom`（`$FID = 9D3MR202`、`2026-01-29`、8 系芯片组 ME `9.1.37.1002`、`PCHSTRP0 = 0x0020D783`、DDR3 四通道，⚠️ **严禁与科脑 `ZX-X99D3 V2.0 (X99D3201 / JX9D3205)` 混刷**）；
+  * 清理原厂实时转储中残留的 186 条脏 NVRAM 链表为纯净单 `StdDefaults` 激活卷并擦除 `FV[1]`，移除 `0x306F2 rev 0x43` 微码并同步维护 `FIT`/`MPDT`（保留 E5 v4 `0x0406F1 rev 0x0B000036`）；
+  * 集成 `SnowMod v5.1`（`A134C001` v5-C `IntelSetup=0x17CA` + `A134S3Pei` + `PpmInitialize` `sigB` 3 点补丁）、原厂原生 `PciBus` ReBAR（免 `ReBarState.exe`）、`GraphicsConsole`/`CsmVideo` Mode 0 对齐 `800×600`、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381` 并补回 `Form 0x0081` 时序菜单（`$SPF` 同步 2,111 处偏移）、四重默认同步（甜点版 `YJD3MZH` + 兼容 `_DEF`）、`SimSun 16px` 0 缺字汉化（`901` 字形）与 SnowMod 顶底栏/SMBIOS 品牌印记；随附 `FM25W128` 支持与 Windows/DOS 一键刷写套件。
+
 ### ✨ 新增适配火神革命 `HSGM-X99-YF3`（仓库主板总数 48 → 49）
 
 * **火神革命 `HSGM-X99-YF3`**（[说明](HSGM-X99-YF3/README.md)）：

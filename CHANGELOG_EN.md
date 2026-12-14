@@ -8,6 +8,13 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-14
 
+### ✨ New Board Adapted: `Yingjie-ZX-X99D3M-V2.1` (Total: 49 → 50 Boards, Brands: 10 → 11)
+
+* **YINGJIE `Yingjie-ZX-X99D3M-V2.1`** ([README](Yingjie-ZX-X99D3M-V2.1/README_EN.md) · Issue #24):
+  * Built on user-submitted stock 16 MB hardware dump `bak/yijieX99D3MBIOS.rom` (`$FID = 9D3MR202`, `2026-01-29`, 8-series ME `9.1.37.1002`, `PCHSTRP0 = 0x0020D783`, quad-channel DDR3; ⚠️ **NEVER cross-flash with Koenao `ZX-X99D3 V2.0 (X99D3201 / JX9D3205)`**).
+  * Rebuilt 186 dirty NVARs in live-dumped `FV[0]` into a clean single-`StdDefaults` active volume and erased `FV[1]`; removed `0x306F2 rev 0x43` microcode with `FIT`/`MPDT` updated (preserving E5 v4 `0x0406F1 rev 0x0B000036`).
+  * Integrates `SnowMod v5.1` (`A134C001` v5-C `IntelSetup=0x17CA` + `A134S3Pei` + 3-site `sigB` `PpmInitialize` patch), stock native `PciBus` ReBAR (no `ReBarState.exe`), `GraphicsConsole`/`CsmVideo` Mode 0 `800×600`, hidden menu unlocks (`0x03F0`/`0x007D`/`0x007E`/`0x0381`) + `Form 0x0081` inserted (`2,111` `$SPF` offsets shifted), 4-way default sync (Sweet-Spot `YJD3MZH` + Stock-Defaults `_DEF`), SimSun 16px UI (`901` glyphs, 0 missing), SnowMod banners/SMBIOS branding, and Windows/DOS one-click flash kits with `FM25W128` support.
+
 ### ✨ New Board Adapted: `HSGM-X99-YF3` (Total: 48 → 49 Boards)
 
 * **HSGM `HSGM-X99-YF3`** ([README](HSGM-X99-YF3/README_EN.md)):

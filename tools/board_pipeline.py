@@ -156,6 +156,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "火神革命 (HSGM) X99-YF3（16 MB SPI Flash，$FID=G3X99911，2021-06-28；与 X99-PF7 同底包架构，请确认主板为火神革命 X99-YF3，勿刷入其他品牌或非 G3X99911 批次）",
     },
+    "Yingjie-ZX-X99D3M-V2.1": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99",
+        "danger_product_regex": r"X99-F8|X99-T8|X99-TF|X99-AD3|X99-QD4|X99D4M4|X99-EV3",
+        "danger_version_regex": r"X99D3201|JX9D3205",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对主板 PCB 丝印为 鹰捷 ZX-X99D3M V2.1（$FID=9D3MR202，2026-01-29，8系拆机桥 ME 9.1.37.1002，DDR3 四通道，16MB SPI Flash）；严禁与科脑 ZX-X99D3 V2.0 (X99D3201 / JX9D3205) 或其他 X99D3 批次混刷！",
+    },
 }
 
 STRICT_MEMORY_BOARDS: dict[str, str] = {
@@ -198,6 +207,7 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
     "Koenao-ZX-X99D3-V2.0": "DDR3",
     "Koenao-ZX-X99D3-V2.0-X99D3201": "DDR3",
     "Soyo-X99E-D3": "DDR3",
+    "Yingjie-ZX-X99D3M-V2.1": "DDR3",
 }
 
 DUAL_SOCKET_BOARDS = {
@@ -231,6 +241,7 @@ OEM_GENERIC_PRODUCT_OK = {
     "Koenao-X99D4M4",
     "Koenao-ZX-X99D3-V2.0",
     "Koenao-ZX-X99D3-V2.0-X99D3201",
+    "Yingjie-ZX-X99D3M-V2.1",
 }
 
 
