@@ -124,10 +124,10 @@ Jingsha-X99-D8I-PLUS/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D8IZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `c0fdbc0f6f3cf7b64915fb18f2488d31` | `05e22aa9ff555702f96df100ce6de0c489bf864a36a727cc49aa196a3574ec85` |
-| **`D8IZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `f154edb68fed17e7942b92b560ba441e` | `b2f5e2a3cec3cd569bf3eb6f36de84b331446d0e196f1c821b9af270ec73aa62` |
-| **`D8IZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `f18612dd2660caf5bf5113f8e9638023` | `0582a334cd2f985059fd1f6307619b77c6b4eea952a01a117ce901c98058be4a` |
-| **`D8IZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `8c3e593691d23cfe8320564526ca0cd5` | `5b14718137365d145ef70089bd184217795d0821a3f4beb714aab9c7be13dd3b` |
+| **`D8IZH_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `1f8f7930569793ce70299c048947e2f5` | `086489fcc93c8029b69139678f5d49278008e64cc148b0a484826f92e529b94e` |
+| **`D8IZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `4f93d848e423ba48a3418b88dda1f7a1` | `89dbc5c5fb8cb6383e002e7c77793c568a7fdeacf018e21debdd072d376fbfd6` |
+| **`D8IZH.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `4b3ec404c72a5fc729b80f5ba0adcc36` | `f1b4ab57e84d9ac2eb3d9940f864072bf46197ece5b68fc17433a3d2ffc80fbe` |
+| **`D8IZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `205e427b116bbf7cfda709063f34858a` | `6b2b7ba56335f16c944610141245d0121f72d6cc1c0ffe37cba7d9d8d5cfc1ca` |
 | [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) | `16,777,216` | Stock 16MB base image | `8fbd40849bc15feeccd3418a71c4ccd9` | `a2cefde0e7007df9dd4f9400b68fcb1d023e629aa3af6221e00c1ecf27fb4fa2` |
 
 </details>

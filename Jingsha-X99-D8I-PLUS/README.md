@@ -124,10 +124,10 @@ Jingsha-X99-D8I-PLUS/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`D8IZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `c0fdbc0f6f3cf7b64915fb18f2488d31` | `05e22aa9ff555702f96df100ce6de0c489bf864a36a727cc49aa196a3574ec85` |
-| **`D8IZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `f154edb68fed17e7942b92b560ba441e` | `b2f5e2a3cec3cd569bf3eb6f36de84b331446d0e196f1c821b9af270ec73aa62` |
-| **`D8IZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `f18612dd2660caf5bf5113f8e9638023` | `0582a334cd2f985059fd1f6307619b77c6b4eea952a01a117ce901c98058be4a` |
-| **`D8IZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8c3e593691d23cfe8320564526ca0cd5` | `5b14718137365d145ef70089bd184217795d0821a3f4beb714aab9c7be13dd3b` |
+| **`D8IZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `1f8f7930569793ce70299c048947e2f5` | `086489fcc93c8029b69139678f5d49278008e64cc148b0a484826f92e529b94e` |
+| **`D8IZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `4f93d848e423ba48a3418b88dda1f7a1` | `89dbc5c5fb8cb6383e002e7c77793c568a7fdeacf018e21debdd072d376fbfd6` |
+| **`D8IZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `4b3ec404c72a5fc729b80f5ba0adcc36` | `f1b4ab57e84d9ac2eb3d9940f864072bf46197ece5b68fc17433a3d2ffc80fbe` |
+| **`D8IZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `205e427b116bbf7cfda709063f34858a` | `6b2b7ba56335f16c944610141245d0121f72d6cc1c0ffe37cba7d9d8d5cfc1ca` |
 | [`bak/Jingsha_X99-D8I-PLUS_orig.rom`](bak/Jingsha_X99-D8I-PLUS_orig.rom) | `16,777,216` | 原厂 16MB 底包 | `8fbd40849bc15feeccd3418a71c4ccd9` | `a2cefde0e7007df9dd4f9400b68fcb1d023e629aa3af6221e00c1ecf27fb4fa2` |
 
 </details>

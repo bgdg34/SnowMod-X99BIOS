@@ -551,17 +551,23 @@ def fix_spf_in_rom(buf: bytearray, bak8: bytes, mods: dict, baks: dict) -> list[
             actions.append("$SPF(restored secs)")
             need_rebuild = True
 
-    # Check Platform FormSet length sync (+15)
+    # Check Platform FormSet length sync (+15) via IfrInfo table pointers
     b_plen = ac._plat_formset_len(baks.get(ac.GUID_PLAT, {}).get("pe"))
     m_plen = ac._plat_formset_len(mods.get(ac.GUID_PLAT, {}).get("pe"))
-    if b_plen and m_plen and b_plen != m_plen:
-        sig = b"\x01\x00\x00\x00" + struct.pack("<I", b_plen) + b"\x02\x00\x00\x00\x19\x00\x00\x00\x68\x00\x00\x00"
-        idx = b_spf_body.find(sig)
-        if idx != -1:
-            cur_val = struct.unpack_from("<I", m_spf_body, idx + 4)[0]
+    if b_plen and m_plen and b_plen != m_plen and len(b_spf_body) >= 0x48 and len(m_spf_body) >= 0x48:
+        b_ifr, b_pil = struct.unpack_from("<II", b_spf_body, 0x38)
+        m_ifr, m_pil = struct.unpack_from("<II", m_spf_body, 0x38)
+        n_b = (b_pil - b_ifr) // 8 if b_pil > b_ifr else 0
+        n_m = (m_pil - m_ifr) // 8 if m_pil > m_ifr else 0
+        slot_i = next(
+            (si for si in range(n_b) if struct.unpack_from("<I", b_spf_body, b_ifr + si * 8)[0] == b_plen),
+            None,
+        )
+        if slot_i is not None and slot_i < n_m:
+            cur_val = struct.unpack_from("<I", m_spf_body, m_ifr + slot_i * 8)[0]
             if cur_val != m_plen:
-                struct.pack_into("<I", m_spf_body, idx + 4, m_plen)
-                actions.append(f"$SPF(len:{cur_val}->{m_plen}@+0x{idx + 4 + 16:X})")
+                struct.pack_into("<I", m_spf_body, m_ifr + slot_i * 8, m_plen)
+                actions.append(f"$SPF(len:{cur_val}->{m_plen}@+0x{m_ifr + slot_i * 8 + 16:X})")
                 need_rebuild = True
 
     if m_lzma and m_pl:

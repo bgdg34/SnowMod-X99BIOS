@@ -8,6 +8,21 @@
 
 ## 2026-12-13
 
+### 🔧 全仓 16 款主板补齐 `$SPF` 静态缓存中的 `内存时序与电压手动调节`（`Form 0x0081`）入口并升级 `-v5.2`
+
+- **覆盖范围（共 16 款主板 / 34 个固件镜像）**：
+  - **华南**：`Huananzhi-X99-AD3`、`Huananzhi-X99-F8D-V2.0`
+  - **精粤**：`Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`、`Jingyue-X99M-PLUS-D3-V4.0`、`Jingyue-X99M-PLUS-D3-V4.1`、`Jingyue-X99M-PLUS-D4-V4.1`
+  - **劲鲨**：`Jingsha-X99-8D3`、`Jingsha-X99-D8I-PLUS`、`Jingsha-X99-V1.0`
+  - **科脑**：`Koenao-X99-D3M4`、`Koenao-X99-EV3`、`Koenao-X99-EV3-V2.0`、`Koenao-X99D4M4`、`Koenao-ZX-X99D3-V2.0`、`Koenao-ZX-X99D3-V2.0-X99D3201`
+  - **`HSGM-X99-PF7`**：`PF7ZH` / `PF7ZH_DEF` / `PF7ZH_NATIVE` / `PF7ZH_NATIVE_DEF`
+- **问题根因与底层修复**：
+  - 当 `$SPF`（`FE612B72`）`IfrInfo` 记录的 `Platform` FormSet 长度与 `Platform`（`ABBCE13D`）一致时，`AMITSE`（`B1DA0ADF`）会直接命中静态缓存快速路径渲染菜单而不再重解析 IFR。上述 15 款主板此前在 `Platform` IFR 已挂载 `Form 0x0081` 入口且同步了 `IfrInfo` 长度，但 `$SPF` 的 `Page Form 0x0004`（`内存配置`）缺少对应的 `CONTROL_INFO`，且 `Page Form 0x0081` 的 `PageParentID` 仍指向 `Page Form 0x0001`，导致进入 `内存配置` 后不显示 `内存时序与电压手动调节`（此前社区反馈中部分 `ZX-X99D3 V2.0`、`X99D4M4` 与精粤 `TI D3/D4 PLUS` 未见时序调节即源于此）。
+  - **15 款受 `$SPF` 缓存影响的主板**：在 `$SPF` 的 `Page Form 0x0004` 中按 IFR 顺序插入 `Form 0x0081` `CONTROL_INFO`（`0x40 B`），并将 `Page Form 0x0081` 的 `PageParentID` 修正为 `Page Form 0x0004`；其中 `Jingsha-X99-8D3` 与 `Jingsha-X99-V1.0` 同步消除 `0x0C7B -> 0x2852` `QuestionId` 冲突，`Jingsha-X99-8D3` 同步修正 `Form 0x1C` 失效 `ControlPtr`（`0x32833 -> 0x32842`），`Koenao-X99-D3M4` 同步挂载已有 `0x2163D` `REF`（`QID=0x2FFF`）。
+  - **`HSGM-X99-PF7`**：在 `Platform` IFR 补入 `Form 0x0081` 的 15 字节 `EFI_IFR_REF`（保持外层 `DXE_DEPEX` 完整）、平移后续 `$SPF` `ControlPtr` 并更新 `IfrInfo`（`207024 -> 207039`），同时补齐 `$SPF` `CONTROL_INFO` 与 `PageParentID`。
+  - **品牌标识与验证门禁**：上述 16 款主板（含 `F8D-V2.0` / `EV3-V2.0` `src/SnowModBrandDxe.efi`）统一升级 `SnowModBrandDxe` 至 **`-v5.2` (`12/13/2026`)**；仓库 `audit_convergence.py`、`converge_roms.py` 与 `x99_rom_inspect.py` 同步收紧 `$SPF` 菜单树、父页面、QID 唯一性与指针一致性门禁。
+- **给老用户的建议**：已刷过上述主板旧版魔改 BIOS 但未看到时序/电压子菜单的用户，直接用对应套件中的 `*_BIOS_ONLY.bat` 刷新 8MB BIOS 区域即可（无需重写 ME）；进入 BIOS **`内存配置` → `内存时序与电压手动调节`** 后，将 **`DIMM 配置文件`（`DIMM profile`）** 从 `禁用`（`Disabled`）切为 `MANUAL` 即可展开全部时序与电压选项，`CPU-Z` 中 BIOS 日期/版本显示 `12/13/2026` / `-v5.2` 即为新版。
+
 ### 🛠️ 板卡专项修复：精粤 X99M-H D3 刷后不点亮 & 巨械师 X99-K9 批次防跨刷
 - **[精粤 X99M-H D3](Jingyue-X99M-H-D3/README.md)（刷后通电不点亮）**：`PciBus`（`3C1DE39F`）解压流内第 2 个内部节（`0x10f44..0x10f56`）未按 4 字节对齐，补齐 2 字节填充后重新封装 LZMA FFS；同时还原原厂 `0xFFD000..0xFFD00F` 字节、将 `FIT[4]` 空条目标准化为 `0xFF`，`UEFIExtract` 解析告警清零。重新导出甜点版 / `_DEF` × 16MB / 8MB 共 4 个镜像并更新校验值，修正刷写脚本残留的 `HUANANZHI X99-QD4` 型号文案。已不点亮的板请用编程器整片写入 16MB `.ROM` 后断电清 CMOS。
 - **[巨械师 X99-K9](Juxieshi-X99-K9/README.md)（刷后无反应 / 黑屏）**：本固件仅适用 **V5.2（C612 南桥 / SPS 3.1.3.72 / `X9XK9008` / 2025-05-05 / 16MB SPI）**，同名 B85/H81/Q87 桌面南桥或 V1/V2 老批次严禁跨刷；已写入 README 与两个刷写脚本（`$NoticeLines` + `PcbCheckNote`），清除残留 `HUANANZHI X99-QD4` 文案，并注明编程器夹子只能整片写 16MB `.ROM`（严禁夹写 `_8M.bin`）。

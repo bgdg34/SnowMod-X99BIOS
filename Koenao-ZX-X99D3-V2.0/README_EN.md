@@ -99,10 +99,10 @@ Koenao-ZX-X99D3-V2.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`ZXD3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `5997e9e7019ed5e9e7255eb1cc1772cd` | `2f6cd0045b6ceaef1fdffff3597699505d3f0cf71c7db44ad36f59cd354144bc` |
-| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `b7f55ed68a6f8c357443f70661a7602b` | `6108678a034518de2c0ae84e91b61eb7868d9b1136a16ff19a1e8368be45e39f` |
-| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `218c3e78ef0060d15881ef14e547e404` | `7be7f354ae7a9f1718c3e8093652ba8922e1aafc20522c1e74edfbabdf1532d7` |
-| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `50d0483dc3d4e061ddea84e5d9f27186` | `210b6817de2c46be864d882f4fd28e81f80ab8abc5eb77eca33b32c069c87fcb` |
+| **`ZXD3V2ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `7d469ce3cae72494459f0bd15c3d8777` | `fb2cf4a9ceb90cb07dbc9ebee4e0659fd047d9616480ad6a31f519244760d093` |
+| **`ZXD3V2ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `944070d0e2c9fecf59027d5990289b81` | `4ea148b7d3dfd320c9467fb5b52804652548aeba949af66eee0febb5e71cef90` |
+| **`ZXD3V2ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `63ea25eb64242bfdcf5990cb3e8a6856` | `c8674f1e5c620c8ba93cd3bf3611dae76d6473bcfa887d8fb793a1859c4ce3b5` |
+| **`ZXD3V2ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `fa4dc42eda84fda74742fc5409d355ca` | `4c305901165ff5cb17d63e141575509010a0f6d0435c05e04c768c0091bbc6d1` |
 | [`bak/JX9D3205.bin`](bak/JX9D3205.bin) | `16,777,216` | Stock 16MB public base image (`JX9D3205`) | `efbd3cdd51324baf3659ffd4da4c3d91` | `7978d1d778d4dc53a414bab68598b0c024d394ce933f3edaf6e1b81355bcaab5` |
 
 </details>

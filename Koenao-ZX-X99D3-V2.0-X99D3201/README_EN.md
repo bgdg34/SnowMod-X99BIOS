@@ -103,10 +103,10 @@ Koenao-ZX-X99D3-V2.0-X99D3201/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`XD3201ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `3b3a7019d04a8b3ab378a36405b5d5b6` | `78fe7fcd15fccce0eaddd05e349dc2108f088b06c9d34f4dbf4aefdeb1af4a23` |
-| **`XD3201ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `ff51b464fdc75f6975614be6f8af4304` | `4e13ec016134be7593bb5c1ccc87d6f12becf24cc0bd52154971e346cd76f0ce` |
-| **`XD3201ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `1cb5b21ff3361ca935a65a0b4593409f` | `adefe28571e79f9970780c29f4c575f5dbbcdce6fc418fa51dc409eb945c3e95` |
-| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `3326ba91edcfaad46c6bb45bcc254395` | `b857da55148b4d218e40722df806cf383ddf709e25b390305cc683dd6b851bf8` |
+| **`XD3201ZH.ROM`** | `16,777,216` | Sweet-Spot 16MB full image | `ca0fec17533a7f125ef4451228e8f83a` | `3001e00c72d801f098ddffe27798ab5d7b2a5e41695a16361bbac276670b316e` |
+| **`XD3201ZH_8M.bin`** | `8,388,608` | Sweet-Spot 8MB BIOS-only Region | `221c2907f57d839bc30c113350a1babb` | `0b35617cb7cab306aff46a914824ac728a069404517c20c9cfe521b2459e47b5` |
+| **`XD3201ZH_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (legacy GPU compatible) | `008c7886e70032d894db7695ac57d8eb` | `0b4a1ae0330a534e53e5139d8fe798e49746c1e4270c45ab66cc234670ac4329` |
+| **`XD3201ZH_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (legacy GPU compatible) | `24fd7ce77c4a24961171b9616191b711` | `741fa1d8e442bb15df673df21e064f215e5d992885fff6d3750ec8d5ebeb3e55` |
 | [`bak/ZX99D3.rom`](bak/ZX99D3.rom) | `16,777,216` | Stock 16MB backup base image (`X99D3201`) | `3dc2fa7ca9cfd6b0e32feab217650893` | `d4f53b634dd4f627cd298f3c7f5d5e537d713907e671323496d054eae4218d85` |
 
 </details>

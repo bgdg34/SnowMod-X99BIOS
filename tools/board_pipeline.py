@@ -377,7 +377,9 @@ def cmd_sync_manifest(_args: argparse.Namespace) -> int:
         "boards": entries,
     }
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    eol = "\r\n" if (MANIFEST_PATH.exists() and b"\r\n" in MANIFEST_PATH.read_bytes()) else "\n"
+    manifest_text = json.dumps(payload, indent=2, ensure_ascii=False).replace("\n", eol) + eol
+    MANIFEST_PATH.write_bytes(manifest_text.encode("utf-8"))
     print(f"Wrote manifest with {len(entries)} boards -> {MANIFEST_PATH}")
     return 0
 

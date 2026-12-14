@@ -136,10 +136,10 @@ Jingyue-X99-TI-D3-PLUS/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`TID3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `0aadd561db027f930cab115a2f8e6ca6` | `46cd62972631ef26e28a8d946083e97d922120f2fff3b7328f15b05c342645d3` |
-| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `9605843a88bc3409adcbae7a23bcb3cc` | `62139d3766c5f6cc275750b577d7043fcfa1fdbd289e40a475e5670bd8edff9d` |
-| **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `a642db891c0c933b830a45e8ff3b5138` | `a59f698e41e34ce1c659276fbe9d52381291bf3bf0bbfe854f3103815328d836` |
-| **`TID3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `c9ca8b3effaf09a394b4f2ccf2ae6eaf` | `f4aee81dd1ee4389f556b849317cff2e75f18589f53494a17da686fa5647ca85` |
+| **`TID3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows 下 `-bios` 首选） | `c23f31726df7ddcb0bf581889bfcfadd` | `3204c7ae5a78622c2f16b3dc47b3040aceec26eeff626dc4034bae5bb2ee99d1` |
+| **`TID3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `ca74317cbcce2305f403a1e6d890d163` | `cf68943f9bc00a5e1a7d95547d2ae9fe51eb60ea932dc5b436d1f7985768e59d` |
+| **`TID3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b453819682af90d6710c253361aaa55e` | `788f111999e6c3e6c56458a272cdad0de634c2257a144418da9c4d3912560b64` |
+| **`TID3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `5f381265fe6c6b9adb47a85689df2515` | `5317c74fafabf3028b899899698993d79f39f60f1044807f16e302d995a55b88` |
 | [`bak/J99TI302.bin`](bak/J99TI302.bin) | `16,777,216` | 官方原厂 16MB 底包（`J99TI302`，2025-08-14） | `f6fe5d276a0d533bc4494b1c265683aa` | `ca3b97a78a903281a332311357864b1a2facd35bdb4649c156fcb9ea3e526a20` |
 
 </details>

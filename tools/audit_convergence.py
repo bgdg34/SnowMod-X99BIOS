@@ -429,13 +429,43 @@ class BoardAudit:
     opt_v5: str = "-"
 
 
-def _plat_formset_len(pe: bytes | None) -> int | None:
+def _extract_plat_form_pkg(pe: bytes | None) -> bytes | None:
     if not pe:
         return None
     for i in range(len(pe) - 22):
         if pe[i + 3] == 0x02 and pe[i + 4] == 0x0E and pe[i + 6 : i + 22] == FORMSET_PLAT_LE:
-            return struct.unpack_from("<I", pe, i)[0] & 0xFFFFFF
+            plen = struct.unpack_from("<I", pe, i)[0] & 0xFFFFFF
+            return pe[i : i + plen]
     return None
+
+
+def _plat_formset_len(pe: bytes | None) -> int | None:
+    pkg = _extract_plat_form_pkg(pe)
+    return len(pkg) if pkg is not None else None
+
+
+VALID_SPF_IFR_OPS = {0x02, 0x03, 0x05, 0x06, 0x07, 0x0F, 0x18, 0x1A, 0x1B, 0x1C, 0x2B}
+
+
+def _scan_plat_ifr_refs(form_pkg: bytes) -> tuple[dict[int, int], tuple[int, int] | None]:
+    qid_counts: dict[int, int] = {}
+    ref81: tuple[int, int] | None = None
+    pos = 4
+    n = len(form_pkg)
+    while pos + 2 <= n:
+        op = form_pkg[pos]
+        ln = form_pkg[pos + 1] & 0x7F
+        if ln < 2 or pos + ln > n:
+            break
+        if op in (0x05, 0x06, 0x07, 0x0F, 0x1C) and ln >= 12:
+            qid = struct.unpack_from("<H", form_pkg, pos + 6)[0]
+            qid_counts[qid] = qid_counts.get(qid, 0) + 1
+            if op == 0x0F and ln >= 15:
+                tfid = struct.unpack_from("<H", form_pkg, pos + 13)[0]
+                if tfid == 0x0081 and ref81 is None:
+                    ref81 = (pos, qid)
+        pos += ln
+    return qid_counts, ref81
 
 
 def check_spf_integrity(bak8: bytes, mod8: bytes, baks: dict[str, dict], mods: dict[str, dict]) -> list[str]:
@@ -484,17 +514,85 @@ def check_spf_integrity(bak8: bytes, mod8: bytes, baks: dict[str, dict], mods: d
         if b_types != m_types:
             errs.append(f"$SPF inner section layout mismatch: {m_types} != bak {b_types}")
 
+    b_spf = b_raw18[16:] if b_raw18 else b""
+    m_spf = m_raw18[16:]
+    if len(m_spf) < 0x48 or m_spf[:4] != b"$SPF":
+        errs.append("$SPF body too short or bad signature")
+        return errs
+    spf_ver = struct.unpack_from("<I", m_spf, 4)[0]
+    spf_tot = struct.unpack_from("<I", m_spf, 0x44)[0]
+    if spf_ver != 0x200 or spf_tot != len(m_spf):
+        errs.append(f"$SPF header mismatch (ver=0x{spf_ver:X}, tot={spf_tot} != {len(m_spf)})")
+
     b_plen = _plat_formset_len(baks.get(GUID_PLAT, {}).get("pe"))
-    m_plen = _plat_formset_len(mods.get(GUID_PLAT, {}).get("pe"))
-    if b_plen and m_plen and b_plen != m_plen:
-        b_spf = b_raw18[16:]
-        m_spf = m_raw18[16:]
-        sig = b"\x01\x00\x00\x00" + struct.pack("<I", b_plen) + b"\x02\x00\x00\x00\x19\x00\x00\x00\x68\x00\x00\x00"
-        idx = b_spf.find(sig)
-        if idx != -1:
-            cur = struct.unpack_from("<I", m_spf, idx + 4)[0]
+    form_pkg = _extract_plat_form_pkg(mods.get(GUID_PLAT, {}).get("pe"))
+    m_plen = len(form_pkg) if form_pkg is not None else None
+    if b_plen and m_plen and len(b_spf) >= 0x48:
+        b_ifr, b_pil = struct.unpack_from("<II", b_spf, 0x38)
+        m_ifr, m_pil = struct.unpack_from("<II", m_spf, 0x38)
+        n_b = (b_pil - b_ifr) // 8 if b_pil > b_ifr else 0
+        n_m = (m_pil - m_ifr) // 8 if m_pil > m_ifr else 0
+        slot_i = next(
+            (si for si in range(n_b) if struct.unpack_from("<I", b_spf, b_ifr + si * 8)[0] == b_plen),
+            None,
+        )
+        if slot_i is not None and slot_i < n_m:
+            cur = struct.unpack_from("<I", m_spf, m_ifr + slot_i * 8)[0]
             if cur != m_plen:
-                errs.append(f"$SPF Platform FormSet len @+0x{idx + 4 + 16:X} stale ({cur} != {m_plen})")
+                errs.append(f"$SPF Platform FormSet len @+0x{m_ifr + slot_i * 8 + 16:X} stale ({cur} != {m_plen})")
+
+    if form_pkg:
+        qid_counts, ref81 = _scan_plat_ifr_refs(form_pkg)
+        p_pl, p_cb = struct.unpack_from("<II", m_spf, 0x2C)
+        if p_pl + 4 <= len(m_spf):
+            pcnt = struct.unpack_from("<I", m_spf, p_pl)[0]
+            poffs = struct.unpack_from(f"<{pcnt}I", m_spf, p_pl + 4)
+            plat_hidx = None
+            p4_info = None
+            p81_info = None
+            for off in poffs:
+                hidx, fid, _, _, pid, par = struct.unpack_from("<6H", m_spf, off + 0x08)
+                ccnt = struct.unpack_from("<I", m_spf, off + 0x1C)[0]
+                if fid == 0x0004 and ccnt > 50 and p4_info is None:
+                    plat_hidx = hidx
+                    ctrls = struct.unpack_from(f"<{ccnt}I", m_spf, off + 0x20)
+                    p4_info = (pid, ctrls)
+                elif fid == 0x0081 and p81_info is None:
+                    p81_info = (hidx, pid, par)
+
+            if ref81 is not None:
+                ref81_off, ref81_qid = ref81
+                if qid_counts.get(ref81_qid, 0) != 1:
+                    errs.append(f"Platform IFR REF 0x0081 duplicate QID 0x{ref81_qid:04X}")
+                if p4_info is None or p81_info is None:
+                    errs.append("$SPF missing Page Form 0x0004 or Form 0x0081")
+                else:
+                    p4_pid, p4_ctrls = p4_info
+                    _, p81_pid, p81_par = p81_info
+                    has_81_ctrl = any(
+                        struct.unpack_from("<H", m_spf, p_cb + coff + 0x14)[0] == 1
+                        and struct.unpack_from("<I", m_spf, p_cb + coff + 0x18)[0] == p81_pid
+                        and struct.unpack_from("<I", m_spf, p_cb + coff + 0x28)[0] == ref81_off
+                        for coff in p4_ctrls
+                    )
+                    if not has_81_ctrl:
+                        errs.append(f"$SPF Page Form 0x0004 (0x{p4_pid:X}) missing CONTROL_INFO for Form 0x0081 REF @0x{ref81_off:X}")
+                    if p81_par != p4_pid:
+                        errs.append(f"$SPF Page Form 0x0081 (0x{p81_pid:X}) PageParentID=0x{p81_par:X} != Form 0x0004 (0x{p4_pid:X})")
+
+            if plat_hidx is not None:
+                bad_ctrl_msgs = []
+                for off in poffs:
+                    hidx, fid, _, _, pid, _ = struct.unpack_from("<6H", m_spf, off + 0x08)
+                    if hidx != plat_hidx:
+                        continue
+                    ccnt = struct.unpack_from("<I", m_spf, off + 0x1C)[0]
+                    for ci, coff in enumerate(struct.unpack_from(f"<{ccnt}I", m_spf, off + 0x20)):
+                        cifr = struct.unpack_from("<I", m_spf, p_cb + coff + 0x28)[0]
+                        if cifr >= len(form_pkg) or form_pkg[cifr] not in VALID_SPF_IFR_OPS:
+                            bad_ctrl_msgs.append(f"Form0x{fid:X}[{ci}]@0x{cifr:X}")
+                if bad_ctrl_msgs:
+                    errs.append(f"$SPF invalid Platform ControlPtr: {', '.join(bad_ctrl_msgs[:3])}")
     return errs
 
 
@@ -576,6 +674,7 @@ def audit_board(bdir: pathlib.Path) -> BoardAudit:
             derrs.append("A134_DEPEX")
         if derrs:
             def_parity = f"ERR({len(derrs)})"
+            errs.extend(f"DEF:{e}" for e in derrs)
         else:
             mismatches = []
             for g, lbl in [(GUID_A134, "A134"), (GUID_A134S3, "S3Pei"), (GUID_MPALL, "MpAll"), (GUID_PPM, "Ppm"), (GUID_PCIBUS, "PciBus")]:
@@ -585,6 +684,25 @@ def audit_board(bdir: pathlib.Path) -> BoardAudit:
             if def_nv["issues"]:
                 mismatches.append("NV_TAIL")
             def_parity = "OK" if not mismatches else f"DIFF({','.join(mismatches)})"
+
+    # Also audit any additional non-primary variants (e.g. *_NATIVE*.bin)
+    for extra_8m in sorted(bdir.glob("*_8M.bin")):
+        if extra_8m.name.upper().startswith("BACKUP_") or "_V5_" in extra_8m.name:
+            continue
+        if extra_8m in (p8m, def_8m_path):
+            continue
+        e8 = extra_8m.read_bytes()
+        emods, eerrs = extract_modules(e8)
+        eerrs.extend(check_spf_integrity(bak8, e8, baks, emods))
+        e_rom = bdir / extra_8m.name.replace("_8M.bin", ".ROM")
+        if e_rom.exists():
+            er = e_rom.read_bytes()
+            if len(er) != 0x1000000 or er[0x800000:] != e8:
+                eerrs.append("8M != ROM[8M:]")
+            elif len(bak_raw) == 0x1000000 and er[:0x800000] != bak_raw[:0x800000]:
+                eerrs.append("IFD/ME != bak")
+        if eerrs:
+            errs.extend(f"{extra_8m.name}:{e}" for e in eerrs)
 
     # Optional _V5 check
     v5_list = sorted(bdir.glob("*_V5_8M.bin"))
@@ -716,7 +834,9 @@ def main() -> int:
     if args.markdown:
         out_path = args.markdown if args.markdown.is_absolute() else ROOT / args.markdown
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(format_markdown(results), encoding="utf-8")
+        eol = "\r\n" if (out_path.exists() and b"\r\n" in out_path.read_bytes()) else "\n"
+        md_text = format_markdown(results).replace("\r\n", "\n").replace("\n", eol)
+        out_path.write_bytes(md_text.encode("utf-8"))
         print(f"\nWrote markdown report to {out_path}")
 
     return 1 if any(r.container_errs for r in results) else 0

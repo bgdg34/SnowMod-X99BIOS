@@ -40,7 +40,7 @@ def collect_board_files(bdir: pathlib.Path) -> dict[str, tuple[str, str, int]]:
 
 
 def sync_markdown(md_path: pathlib.Path, files: dict[str, tuple[str, str, int]]) -> int:
-    text = md_path.read_text(encoding="utf-8")
+    text = md_path.read_bytes().decode("utf-8")
     lines = text.splitlines(keepends=True)
     updated_lines = 0
 
@@ -71,7 +71,7 @@ def sync_markdown(md_path: pathlib.Path, files: dict[str, tuple[str, str, int]])
             updated_lines += 1
 
     if updated_lines:
-        md_path.write_text("".join(lines), encoding="utf-8")
+        md_path.write_bytes("".join(lines).encode("utf-8"))
     return updated_lines
 
 

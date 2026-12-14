@@ -10,7 +10,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 
 - ⚡ **E5 v3 All-Core Turbo Unlock + Independent Core/Cache Undervolting**: Built-in `A134C001` full-dynamic turbo engine; no external EFI needed — tune Core (IA) and Ring/Cache (CLR) negative offsets and all-core multipliers directly in BIOS; also preserves E5 v4 microcode so v4 CPUs work as drop-in replacements.
 - 🚀 **Dual ReBAR Editions (Including Tool-Free Native Edition)**: Offers both **`PF7ZH_NATIVE` Native Edition** (recommended, active out of the box after clearing CMOS with no extra tool required) and **`PF7ZH` ReBarDxe Edition** (run `ReBarState.exe` in Windows and enter `32` to enable).
-- 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Directly unlocks the previously hidden `超频设置` (`OverClocking Feature`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus for intuitive voltage and multiplier tuning.
+- 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Directly unlocks the previously hidden `超频设置` (`OverClocking Feature`), `内存时序与电压手动调节` (`Memory Timings & Voltage Override`, Form `0x0081`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus for intuitive timing, voltage, and multiplier tuning.
 - 🌐 **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Completely preserves the stock Chinese UI, boot Logo, and `HSGM` board branding with 0 missing glyphs across all characters.
 - 🛡️ **Out-of-the-Box Sweet-Spot Tuning + Win11 Microcode Safe Bypass**: Enables the master turbo switch by default, disables S3 sleep, and optimizes the C2 state to prevent voltage-droop reboots; bundled with `WIN11_MCUPDATE_TOGGLE.bat` for one-click safe Win11 24H2/25H2 microcode bypass without risking unbootable OS repairs from deleting system files.
 
@@ -98,8 +98,9 @@ Deeply customized from the already-localized firmware `火神革命X99_PF7_ZH_16
    - **SDM Standard Hardware Check**: Strictly executes `wrmsr(0x8B, 0) → cpuid(1) → rdmsr(0x8B)` and unlocks all-core turbo only when `CPUID == 0x306F2` and `MSR 0x8B == 0`; automatically skips multiplier unlock on microcode-loaded CPUs such as E5 v4;
    - **All-Core Multiplier & Ring/Uncore Dynamic Linking**: `核心最大超频倍频` (`Core Max OC Ratio`) defaults to `0` to unlock to the fused max single-core turbo automatically, or accepts `12–45` for manual capping broadcast to `MSR 0x1AD / 0x1AE / 0x1AF`; `CLR Max/Min Ratio` dynamically writes `MSR 0x620`;
    - **Smart Power-Limit Relaxation (`MSR 0x610`)**: When unlocked, smoothly relaxes default TDP below the sweet-spot threshold up to `PL1 = 220W / PL2 = 250W`, while preserving higher user settings or active locks in `SOCKET RAPL Config`; finally sets `MSR 0x194` bit 20 (`OC_LOCK`).
-4. **Hidden Overclocking & Memory Menu Unlocks (`Platform` IFR)**:
+4. **Hidden Overclocking & Memory Menu Unlocks (`Platform` IFR + `$SPF`)**:
    - Removes the `SUPPRESS_IF` restriction for non-K Xeon E5 CPUs on **`超频设置` (`OverClocking Feature`, Form `0x03F0`)** so Xeon CPUs can access core/ring multiplier and voltage menus directly;
+   - Adds the **`内存时序与电压手动调节` (`Memory Timings & Voltage Override`, Form `0x0081`)** submenu entry under `内存配置` (Form `0x0004`) and syncs the `$SPF` static menu cache (switch `DIMM profile` from `Disabled` to `MANUAL` to unlock timing & voltage controls);
    - Also removes hidden restrictions on **`页面策略 / 内存训练` (`Page Policy / Memory Training`)** and **`XE 倍频限制` (`XE Ratio Limit`)**.
 5. **Resizable BAR Support (Dual Editions Available)**:
    - **`PF7ZH.ROM` / `PF7ZH_8M.bin` (`ReBarDxe` + `ReBarState.exe` Edition)**: Preserves stock `PciBus` and injects `ReBarDxe` (`A8EE1777-A4F5-4345-9DA4-13742084D31E`); run the bundled `ReBarState.exe` in Windows and enter `32` to enable ReBAR;
@@ -145,14 +146,14 @@ HSGM-X99-PF7/
 
 | File | Size (Bytes) | MD5 | SHA-256 |
 |---|---:|---|---|
-| **`PF7ZH_8M.bin`** | 8,388,608 | `068bcc92e7901fb47ca22fb999a024cd` | `315d0d8c0d283f231bc1b756b0d00090455253aee3b1c9e59d3f7c0b6e57ec23` |
-| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `76325a573d4b855abb62b2370507d2d9` | `3e13eef955da2b773d6b827ab4eed14545d3ef0c3db9b73aab1e50d0046dc7e2` |
-| **`PF7ZH.ROM`** | 16,777,216 | `6a81c72ba92bddbb9967d9fd5128c7b2` | `7b903f92e2ad31695e5398be7330dc6b2e0e60406e159b005f4d971bf1724935` |
-| **`PF7ZH_DEF.ROM`** | 16,777,216 | `e660e01fa9d79bef67f4cca64ba61491` | `dff13e2926fdc619d8c9dbbc337d22652f1ab0f7579e88b44734d61a3173a73f` |
-| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `ca754ab34ac68a967bdd17ee238ef3a0` | `9975bf95f7e3b99304bca4601b0125a36511febb01c8b5e6f45988fa7d2c1581` |
-| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `4972d8ef18faf5805c9f2d2fe9be0dbe` | `00d338f2ff34fc01b7a229549e9d57d864d07d06f1ccc8a67980879a2bdf51d2` |
-| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `8baa90d151eed5e05dacf8b6ec19eac0` | `dfe83838cea3f8daae7959dc2fab66407a3b11d09c339c9f1d047e9ea7c39ed8` |
-| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `e5805f70c08cb4f5f6e56555a8ec356f` | `c30e90360b4e986251d24dc6fbfd237b9ea4d84af71cf8dd7dff262e38807944` |
+| **`PF7ZH_8M.bin`** | 8,388,608 | `c54182663b6396f8a022ca89c7b6e3ac` | `76e248db9769afc01e39d8bcf2962b197927cca5181a3693d89b311b37f66763` |
+| **`PF7ZH_DEF_8M.bin`** | 8,388,608 | `21c4548cb33a32699a67c9bfb10060cd` | `213f93c2aa5ee167aa456c2f27ffa6b056847307a32ec8fbabad6e41717fcca2` |
+| **`PF7ZH.ROM`** | 16,777,216 | `fea55ff7b9098cba5542f60f73e0c956` | `a72cd25ef09f5901c30f0c6520551cb9beee178abaf81b35a98909de9412ec5c` |
+| **`PF7ZH_DEF.ROM`** | 16,777,216 | `b9470d99bb92bf482f8f752b5af84fae` | `7485914eb7d60e9752fe5a1d972d381ebf174cc30dc69ad0b9c463006ee2d40f` |
+| **`PF7ZH_NATIVE_8M.bin`** | 8,388,608 | `1141c0c3ae942a757750a7fd4bc44387` | `538e1fdf75abfc14e40701cd3eb349ff22befaf4f47b93e7dbb5cbc3b86076bf` |
+| **`PF7ZH_NATIVE_DEF_8M.bin`** | 8,388,608 | `4cf431fde13127a2e87a116e9e998a2c` | `3dd9669d268bff8c95f1d3127428c4023f7fbda4ba750fafadc3b453316ee968` |
+| **`PF7ZH_NATIVE.ROM`** | 16,777,216 | `c46da6ae57f4a4017b1f85d0809fb657` | `332e860ec8dbe379a09bb676ce97990ca1a01acd0e77efdaae7d8f862ed07d76` |
+| **`PF7ZH_NATIVE_DEF.ROM`** | 16,777,216 | `92b3de6a33897cdbdc70295ec7b0b7cf` | `d33caaad02fdca4cf0b9f6c3f50e8f95c50b82f4e563ab25bfb6a8a6514a031a` |
 | [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) | 16,777,216 | `fbf57795d7b1e7a485ce62be4cd17007` | `632fbe04aaaee3c679e19e4b0da9de357d9815eabd9b415d9743d0c9853cf888` |
 
 </details>

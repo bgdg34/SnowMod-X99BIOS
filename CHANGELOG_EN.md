@@ -8,6 +8,21 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-13
 
+### 🔧 Restore `Memory Timings & Voltage Override` (`Form 0x0081`) in `$SPF` Cache Across 16 Boards & Bump to `-v5.2`
+
+- **Scope (16 boards / 34 firmware images)**:
+  - **Huananzhi**: `Huananzhi-X99-AD3`, `Huananzhi-X99-F8D-V2.0`
+  - **Jingyue**: `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS`, `Jingyue-X99M-PLUS-D3-V4.0`, `Jingyue-X99M-PLUS-D3-V4.1`, `Jingyue-X99M-PLUS-D4-V4.1`
+  - **Jingsha**: `Jingsha-X99-8D3`, `Jingsha-X99-D8I-PLUS`, `Jingsha-X99-V1.0`
+  - **Koenao**: `Koenao-X99-D3M4`, `Koenao-X99-EV3`, `Koenao-X99-EV3-V2.0`, `Koenao-X99D4M4`, `Koenao-ZX-X99D3-V2.0`, `Koenao-ZX-X99D3-V2.0-X99D3201`
+  - **`HSGM-X99-PF7`**: `PF7ZH` / `PF7ZH_DEF` / `PF7ZH_NATIVE` / `PF7ZH_NATIVE_DEF`
+- **Root Cause & Binary Fixes**:
+  - When `$SPF` (`FE612B72`) `IfrInfo` matches the live `Platform` (`ABBCE13D`) FormSet length, `AMITSE` (`B1DA0ADF`) uses the static cache fast path instead of re-parsing IFR. Fifteen boards already had the `Form 0x0081` `EFI_IFR_REF` and updated `IfrInfo` length, but lacked its `CONTROL_INFO` inside `$SPF` `Page Form 0x0004` (`Memory Configuration`) and had `Page Form 0x0081`'s `PageParentID` still pointing to `Page Form 0x0001` (accounting for earlier reports of missing memory timing menus on `ZX-X99D3 V2.0`, `X99D4M4`, and `TI D3/D4 PLUS`).
+  - **15 `$SPF`-affected boards**: Inserted the `Form 0x0081` `CONTROL_INFO` (`0x40 B`) into `$SPF` `Page Form 0x0004` in IFR order and updated `Page Form 0x0081`'s `PageParentID` to `Page Form 0x0004`. Also deduplicated colliding `QuestionId` (`0x0C7B -> 0x2852`) on `Jingsha-X99-8D3` and `Jingsha-X99-V1.0`, fixed the stale `Form 0x1C` `ControlPtr` (`0x32833 -> 0x32842`) on `Jingsha-X99-8D3`, and synced `$SPF` for the existing `0x2163D` `REF` (`QID=0x2FFF`) on `Koenao-X99-D3M4`.
+  - **`HSGM-X99-PF7`**: Inserted the 15-byte `Form 0x0081` `EFI_IFR_REF` into `Platform` IFR (`ABBCE13D`, preserving the outer `DXE_DEPEX`), shifted subsequent `$SPF` `ControlPtr` offsets, updated `IfrInfo` (`207024 -> 207039`), and populated `$SPF` `CONTROL_INFO` + `PageParentID`.
+  - **Branding & Verification Gates**: Bumped `SnowModBrandDxe` (`5A90D301`) to **`-v5.2` (`12/13/2026`)** across all 16 boards (34 images + `F8D-V2.0` / `EV3-V2.0` `src/SnowModBrandDxe.efi`), and tightened `$SPF` `Form 0x0081`, parent ID, QID uniqueness, and `ControlPtr` checks in `audit_convergence.py`, `converge_roms.py`, and `x99_rom_inspect.py`.
+- **Advice for existing users**: Existing users on these boards who missed the timing/voltage submenu only need to re-flash the 8 MB BIOS region (`*_BIOS_ONLY.bat`). After opening **`内存配置` (`Memory Configuration`) → `内存时序与电压手动调节` (`Memory Timings & Voltage Override`)**, change **`DIMM 配置文件` (`DIMM profile`)** from `禁用` (`Disabled`) to `MANUAL` to reveal timing and voltage controls. Confirm the updated build via `CPU-Z` showing `12/13/2026` / `-v5.2`.
+
 ### 🛠️ Board-Specific Fixes: JGINYUE X99M-H D3 No-POST & MACHINIST X99-K9 Revision Guard
 - **[JGINYUE X99M-H D3](Jingyue-X99M-H-D3/README_EN.md) (no POST after flashing)**: Padded the misaligned 2nd inner section (`0x10f44..0x10f56`, +2 bytes) inside the decompressed `PciBus` (`3C1DE39F`) stream to 4-byte alignment and re-wrapped the LZMA FFS; restored stock bytes at `0xFFD000..0xFFD00F` and normalized the empty `FIT[4]` entry to `0xFF`. `UEFIExtract` now reports 0 `parseSections` warnings. Re-exported all 4 images (Sweet-Spot / `_DEF` × 16MB / 8MB) and refreshed checksums; fixed the leftover `HUANANZHI X99-QD4` model text in the flash script. Bricked boards should be recovered by writing the full 16MB `.ROM` with an SPI programmer, then clearing CMOS.
 - **[MACHINIST X99-K9](Juxieshi-X99-K9/README_EN.md) (black screen / no response)**: This firmware only targets **V5.2 (C612 PCH / SPS 3.1.3.72 / `X9XK9008` / 2025-05-05 / 16MB SPI)**. Same-name B85/H81/Q87 desktop-PCH or V1/V2 revisions must NOT be cross-flashed. Added this to README and both flash scripts (`$NoticeLines` + `PcbCheckNote`), removed leftover `HUANANZHI X99-QD4` text, and clarified that SPI programmers must write the full 16MB `.ROM` (never the `_8M.bin`).

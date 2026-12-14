@@ -138,10 +138,10 @@ Jingyue-X99M-PLUS-D3-V4.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `39c2c88382ed87d54a22a57d66e96a3a` | `1fa34f9db68984467643188aa0f06e290ec41c07ffea597788eb12530e2b6a20` |
-| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `43b29225cfc371c8c21266ab933bf0e0` | `fb9a3a3b2ff2a85d3e49b058a084ecc570e6d81e443253ff62da8e608c0e9587` |
-| **`X99MD3ZH_V40.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `c3aeb1032e431bebf503ee4f7438d5e1` | `7b1bbb83a55fe55ed80ca12c2922e9b82016f537c09c10607c4b079fa589979a` |
-| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `b42b21dd87d4a71fd9ec55fa0ab7f4b7` | `cc5b6f1a36e73e6b68598cf8b35c28dcd4c494636c278967521dcc93c41f882b` |
+| **`X99MD3ZH_V40_8M.bin`** | `8,388,608` | Modded 8MB pure BIOS region (`0x800000–0xFFFFFF`, primary for Windows `-bios`) | `6b66ef3d626ab3d609600ddafcca03c6` | `8a86925edc8990b13a5cc1e036e10408ea277cc791232a9ac1ce71d0a5910fc8` |
+| **`X99MD3ZH_V40_DEF_8M.bin`** | `8,388,608` | Stock-default 8MB pure BIOS region (stock defaults kept, legacy/non-GOP GPU compatible) | `dc20cb13b70cc8978d0ae556ab79d8ab` | `910ff50bcfbd9866c72e5fe051b7bb1509029f50a61fa6f0f12eae1254e6e7d7` |
+| **`X99MD3ZH_V40.ROM`** | `16,777,216` | Modded 16MB full image (lower 8MB IFD/ME byte-for-byte identical to stock) | `d498ae0966593d2e874b47a55c9e6633` | `bd7da2bc23679fc5efa8306aa9b5fd8005896146746927de445d0bf85f389263` |
+| **`X99MD3ZH_V40_DEF.ROM`** | `16,777,216` | Stock-default 16MB full image (lower 8MB stock IFD/ME, stock defaults kept, legacy GPU compatible) | `475fbb414400b70101601f1b516b57eb` | `20bf4da01fb15583b10c0415c02054916ab16e8699f605913a00767363416e59` |
 | [`bak/X9D33104.bin`](bak/X9D33104.bin) | `16,777,216` | Stock 16MB base image (`X9MP2004`, 2022-02-23) | `ed8090667dff16c98bef003e1b4f59c8` | `d1f50deb2fe6ab199e957fcfaa001e2945b165de3738f2ea6d050806f330b308` |
 
 </details>
