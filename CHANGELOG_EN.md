@@ -8,6 +8,13 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-14
 
+### 🐛 KOENAO `Koenao-X99-EV3-V1.23` `v5.2` Fix (POST `02` Hang & Missing `IntelRCSetup` Tab · Issue #2)
+
+* **KOENAO `Koenao-X99-EV3-V1.23`** ([README](Koenao-X99-EV3-V1.23/README_EN.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)):
+  * **Fixed POST `02` Boot Hang**: Based on `lemp1e`'s real-hardware confirmation on `EV3V123ZH_DIAG_ORIGPCIBUS_DEF.ROM`, restored the stock `PciBus` (`3C1DE39F`, PE32 MD5 `d5d6c8a76e292b80cf8b9d304e527dd0`) instead of the `X99-TF-V6.0` transplant, injected `ReBarDxe` (`A8EE1777`), and bundled `ReBarState.exe` (plus synced `fparts.txt` with `FM25W128`);
+  * **Fixed Missing `IntelRCSetup` Tab & Overclocking Menus**: Repaired the 6-byte `0xFF` corruption at `Platform` (`ABBCE13D`) FormPkg `0x163..0x168` (which broke HII FormSet parsing at `OverClocking Feature`) and fixed expression stacks on `Page Policy (0x007D)` / `XE Ratio Limit (0x0381)`, aligned `AMITSE` `DataDirectory[2].Size`, and verified the full FormSet with `ifrextractor`;
+  * **Bumped to `SnowMod-EV3-V123-v5.2`**: Rebuilt both `EV3V123ZH` and `EV3V123ZH_DEF` (16MB/8MB, 4 images); **existing `EV3-V1.23` users should re-flash and clear CMOS**.
+
 ### ✅ Community Verification & Microcode Toggle Script Title Fixes
 
 * **HUANANZHI `Huananzhi-X99-F8D-PLUS-V1.3` Promoted to `✅ Community-tested`** ([README](Huananzhi-X99-F8D-PLUS-V1.3/README_EN.md) · [Issue #34](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453)):

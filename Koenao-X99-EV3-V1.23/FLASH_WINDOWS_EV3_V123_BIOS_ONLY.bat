@@ -48,7 +48,7 @@ $NoticeLines = @(
 $AckPrompt = '确认继续仅刷写 8MB BIOS 区? 输入 Y 确认，其他键退出 [Y/N]: '
 $DoneLines = @(
     '刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值 + F4 保存）。'
-    '注意：本版已移植原生 PciBus Resizable BAR（随 Above 4G 自动开启），无需 ReBarState.exe。'
+    '注意：本版采用 ReBarDxe 方案开启 Resizable BAR，重启清 CMOS 后请以管理员身份运行 ReBarState.exe 并输入 32 回车生效。'
 )
 $BackupFile = 'BACKUP_BIOS_PRE_EV3_V123.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_BIOS_8M.BIN'
@@ -185,7 +185,7 @@ if ($IsLegacyOrMbr) {
     Write-Host '      => 强烈建议优先选择 [2] _DEF 原版默认版（保持 CSM 开启），或先用 mbr2gpt 转换 GPT 并启用 UEFI 后再切甜点版。' -ForegroundColor Green
     Write-Host ''
 } elseif ($IsUefiGpt) {
-    Write-Host '  [OK] 当前为 UEFI + GPT 引导，满足甜点版纯 UEFI 与原生 ReBAR 前置条件；若显卡支持 UEFI GOP，推荐选 [1] 甜点版。' -ForegroundColor Green
+    Write-Host '  [OK] 当前为 UEFI + GPT 引导，满足甜点版纯 UEFI 与 ReBarDxe 前置条件；若显卡支持 UEFI GOP，推荐选 [1] 甜点版。' -ForegroundColor Green
     Write-Host ''
 } else {
     Write-Host '  [i] 未能确认引导模式/分区表：若不确定显卡是否支持 UEFI GOP 或系统盘是否为 GPT，建议先选 [2] _DEF 保底亮机。' -ForegroundColor Yellow

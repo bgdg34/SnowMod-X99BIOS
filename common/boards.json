@@ -6533,9 +6533,9 @@
         ]
       },
       "rebar": {
-        "strategy": "native_transplanted_pcibus",
-        "has_rebar_dxe": false,
-        "pcibus_modified": true
+        "strategy": "rebar_dxe",
+        "has_rebar_dxe": true,
+        "pcibus_modified": false
       },
       "microcode": {
         "strategy": "remove_0x306F2_keep_v4_mpdt",
@@ -6552,11 +6552,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-EV3-V123-v5.1",
-        "brand_bios_date": "12/12/2026",
+        "brand_tag": "SnowMod-EV3-V123-v5.2",
+        "brand_bios_date": "12/14/2026",
         "brand_sys_product": "ZX-99EV3 V1.23 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.23 / SnowMod-EV3-V123-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V123-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.23 / SnowMod-EV3-V123-v5.2",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V123-v5.2 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "GHX99014",

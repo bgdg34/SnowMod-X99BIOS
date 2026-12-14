@@ -386,8 +386,8 @@
       <td><a href="https://snow930.github.io/boards/koenao-x99d4m4/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Koenao-X99-EV3-V1.23/README.md"><strong>X99-EV3 V1.23</strong>（<code>ZX-99EV3 V1.23</code> · 实机 <code>X99-TF / GHX99014</code> 通刷底包 · 同源移植 ReBAR）</a></td>
-      <td>原生（免工具）</td>
+      <td><a href="Koenao-X99-EV3-V1.23/README.md"><strong>X99-EV3 V1.23</strong>（<code>ZX-99EV3 V1.23</code> · 实机 <code>X99-TF / GHX99014</code> 通刷底包 · ReBarDxe）</a></td>
+      <td>ReBarDxe + 工具</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-x99-ev3-v1-23/#checkin">打卡反馈</a></td>
@@ -765,12 +765,12 @@
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库 + `A134C001` v5（`IntelSetup=0x17CA`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit` 及 `Memory Timings & Voltage Override`
 
-**Koenao-X99-EV3-V1.23** — [`Koenao-X99-EV3-V1.23/`](Koenao-X99-EV3-V1.23/README.md)，镜像 `EV3V123ZH.ROM` / `EV3V123ZH_8M.bin`（`SnowMod-EV3-V123`）
+**Koenao-X99-EV3-V1.23** — [`Koenao-X99-EV3-V1.23/`](Koenao-X99-EV3-V1.23/README.md)，镜像 `EV3V123ZH.ROM` / `EV3V123ZH_8M.bin`（`SnowMod-EV3-V123-v5.2`）
 - 主板：科脑 / PlexHD X99-EV3（`ZX-99EV3 V1.23` / `GHX99014`）主板
 - 下载：[8MB 镜像][EV3V123-8M] · [16MB 镜像][EV3V123-16M] · [完整刷写套件（一键刷写）][EV3V123-KIT]（⚠️ 暂未实机测试）
 - 基底：实机备份 `ZX-99EV3_V1.23.bin`（实际为华南 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，ME `9.1.37.1002`，非科脑原厂底包）；清理 `0x306F2 rev 0x3D` 微码（保留 `MPDT`），保留 E5 v4 `0x406F1 rev 0x0B00002E`
-- ReBAR：移植 `TF_V3R` 原生 `PciBus` 并重定位至 `Setup (0x72)`，直接绑定至 `大于 4G 地址解码 / Above 4G Decoding (Setup[0x3A])` 单开关联动（BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，免 `ReBarState.exe`）
-- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（901 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit`（原厂已开放 `0x0081` 内存时序）+ 四重默认同步（含 `EV3V123ZH_DEF*` 原版默认伴随版）
+- ReBAR：`v5.2` 保留原厂 `PciBus`（解决跨代移植卡 `02`）并注入 `ReBarDxe`，甜点版默认启用 `Above 4G` 并禁用 `CSM`，进系统管理员运行 `ReBarState.exe`（输入 `32`）即可开启 Resizable BAR
+- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（901 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ 解锁 `OverClocking Feature`/`Page Policy`/`Memory Training`/`XE Ratio Limit`（`v5.2` 已修复 `IntelRCSetup` 选项卡缺失；原厂已开放 `0x0081` 内存时序）+ 四重默认同步（含 `EV3V123ZH_DEF*` 原版默认伴随版）
 
 **Koenao-X99-EV3** — [`Koenao-X99-EV3/`](Koenao-X99-EV3/README.md)，镜像 `EV3ZH.ROM` / `EV3ZH_8M.bin`
 - 主板：科脑 / PlexHD X99-EV3（`ZX-99EV3 V1.51` / `A9EV3403`）主板

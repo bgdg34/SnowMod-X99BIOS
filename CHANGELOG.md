@@ -8,6 +8,13 @@
 
 ## 2026-12-14
 
+### 🐛 科脑 `Koenao-X99-EV3-V1.23` `v5.2` 固件修复（卡 POST `02` 与 `IntelRCSetup` 选项卡缺失 · Issue #2）
+
+* **科脑 `Koenao-X99-EV3-V1.23`**（[说明](Koenao-X99-EV3-V1.23/README.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)）：
+  * **解决卡 POST `02`**：根据用户 `lemp1e` 对诊断包 `EV3V123ZH_DIAG_ORIGPCIBUS_DEF.ROM` 的实机验证结果，将移植自 `X99-TF-V6.0` 的 `PciBus` 还原为原厂 `PciBus`（`3C1DE39F`，PE32 MD5 `d5d6c8a76e292b80cf8b9d304e527dd0`），改为注入 `ReBarDxe`（`A8EE1777`）并随包附带 `ReBarState.exe`（与 `fparts.txt` `FM25W128` 同步）；
+  * **修复 `IntelRCSetup` 选项卡消失与超频菜单缺失**：修正 `Platform` (`ABBCE13D`) FormPkg 开头 `0x163..0x168` 被误覆写为 `0xFF`（破坏 `OverClocking Feature` 锁控制指令导致 HII 解析中断）及 `Page Policy (0x007D)` / `XE Ratio Limit (0x0381)` 表达式栈问题，并补齐 `AMITSE` `DataDirectory[2].Size`，经 `ifrextractor` 全表单通过校验；
+  * **版本递增至 `SnowMod-EV3-V123-v5.2`**：同步重建甜点版 `EV3V123ZH` 与原版默认伴随版 `EV3V123ZH_DEF`（16MB/8MB 共 4 个镜像），**旧版 `EV3-V1.23` 用户须重刷并清 CMOS**。
+
 ### ✅ 社区实测同步 & 微码开关脚本标题栏修正
 
 * **华南金牌 `Huananzhi-X99-F8D-PLUS-V1.3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-F8D-PLUS-V1.3/README.md) · [Issue #34](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453)）：

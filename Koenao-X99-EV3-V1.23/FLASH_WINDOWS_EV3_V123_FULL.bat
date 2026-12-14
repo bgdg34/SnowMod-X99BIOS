@@ -48,7 +48,7 @@ $NoticeLines = @(
 $AckPrompt = '确认继续整片写入 16MB %TARGET_IMG%? 输入 Y 确认，其他键退出 [Y/N]: '
 $DoneLines = @(
     '刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值 + F4 保存）。'
-    '注意：本版已移植原生 PciBus Resizable BAR（随 Above 4G 自动开启），无需 ReBarState.exe。'
+    '注意：本版采用 ReBarDxe 方案开启 Resizable BAR，重启清 CMOS 后请以管理员身份运行 ReBarState.exe 并输入 32 回车生效。'
 )
 $BackupFile = 'BACKUP_PRE_EV3_V123.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_FULL_16M.BIN'
