@@ -411,7 +411,7 @@
       <td><a href="https://snow930.github.io/boards/jingsha-x99-8d3/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Jingsha-X99-D8I-PLUS/README.md"><strong>X99-D8I+</strong>（<code>X99-D007</code> · 同源移植 ReBAR）</a></td>
+      <td><a href="Jingsha-X99-D8I-PLUS/README.md"><strong>X99-D8I+ / X99-D8I</strong>（<code>X99-D007</code> · 同底包通用 · 同源移植 ReBAR）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip">刷写套件</a></td>
@@ -724,7 +724,7 @@
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（909 字形）+ `A134C001` v5 + `Js8d3MpAll` 双路伴随驱动（AP MSR + BSP 双路 PCU CSR `0x0A0040E8/EC` 同步 + `PpmInitialize` 3 补丁）+ 开放 `0x0081` 内存时序（`$SPF` 2,110 处指针 `+15` 平移）
 
 **Jingsha-X99-D8I-PLUS** — [`Jingsha-X99-D8I-PLUS/`](Jingsha-X99-D8I-PLUS/README.md)，镜像 `D8IZH.ROM` / `D8IZH_8M.bin`
-- 主板：劲鲨 X99-D8I+（`X99-D007`）主板
+- 主板：劲鲨 X99-D8I+ / X99-D8I（`X99-D007`，`Ver: X99-D8I 007` / `2020-10-17` 同底包通用，原厂 IFD/ME/驱动完全一致，无需另提 X99-D8I 适配需求）
 - 下载：[8MB 镜像][D8I-8M] · [16MB 镜像][D8I-16M] · [完整刷写套件（一键刷写）][D8I-KIT]（⚠️ 暂未实机测试）
 - 基底：原厂 `Jingsha_X99-D8I-PLUS_orig.rom`（2020-10-17）；移除 2 份 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000021`
 - ReBAR：移植同源 `Koenao-X99D4M4` 原生 `PciBus`（绑定 `Above 4G Decoding` 单开关联动，默认开启且禁用 CSM，免 `ReBarState.exe`）

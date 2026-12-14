@@ -411,7 +411,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://snow930.github.io/boards/jingsha-x99-8d3/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Jingsha-X99-D8I-PLUS/README_EN.md"><strong>X99-D8I+</strong> (<code>X99-D007</code> · same-source ReBAR)</a></td>
+      <td><a href="Jingsha-X99-D8I-PLUS/README_EN.md"><strong>X99-D8I+ / X99-D8I</strong> (<code>X99-D007</code> · shared base · same-source ReBAR)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip">Flash Kit</a></td>
@@ -724,7 +724,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (909 glyphs) + `A134C001` v5 + `Js8d3MpAll` dual-socket companion driver (AP MSR + BSP dual-socket PCU CSR `0x0A0040E8/EC` sync + 3 `PpmInitialize` patches) + `0x0081` memory timings unlocked (`$SPF` 2,110 pointers shifted `+15`)
 
 **Jingsha-X99-D8I-PLUS** — [`Jingsha-X99-D8I-PLUS/`](Jingsha-X99-D8I-PLUS/README_EN.md), images `D8IZH.ROM` / `D8IZH_8M.bin`
-- Board: JINGSHA X99-D8I+ (`X99-D007`) Motherboard
+- Board: JINGSHA X99-D8I+ / X99-D8I (`X99-D007`, `Ver: X99-D8I 007` / `2020-10-17` — shared stock base with identical IFD/ME/drivers; no separate X99-D8I request needed)
 - Download: [8MB image][D8I-8M] · [16MB image][D8I-16M] · [Flash Kit][D8I-KIT] (⚠️ untested on real hardware)
 - Base: stock `Jingsha_X99-D8I-PLUS_orig.rom` (2020-10-17); two `0x306F2` microcodes removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000021` preserved
 - ReBAR: native `PciBus` transplanted from `Koenao-X99D4M4` and bound directly to `Above 4G Decoding` (Enabled by default with CSM Disabled; no `ReBarState.exe`)
