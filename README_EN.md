@@ -39,6 +39,7 @@
 
 ### 📢 Recent Updates
 
+* **2026-12-14 (JINGSHA `X99-D8I+ / X99-D8I` `v5.3` POST `79` Fix & 3-Board `MPDT` Tail Fix)**: Rebuilt [JINGSHA X99-D8I+ / X99-D8I](Jingsha-X99-D8I-PLUS/README_EN.md) (`$FID = X99-D007`) on stock base with **zero-compaction `FV[2]` in-place `PAD (0xF0)` slots**, preserved `MPDT` strictly at microcode FFS tail `0xeaa260`, and synced `AMITSE` `DataDirectory[2].Size`, resolving the legacy POST `79` hang and verifying full native `PciBus` ReBAR + `A134C001 v5.1` on real hardware (promoted to `✅ Community-tested`); also restored `MPDT` tail alignment on the remaining 3 affected untested boards ([ANGXUN X99-P8D3](Angxun-X99-P8D3/README_EN.md), [HUANANZHI X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README_EN.md), [KOENAO X99-EV3 V1.23](Koenao-X99-EV3-V1.23/README_EN.md)), bringing all 54 boards to 0 `MPDT` anomalies.
 * **2026-12-14 (Community Check-in & Microcode Toggle Script Title Fixes)**: Promoted [HUANANZHI X99-F8D PLUS V1.3 Dual-Socket](Huananzhi-X99-F8D-PLUS-V1.3/README_EN.md) (GitHub user [GaleFu](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453) confirmed dual-socket boot, 38x all-core turbo unlock, native ReBAR, and normal thermals; ~30x under full load at default `PL Auto` is normal fused-TDP power-limit behavior) and [KINGBOX X99 Ultra D4](Kingbox-X99-Ultra-D4/README_EN.md) (Bilibili commenter `蓝雨地` confirmed working without issues) to `✅ Community-tested`; also fixed copy-pasted `WIN11_MCUPDATE_TOGGLE.bat` title/banner text on `F8D PLUS V1.3` and 14 other boards (no BIOS binary changes — existing users do not need to re-flash).
 * **2026-12-14 (4 New Boards Adapted)**: Added [HUANANZHI X99-TF V1.1](Huananzhi-X99-TF-V1.1/README_EN.md) (`$FID=GHX99014`, `2020-05-25`, ME `9.1.37.1002`, transplanted native ReBAR + S3 resume), [HUANANZHI X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README_EN.md) (`$FID=X98MT005`, `2022-12-01` DDR3, `NCT5532D + ALC897`, transplanted native ReBAR + `Form 0x0081`), [KOENAO ZX-X99D3 V1.5](Koenao-ZX-X99D3-V1.5/README_EN.md) (`$FID=KLX99117`, 8MB pure BIOS Region, stock native ReBAR, 1,606 dirty NVARs cleaned, `800×600` alignment + `Form 0x0081`), and [aigo X99L D3 V1.0](Aigo-X99L-D3/README_EN.md) (`$FID=AGX99111`, DDR3, 494 dirty NVARs cleaned, transplanted native ReBAR + `Form 0x0081`). All 4 ship with `SnowMod v5.1` (`A134C001` v5-C + `A134S3Pei` + 3-site `PpmInitialize` patch), `0x306F2` microcode cleanup, SimSun 16px Chinese–English UI (0 missing glyphs), and `_DEF` variants, bringing the repository to **11 brands / 54 boards**.
 * **2026-12-14 (New Board Adapted: YINGJIE ZX-X99D3M V2.1 / Issue #24)**: Added full `SnowMod v5.1` build for [YINGJIE ZX-X99D3M V2.1](Yingjie-ZX-X99D3M-V2.1/README_EN.md) (`$FID=9D3MR202`, `2026-01-29`, 8-series ME `9.1.37.1002` / quad-channel DDR3; wiped 186 dirty NVARs + `0x306F2` removed with `FIT`/`MPDT` preserved + `A134C001` v5-C + `A134S3Pei` + 3-site `sigB` `PpmInitialize` patch + stock native `PciBus` ReBAR + `Form 0x0081` & `$SPF` sync + SimSun 16px Chinese–English UI with 0 missing glyphs + `_DEF` variant), expanding the repository to **11 brands / 50 boards**.
@@ -460,7 +461,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Jingsha-X99-D8I-PLUS/README_EN.md"><strong>X99-D8I+ / X99-D8I</strong> (<code>X99-D007</code> · shared base · same-source ReBAR)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingsha-x99-d8i-plus/#checkin">Check-in</a></td>
     </tr>
@@ -816,7 +817,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 **Jingsha-X99-D8I-PLUS** — [`Jingsha-X99-D8I-PLUS/`](Jingsha-X99-D8I-PLUS/README_EN.md), images `D8IZH.ROM` / `D8IZH_8M.bin`
 - Board: JINGSHA X99-D8I+ / X99-D8I (`X99-D007`, `Ver: X99-D8I 007` / `2020-10-17` — shared stock base with identical IFD/ME/drivers; no separate X99-D8I request needed)
-- Download: [8MB image][D8I-8M] · [16MB image][D8I-16M] · [Flash Kit][D8I-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][D8I-8M] · [16MB image][D8I-16M] · [Flash Kit][D8I-KIT] (✅ community-tested, `SnowMod-JSD8I-v5.3`)
 - Base: stock `Jingsha_X99-D8I-PLUS_orig.rom` (2020-10-17); two `0x306F2` microcodes removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000021` preserved
 - ReBAR: native `PciBus` transplanted from `Koenao-X99D4M4` and bound directly to `Above 4G Decoding` (Enabled by default with CSM Disabled; no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (906 glyphs) + `A134C001` v5 (`IntelSetup=0x17A4`, PCU CSR + 3 `PpmInitialize` patches) + `0x0081` memory timings unlocked (`$SPF` 2,028 pointers shifted `+15`)

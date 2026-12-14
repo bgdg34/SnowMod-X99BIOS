@@ -4012,7 +4012,7 @@
     },
     {
       "board": "Jingsha-X99-D8I-PLUS",
-      "status": "untested",
+      "status": "community",
       "fid": "X99-D007",
       "bak_file": "bak/Jingsha_X99-D8I-PLUS_orig.rom",
       "bak_size": 16777216,
@@ -4106,11 +4106,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-JSD8I-v5.2",
+        "brand_tag": "SnowMod-JSD8I-v5.3",
         "brand_bios_date": "12/13/2026",
         "brand_sys_product": "X99-D8I+ (SnowMod-X99BIOS)",
-        "brand_bb_version": "1.0 / SnowMod-JSD8I-v5.2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JSD8I-v5.2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "1.0 / SnowMod-JSD8I-v5.3",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-JSD8I-v5.3 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "X99-D007",

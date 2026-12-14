@@ -4,7 +4,7 @@
 
 ## 一、核心收敛指标汇总
 
-- **覆盖主板**：54 款（已验证 18 款 / 未实机测试 36 款）
+- **覆盖主板**：54 款（已验证 19 款 / 未实机测试 35 款）
 - **容器 / FIT / 微码 / `_DEF` 一致性**：异常镜像 **0** 款（54 款全部通过 `IFD/ME`、`8M==ROM[8M:]`、`FIT`、`0x306F2` 清除、`MPDT` 与 LZMA 校验）
 - **`A134C001` 主线**：`v5` 主镜像 **54** 款 / 经典主镜像 **0** 款；存在 `MSR 0x620`（`MIN/MAX` 字节序互换）缺陷的主镜像：**0** 款
 - **`PpmInitialize (3FFCAE95)` 策略收敛**：已打 3 点补丁 **51** 款（PE CheckSum 未更新：**0** 款）；保留原厂 `PpmInitialize` 的 `v5.1` 主镜像：**3** 款（`Angxun-X99M-DM3-V3.2`、`Huananzhi-X99-QD4`、`Koenao-X99D4M4`）
@@ -42,7 +42,7 @@
 | `Huananzhi-X99-TF-V3.0-ReBAR-Native` | 自测 | `TFZH_V3R_8M.bin` | `v5-C(11776B)` | `TFV3RA134Dg` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-TF-V6.0` | 未测 | `TFZH_V60_8M.bin` | `v5-C(11776B)` | `Sm17A4A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingsha-X99-8D3` | 未测 | `JS8D3ZH_8M.bin` | `v5-C(11776B)` | `Js8d3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Jingsha-X99-D8I-PLUS` | 未测 | `D8IZH_8M.bin` | `v5-C(11776B)` | `D8iA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Jingsha-X99-D8I-PLUS` | 社区 | `D8IZH_8M.bin` | `v5-C(11776B)` | `D8iA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingsha-X99-V1.0` | 未测 | `JSV10ZH_8M.bin` | `v5-C(11776B)` | `Js8d3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99-8D3-2.5G` | 未测 | `8D3ZH_8M.bin` | `v5-C(11776B)` | `Sm17C5A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS` | 社区 | `TID3ZH_8M.bin` | `v5-C(11776B)` | `JingyA134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |

@@ -127,9 +127,9 @@ Koenao-X99-EV3-V1.23/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.2`，前 8MB IFD/ME 与原厂逐字节一致） | `faa2255f2dd966775a7ff761fce90b75` | `d3300b99653ee09f9e04cdb35a8ca03585e563e0c2be05f012319f6b46191e59` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.2`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `4d794a349d9946a13dba88d5bb03fb67` | `f70a9fbe9eb7ee65f78fe730f35ef52ce4b84299908d01bdfc589822cccef7c3` |
-| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.2`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `ab1d40981374ee7074bd9320e38fee7e` | `4c6b495e6226a4c9dcf8bdcd05cc12baefd48effea80ca9c5b2ca2f80d11f888` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.2`，保持原厂默认设置，老显卡/无 GOP 兼容） | `d6d62290dcdb8cbadd2e868e3329acbf` | `7765a1bb8acf2246a870c5d536eff0af0371dc71c28188db3e8d806a5633983c` |
+| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.2`，前 8MB IFD/ME 与原厂逐字节一致） | `54ab148a04f2da58974d9721ae9cfc52` | `4a03b644e259fb5e9507deb5f35ee01c92fa8faee5d64682b99d6f5630779f09` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.2`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `bdf4d57b1d50a0de9a7625d1fd5a2367` | `9b19a7a09e2ac69a971f522050447b9c0e0571ed62c48418c268ac7ad8ca8ee9` |
+| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.2`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `44a652dc5c2647a2e70c42f17b0517ab` | `284d336cc4b958acefdd5b9fe04f4dc4c2798ae51f0afefc5cf9b62f0d91a4ff` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.2`，保持原厂默认设置，老显卡/无 GOP 兼容） | `bad08597f1ad0c37fe518681b9c4ed91` | `7f5adf46ada197ee2b2592468da5ace484430b95c72e11001b422ab98b2699ea` |
 
 </details>

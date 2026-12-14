@@ -39,6 +39,7 @@
 
 ### 📢 最近更新
 
+* **2026-12-14（劲鲨 `X99-D8I+ / X99-D8I` `v5.3` 修复卡 POST `79` 晋级实测 & 全仓 3 板 `MPDT` 修复）**：[劲鲨 X99-D8I+ / X99-D8I](Jingsha-X99-D8I-PLUS/README.md)（`$FID = X99-D007`）基于原厂底包重构为 **`FV[2]` 零挪动原地 `PAD (0xF0)` 封装**、修正 `MPDT` 尾标留回微码 FFS 末尾 `0xeaa260` 并补齐 `AMITSE` `DataDirectory[2].Size`，彻底解决旧版卡 POST `79` 问题，完整原生 `PciBus` ReBAR + `A134C001 v5.1` 实机点亮正常并晋级 `✅ 社区已实测`；同步修复全仓其余 3 款存在同款 `MPDT` 偏离隐患的未测主板（[昂迅 X99-P8D3](Angxun-X99-P8D3/README.md)、[华南 X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README.md)、[科脑 X99-EV3 V1.23](Koenao-X99-EV3-V1.23/README.md)），全仓 54 板 `MPDT` 异常归零。
 * **2026-12-14（社区实测同步 & 微码开关脚本标题修正）**：[华南金牌 X99-F8D PLUS V1.3 双路](Huananzhi-X99-F8D-PLUS-V1.3/README.md)（[Issue #34](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453) 玩家 GaleFu 实测反馈双路点亮、鸡血解锁 38x、原生 ReBAR 与温度均正常，默认 `PL Auto` 下满载 ~30x 属出厂熔丝功耗墙正常行为）与 [黑金刚 X99 Ultra D4](Kingbox-X99-Ultra-D4/README.md)（B 站评论玩家「蓝雨地」反馈实机正常无问题）晋级 `✅ 社区已实测`；同步修正 `F8D PLUS V1.3` 及仓库内另外 14 款主板 `WIN11_MCUPDATE_TOGGLE.bat` 标题栏与 Banner 错写问题（不涉及 BIOS 镜像改动，已刷机用户无需重刷）。
 * **2026-12-14（批量新增 4 款主板适配）**：新增 [华南金牌 X99-TF V1.1](Huananzhi-X99-TF-V1.1/README.md)（`$FID = GHX99014`、`2020-05-25` 早期 ME `9.1.37.1002`、同源移植原生 ReBAR + S3 保活）、[华南金牌 X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README.md)（`$FID = X98MT005`、`2022-12-01` DDR3、`NCT5532D + ALC897`、同源移植原生 ReBAR + 补回 `Form 0x0081` 时序菜单）、[科脑 ZX-X99D3 V1.5](Koenao-ZX-X99D3-V1.5/README.md)（`$FID = KLX99117`、8MB 纯 BIOS 区、原厂原生 ReBAR、清理 1,606 条脏 NVAR、`800×600` 对齐 + 补回 `0x0081`）与 [爱国者 X99L D3 V1.0](Aigo-X99L-D3/README.md)（`$FID = AGX99111`、DDR3、清理 494 条脏 NVAR、同源移植原生 ReBAR + 补回 `0x0081`）；四板均集成 `SnowMod v5.1`（`A134C001` v5-C + `A134S3Pei` + `PpmInitialize` 3 点补丁）、`0x306F2` 微码精简与 `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版，全仓收录扩至 **11 品牌 / 54 款主板**。
 * **2026-12-14（新增主板适配：鹰捷 ZX-X99D3M V2.1 / Issue #24）**：新增 [鹰捷 ZX-X99D3M V2.1](Yingjie-ZX-X99D3M-V2.1/README.md)（`$FID = 9D3MR202`、`2026-01-29`、8 系芯片组 ME `9.1.37.1002` / DDR3 四通道，清理 186 条脏 NVAR 并移除 `0x306F2` + 维护 `FIT`/`MPDT` + `A134C001` v5-C + `A134S3Pei` + `PpmInitialize` 3 点补丁 + 原厂原生 ReBAR + 补回 `Form 0x0081` 时序菜单与 `$SPF` 同步 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版），全仓收录扩至 **11 品牌 / 50 款主板**。
@@ -460,7 +461,7 @@
     <tr>
       <td><a href="Jingsha-X99-D8I-PLUS/README.md"><strong>X99-D8I+ / X99-D8I</strong>（<code>X99-D007</code> · 同底包通用 · 同源移植 ReBAR）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-D8I-PLUS/X99-D8I-PLUS-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/jingsha-x99-d8i-plus/#checkin">打卡反馈</a></td>
     </tr>
@@ -816,7 +817,7 @@
 
 **Jingsha-X99-D8I-PLUS** — [`Jingsha-X99-D8I-PLUS/`](Jingsha-X99-D8I-PLUS/README.md)，镜像 `D8IZH.ROM` / `D8IZH_8M.bin`
 - 主板：劲鲨 X99-D8I+ / X99-D8I（`X99-D007`，`Ver: X99-D8I 007` / `2020-10-17` 同底包通用，原厂 IFD/ME/驱动完全一致，无需另提 X99-D8I 适配需求）
-- 下载：[8MB 镜像][D8I-8M] · [16MB 镜像][D8I-16M] · [完整刷写套件（一键刷写）][D8I-KIT]（⚠️ 暂未实机测试）
+- 下载：[8MB 镜像][D8I-8M] · [16MB 镜像][D8I-16M] · [完整刷写套件（一键刷写）][D8I-KIT]（✅ 社区已实测，`SnowMod-JSD8I-v5.3`）
 - 基底：原厂 `Jingsha_X99-D8I-PLUS_orig.rom`（2020-10-17）；移除 2 份 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000021`
 - ReBAR：移植同源 `Koenao-X99D4M4` 原生 `PciBus`（绑定 `Above 4G Decoding` 单开关联动，默认开启且禁用 CSM，免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（906 字形）+ `A134C001` v5（`IntelSetup=0x17A4`，PCU CSR + `PpmInitialize` 3 补丁）+ 开放 `0x0081` 内存时序（`$SPF` 2,028 处指针 `+15` 平移）

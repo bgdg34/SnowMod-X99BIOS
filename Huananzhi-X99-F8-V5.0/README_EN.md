@@ -129,10 +129,10 @@ Huananzhi-X99-F8-V5.0/
 
 | File | Size (Bytes) | Description | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`F8ZH_V50_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `72e7724e51b57d909dfef23d93864ad4` | `dd44a3cb2a7de13dcc97615711bd4532612b42588d8635ad723d8fffd28d6c7a` |
-| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `7326500e194cef8dca634c2a9f7e1be5` | `72545ad72f488f0352853db5a2e377e93fc1d554b55324334c77c3214f426db7` |
-| **`F8ZH_V50.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `1ad1fb57b7af93e5684c06d2795250c2` | `20a790cc752d18094f703916a32efa7344365670009d0a6efc89b361a442b02d` |
-| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `c9bd3dcb195e2f8ed44ab02be6d3211d` | `259653f5d65fef6c7e3828cf0aba3501423805350eb24555d176594cd0036e3f` |
+| **`F8ZH_V50_8M.bin`** | `8,388,608` | Modded 8MB BIOS-only region (`0x800000–0xFFFFFF`, preferred for Windows `-bios`) | `c9414a3dcae8177672e8d7e209807280` | `ca3431f7b0b493c5afcd083d83bdb0167382548efbdfb23fdd01fe9ae634a9dd` |
+| **`F8ZH_V50_DEF_8M.bin`** | `8,388,608` | Stock-defaults 8MB BIOS-only region (retains stock defaults for legacy/non-GOP GPUs) | `670d783c56c82c94778f1da2f430c8c8` | `da14d1d16bb1e0012cf43242af98be6ea29f8fb147bd0e970492986b2040439a` |
+| **`F8ZH_V50.ROM`** | `16,777,216` | Modded 16MB full image (first 8MB IFD/ME byte-identical to stock) | `3bceca7dd2148325fce4fb70889f9b2e` | `d4a69b7aaf79a48c6951710f48a2267f9a4376fa825464d77f9913c956867d1e` |
+| **`F8ZH_V50_DEF.ROM`** | `16,777,216` | Stock-defaults 16MB full image (first 8MB stock IFD/ME, stock defaults for legacy GPUs) | `96cf1b64f3d44c47f92f7b56111db214` | `54901693420bb642d75d8aa2f7aead073a7839b3cce8ad7e32fc3e3b804fa3ee` |
 | [`bak/99F8V50.bin`](bak/99F8V50.bin) | `16,777,216` | Stock 16MB base image (`G3X99916`) | `0779c56835c60a7ba796efcf933a6124` | `b4ff1c496cec146c2c1dfd191759e81f6c377eb6f4e904d7d098a2725f93c44f` |
 
 </details>

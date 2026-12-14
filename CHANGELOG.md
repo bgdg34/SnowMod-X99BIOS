@@ -8,6 +8,15 @@
 
 ## 2026-12-14
 
+### 🐛 劲鲨 `Jingsha-X99-D8I-PLUS` `v5.3` 修复卡 POST `79` 晋级实测 & 全仓 3 板 `MPDT` 尾标修复
+
+* **劲鲨 `Jingsha-X99-D8I-PLUS`（`X99-D8I+ / X99-D8I`）**（[说明](Jingsha-X99-D8I-PLUS/README.md)）：
+  * **解决卡 POST `79`**：通过原厂底包正交 A/B 实机排查，定位旧版镜像因 `FV[2]` 压缩前移挪动未改动原厂模块以及微码区 `MPDT` 尾标偏离 FFS 末尾（`0xeaa260 → 0xe9ba60`）导致开机卡 `79`；
+  * **零挪动重构 + `v5.3` 实机点亮**：基于 `bak/Jingsha_X99-D8I-PLUS_orig.rom` 改用 **`FV[2]` 零挪动原地 `PAD (0xF0)` 封装**、将 `MPDT` 严格留回原厂末尾 `0xeaa260`（`end - 0x10`）并补齐 `AMITSE` PE 头 `DataDirectory[2].Size`（`0x2258 → 0xA609`）；完整原生 `PciBus` ReBAR（联动 `Above 4G @ Setup+0x1E`）+ `A134C001 v5.1` + `A134S3Pei` + `PpmInitialize` 3 点补丁 + `SimSun 16px` 汉化实机点亮正常，正式晋级 **`✅ 社区已实测`**；
+  * **版本递增至 `SnowMod-JSD8I-v5.3`**：同步重建甜点版 `D8IZH` 与原版默认伴随版 `D8IZH_DEF`（16MB/8MB 共 4 个镜像）并修正 README 中 `Above 4G` 偏移笔误（`0x1D → 0x1E`）；**旧版卡码用户须用编程器整片写入新版 16 MB `.ROM` 并断电清 CMOS**。
+* **全仓 54 板微码区 `MPDT` 尾标审计与 3 款未测主板同步修复**：
+  * **昂迅 `Angxun-X99-P8D3`**（[说明](Angxun-X99-P8D3/README.md)）、**华南金牌 `Huananzhi-X99-F8-V5.0`**（[说明](Huananzhi-X99-F8-V5.0/README.md)）与 **科脑 `Koenao-X99-EV3-V1.23`**（[说明](Koenao-X99-EV3-V1.23/README.md)）：将微码区 `17088572` 内前移的 `MPDT` 尾标统一还原至原厂 FFS 末尾 `ffs_end - 0x10`（`0xea6930 → 0xeaed30` / `0xe93700 → 0xe9bb00` / `0xe97210 → 0xe9f610`），同步更新甜点 + `_DEF`（16MB/8MB 共 12 个镜像）及 README 哈希，全仓 54 板 `MPDT` 偏移异常归零并通过 `x99_rom_inspect.py verify` 与 `UEFIExtract` 0 告警终检。
+
 ### 🐛 华南 `X99-TF V1.1` 转用 V3R 兼容架构 & 全仓 5 款主板 `PciBus` 重定位缺陷修复
 
 * **华南金牌 `Huananzhi-X99-TF-V1.1`**（[说明](Huananzhi-X99-TF-V1.1/README.md)）：

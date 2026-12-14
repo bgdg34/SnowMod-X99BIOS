@@ -8,6 +8,15 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-14
 
+### 🐛 JINGSHA `Jingsha-X99-D8I-PLUS` `v5.3` POST `79` Fix (Promoted to Verified) & Repo-Wide 3-Board `MPDT` Tail Fix
+
+* **JINGSHA `Jingsha-X99-D8I-PLUS` (`X99-D8I+ / X99-D8I`)** ([README](Jingsha-X99-D8I-PLUS/README_EN.md)):
+  * **Fixed POST `79` Boot Hang**: Orthogonal A/B hardware testing against stock base isolated the POST `79` hang to legacy `FV[2]` compaction (shifting 150+ untouched stock modules) and the microcode `MPDT` tail marker drifting off the FFS end (`0xeaa260 → 0xe9ba60`);
+  * **Zero-Compaction Rebuild & Real-Hardware Verification**: Rebuilt directly on `bak/Jingsha_X99-D8I-PLUS_orig.rom` using **in-place `PAD (0xF0)` slots (zero untouched `FV[2]` modules moved)**, strictly preserved `MPDT` at `0xeaa260` (`end - 0x10`), and aligned `AMITSE` `DataDirectory[2].Size` (`0x2258 → 0xA609`); full native `PciBus` ReBAR (`Above 4G @ Setup+0x1E`) + `A134C001 v5.1` + `A134S3Pei` + 3-site `PpmInitialize` patch + `SimSun 16px` Chinese–English UI booted cleanly on real hardware, promoting the board to **`✅ Community-tested`**;
+  * **Bumped to `SnowMod-JSD8I-v5.3`**: Rebuilt both `D8IZH` and `D8IZH_DEF` (16MB/8MB, 4 images) and fixed the README `Above 4G` offset typo (`0x1D → 0x1E`); **users stuck on POST `79` with older builds should flash the new 16 MB `.ROM` via SPI programmer and clear CMOS**.
+* **Repo-Wide 54-Board Microcode `MPDT` Audit & 3-Board Fixes**:
+  * **ANGXUN `Angxun-X99-P8D3`** ([README](Angxun-X99-P8D3/README_EN.md)), **HUANANZHI `Huananzhi-X99-F8-V5.0`** ([README](Huananzhi-X99-F8-V5.0/README_EN.md)), & **KOENAO `Koenao-X99-EV3-V1.23`** ([README](Koenao-X99-EV3-V1.23/README_EN.md)): Restored shifted `MPDT` markers in microcode FFS `17088572` back to exact stock tail `ffs_end - 0x10` (`0xea6930 → 0xeaed30` / `0xe93700 → 0xe9bb00` / `0xe97210 → 0xe9f610`), updated all 12 images (Sweet-Spot + `_DEF`, 16MB/8MB) and README hashes, bringing the entire 54-board repository to 0 `MPDT` anomalies (`x99_rom_inspect.py verify` + `UEFIExtract` 0 warnings).
+
 ### 🐛 HUANANZHI `X99-TF V1.1` Switched to V3R-Compat Architecture & Repo-Wide 5-Board `PciBus` Relocation Fixes
 
 * **HUANANZHI `Huananzhi-X99-TF-V1.1`** ([README](Huananzhi-X99-TF-V1.1/README_EN.md)):
