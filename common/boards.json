@@ -1,7 +1,11 @@
 {
   "schema_version": 1,
-  "board_count": 45,
+  "board_count": 49,
   "shared_fid_groups": {
+    "G3X99911": [
+      "HSGM-X99-PF7",
+      "HSGM-X99-YF3"
+    ],
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
       "Huananzhi-X99-T8-V2.0",
@@ -14,6 +18,10 @@
     "X9MP2009": [
       "Jingyue-X99M-PLUS-D3-V4.1",
       "Jingyue-X99M-PLUS-D4-V4.1"
+    ],
+    "X99H8816": [
+      "Jingyue-X99M-H-D3",
+      "Jingyue-X99-TITANIUM-D4-V1.21"
     ]
   },
   "intel_setup_profiles": {
@@ -1217,6 +1225,143 @@
       }
     },
     {
+      "board": "Angxun-X99-XD4",
+      "status": "untested",
+      "fid": "X9XD4001",
+      "bak_file": "bak/X9XD4001.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "XD4ZH_8M.bin",
+        "def_8m": "XD4ZH_DEF_8M.bin",
+        "all_8m": [
+          "XD4ZH_8M.bin",
+          "XD4ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "XD4ZH.ROM",
+          "XD4ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "XD4",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "Xd4A134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17EC",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17EC",
+          "OFF_OC_FEATURE": "0x163F",
+          "OFF_CORE_MAX_RATIO": "0x1661",
+          "OFF_CORE_VOLT_MV": "0x1665",
+          "OFF_CORE_VOLT_NEG": "0x1667",
+          "OFF_PL1_EN": "0x13D8",
+          "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
+          "OFF_PL2_EN": "0x13DC",
+          "OFF_PL2_VAL": "0x13DD",
+          "OFF_CLR_MAX_RATIO": "0x169C",
+          "OFF_CLR_VOLT_MV": "0x16A0",
+          "OFF_CLR_VOLT_NEG": "0x16A2",
+          "OFF_CLR_MIN_RATIO": "0x17C8",
+          "OFF_SA_VOLT_MV": "0x16A5",
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x7E",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x48",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x49",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x75",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-XD4-v5.1",
+        "brand_bios_date": "12/14/2026",
+        "brand_sys_product": "X99-XD4 V2.0 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V2.0 / SnowMod-XD4-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-XD4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X9XD4001",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99-XD4",
+        "danger_product_regex": "X99-XD3|X99-2D3|X99-DD31|X99-DD41",
+        "danger_version_regex": "X9XD3003|XD3",
+        "danger_bios_date": "",
+        "pcb_check_note": "本固件仅限单路 DDR4 主板 昂迅 X99-XD4 V2.0 (X9XD4001)！严禁与 DDR3 版 X99-XD3 (X9XD3003) 或双路 DD41 混刷！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "01/04/2025",
+          "INTEL",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "INTEL",
+          "X99-XD4",
+          "V2.0",
+          "MB-202501042025",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
       "board": "Angxun-X99M-DM3-V3.2",
       "status": "untested",
       "fid": "X9DM3008",
@@ -1470,6 +1615,140 @@
         "danger_version_regex": "",
         "danger_bios_date": "",
         "pcb_check_note": "",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "06/28/2021",
+          "HSGM",
+          "X99",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "HSGM",
+          "X99",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
+      "board": "HSGM-X99-YF3",
+      "status": "untested",
+      "fid": "G3X99911",
+      "bak_file": "bak/X99YF3.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "YF3ZH_8M.bin",
+        "def_8m": "YF3ZH_DEF_8M.bin",
+        "all_8m": [
+          "YF3ZH_8M.bin",
+          "YF3ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "YF3ZH.ROM",
+          "YF3ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "YF3",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "HSGMYA134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17CB",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17CB",
+          "OFF_OC_FEATURE": "0x161E",
+          "OFF_CORE_MAX_RATIO": "0x1640",
+          "OFF_CORE_VOLT_MV": "0x1644",
+          "OFF_CORE_VOLT_NEG": "0x1646",
+          "OFF_PL1_EN": "0x13B7",
+          "OFF_PL1_VAL": "0x13B5",
+          "OFF_PL1_TIME_WIN": "0x13B8",
+          "OFF_PL2_EN": "0x13BB",
+          "OFF_PL2_VAL": "0x13BC",
+          "OFF_CLR_MAX_RATIO": "0x167B",
+          "OFF_CLR_VOLT_MV": "0x167F",
+          "OFF_CLR_VOLT_NEG": "0x1681",
+          "OFF_CLR_MIN_RATIO": "0x17A7",
+          "OFF_SA_VOLT_MV": "0x1684",
+          "OFF_SA_VOLT_NEG": "0x1686",
+          "OFF_SVID_SUPPORT": "0x168D",
+          "OFF_SVID_VOLT_MV": "0x168E"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x53",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x1E",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x4A",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x50",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x51",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_transplanted_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": true
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-YF3-v5.1",
+        "brand_bios_date": "12/14/2026",
+        "brand_sys_product": "X99-YF3 (SnowMod-X99BIOS)",
+        "brand_bb_version": "YF3 / SnowMod-YF3-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-YF3-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "G3X99911",
+        "shared_fid_siblings": [
+          "HSGM-X99-PF7"
+        ],
+        "expected_memory": "ANY",
+        "expected_sockets": 1,
+        "expected_product_regex": "X99",
+        "danger_product_regex": "",
+        "danger_version_regex": "",
+        "danger_bios_date": "",
+        "pcb_check_note": "火神革命 (HSGM) X99-YF3（16 MB SPI Flash，$FID=G3X99911，2021-06-28；与 X99-PF7 同底包架构，请确认主板为火神革命 X99-YF3，勿刷入其他品牌或非 G3X99911 批次）",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",
@@ -2173,6 +2452,146 @@
       }
     },
     {
+      "board": "Huananzhi-X99-F8D-PLUS-V1.3",
+      "status": "untested",
+      "fid": "X9F8P009",
+      "bak_file": "bak/F8DPV13.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "F8DPZH_8M.bin",
+        "def_8m": "F8DPZH_DEF_8M.bin",
+        "all_8m": [
+          "F8DPZH_8M.bin",
+          "F8DPZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "F8DPZH.ROM",
+          "F8DPZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "F8DP",
+      "sockets": 2,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "F8dpA134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17EC",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17EC",
+          "OFF_OC_FEATURE": "0x163F",
+          "OFF_CORE_MAX_RATIO": "0x1661",
+          "OFF_CORE_VOLT_MV": "0x1665",
+          "OFF_CORE_VOLT_NEG": "0x1667",
+          "OFF_PL1_EN": "0x13D8",
+          "OFF_PL1_VAL": "0x13D6",
+          "OFF_PL1_TIME_WIN": "0x13D9",
+          "OFF_PL2_EN": "0x13DC",
+          "OFF_PL2_VAL": "0x13DD",
+          "OFF_CLR_MAX_RATIO": "0x169C",
+          "OFF_CLR_VOLT_MV": "0x16A0",
+          "OFF_CLR_VOLT_NEG": "0x16A2",
+          "OFF_CLR_MIN_RATIO": "0x17C8",
+          "OFF_SA_VOLT_MV": "0x16A5",
+          "OFF_SA_VOLT_NEG": "0x16A7",
+          "OFF_SVID_SUPPORT": "0x16AE",
+          "OFF_SVID_VOLT_MV": "0x16AF"
+        }
+      },
+      "mp_all": {
+        "enabled": true,
+        "module_name": "F8dpMpAll",
+        "var_prefix": "F8dp",
+        "has_sa_csr": true
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigA"
+      },
+      "setup": {
+        "setup_size": "0x7E",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x48",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x49",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x75",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x7B",
+            "stock": 2,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x7C",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-F8DP-v5.1",
+        "brand_bios_date": "12/14/2026",
+        "brand_sys_product": "X99-F8D PLUS V1.3 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V1.3 / SnowMod-F8DP-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-F8DP-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X9F8P009",
+        "shared_fid_siblings": [],
+        "expected_memory": "DDR4",
+        "expected_sockets": 2,
+        "expected_product_regex": "X99-F8D PLUS",
+        "danger_product_regex": "X99-F8D(?!\\s*PLUS)|X99-TF|X99-T8|X99-QD4",
+        "danger_version_regex": "F8DV2|F8DV3|X9F8D006|X9F8D012",
+        "danger_bios_date": "",
+        "pcb_check_note": "本固件仅限双路 12 层板 HUANANZHI X99-F8D PLUS V1.3 (X9F8P009，双 2.5G 网卡)！严禁刷入老款 X99-F8D V2.0 (X9F8D006) 或 F8D V3.x！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "12/12/2023",
+          "HUANANZHI",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "HUANANZHI",
+          "X99-F8D PLUS",
+          "V1.0",
+          "HNZ-202312122023",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
       "board": "Huananzhi-X99-F8D-V2.0",
       "status": "untested",
       "fid": "X9F8D006",
@@ -2753,6 +3172,7 @@
         "primary_8m": "TFZH_V3R_8M.bin",
         "def_8m": "TFZH_V3R_DEF_8M.bin",
         "all_8m": [
+          "BACKUP_INITIAL_BIOS_8M.BIN",
           "TFZH_V3R_8M.bin",
           "TFZH_V3R_DEF_8M.bin"
         ],
@@ -3724,6 +4144,140 @@
       }
     },
     {
+      "board": "Jingyue-X99-TITANIUM-D4-V1.21",
+      "status": "untested",
+      "fid": "X99H8816",
+      "bak_file": "bak/JGINYUE_X99M.bin",
+      "bak_size": 16777216,
+      "images": {
+        "primary_8m": "TID4ZH_8M.bin",
+        "def_8m": "TID4ZH_DEF_8M.bin",
+        "all_8m": [
+          "TID4ZH_8M.bin",
+          "TID4ZH_DEF_8M.bin"
+        ],
+        "all_rom": [
+          "TID4ZH.ROM",
+          "TID4ZH_DEF.ROM"
+        ]
+      },
+      "flash_script_prefix": "TID4",
+      "sockets": 1,
+      "a134": {
+        "primary_gen": "v5-C",
+        "diag_tag": "Tid4A134Dig",
+        "has_opt_v5": false,
+        "intel_setup_size": "0x17A4",
+        "intel_setup_offsets": {
+          "INTEL_SETUP_SIZE": "0x17A4",
+          "OFF_OC_FEATURE": "0x15F8",
+          "OFF_CORE_MAX_RATIO": "0x161A",
+          "OFF_CORE_VOLT_MV": "0x161E",
+          "OFF_CORE_VOLT_NEG": "0x1620",
+          "OFF_PL1_EN": "0x1391",
+          "OFF_PL1_VAL": "0x138F",
+          "OFF_PL1_TIME_WIN": "0x1392",
+          "OFF_PL2_EN": "0x1395",
+          "OFF_PL2_VAL": "0x1396",
+          "OFF_CLR_MAX_RATIO": "0x1655",
+          "OFF_CLR_VOLT_MV": "0x1659",
+          "OFF_CLR_VOLT_NEG": "0x165B",
+          "OFF_CLR_MIN_RATIO": "0x1780",
+          "OFF_SA_VOLT_MV": "0x165E",
+          "OFF_SA_VOLT_NEG": "0x1660",
+          "OFF_SVID_SUPPORT": "0x1667",
+          "OFF_SVID_VOLT_MV": "0x1668"
+        }
+      },
+      "mp_all": {
+        "enabled": false
+      },
+      "ppm": {
+        "strategy": "patched_3site",
+        "sig": "sigB"
+      },
+      "setup": {
+        "setup_size": "0x6D",
+        "sweetspot_deltas": [
+          {
+            "offset": "0x34",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x35",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x60",
+            "stock": 1,
+            "sweetspot": 0
+          },
+          {
+            "offset": "0x67",
+            "stock": 2,
+            "sweetspot": 1
+          }
+        ]
+      },
+      "rebar": {
+        "strategy": "native_stock_pcibus",
+        "has_rebar_dxe": false,
+        "pcibus_modified": false
+      },
+      "microcode": {
+        "strategy": "remove_0x306F2_keep_v4_mpdt",
+        "removed": [
+          "0x306F2:0x3D"
+        ],
+        "kept": [
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB00002E"
+        ],
+        "has_mpdt": true
+      },
+      "brand": {
+        "brand_vendor": "SnowMod-X99BIOS (AMI)",
+        "brand_tag": "SnowMod-TID4-v5.1",
+        "brand_bios_date": "12/14/2026",
+        "brand_sys_product": "X99 TITANIUM D4 V1.21 (SnowMod-X99BIOS)",
+        "brand_bb_version": "V1.21 / SnowMod-TID4-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TID4-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+      },
+      "flash_precheck": {
+        "fid": "X99H8816",
+        "shared_fid_siblings": [
+          "Jingyue-X99M-H-D3"
+        ],
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": "TITANIUM\\s*D4",
+        "danger_product_regex": "X99M-H|TI\\s*D3|M-PLUS|GAMING",
+        "danger_version_regex": "MHD3|TI\\s*D3|J99TI302",
+        "danger_bios_date": "",
+        "pcb_check_note": "X99H8816 为精粤部分 8 系/9 系桌面南桥公版共用 $FID！本固件仅限 DDR4 大板 X99 TITANIUM D4 V1.21 (2024-05-08 原生 ReBAR 底包)，严禁刷入 DDR3 的 X99M-H D3 或 X99-TI D3/D4 PLUS！",
+        "static_smbios_sample": [
+          "American Megatrends Inc.",
+          "5.11",
+          "12/06/2023",
+          "Intel",
+          "X99",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Intel",
+          "JGINYUE X99 TITANIUM D4",
+          "Default string",
+          "Default string",
+          "Default string",
+          "Default string"
+        ]
+      }
+    },
+    {
       "board": "Jingyue-X99M-GAMING-D3-ARGB",
       "status": "community",
       "fid": "X9MPS007",
@@ -4097,7 +4651,9 @@
       },
       "flash_precheck": {
         "fid": "X99H8816",
-        "shared_fid_siblings": [],
+        "shared_fid_siblings": [
+          "Jingyue-X99-TITANIUM-D4-V1.21"
+        ],
         "expected_memory": "DDR3",
         "expected_sockets": 1,
         "expected_product_regex": "",

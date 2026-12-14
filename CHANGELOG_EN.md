@@ -6,6 +6,25 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-14
+
+### ✨ 3 New Boards Adapted (Total: 45 → 48 Boards)
+
+* **HUANANZHI `Huananzhi-X99-F8D-PLUS-V1.3`** ([README](Huananzhi-X99-F8D-PLUS-V1.3/README_EN.md) · Issue #34):
+  * Built on stock `F8DPV13.bin` (`$FID = X9F8P009`, `2023-12-12`, C612 SPS `3.72.0.0`, dual RTL8125BG 2.5GbE; ⚠️ **NEVER cross-flash onto X99-F8D V2.0 or V3.x**).
+  * Integrates `SnowMod v5.1` (`A134C001` v5.1 + dual-socket `F8dpMpAll` + `A134S3Pei` S3 resume + 3-site `PpmInitialize` patch), stock native ReBAR (`69,312 B` `PciBus`), `0x306F2` microcode cleanup (preserving E5 v4 & `FIT`/`MPDT`), full hidden menu unlocks, Sweet-Spot `F8DPZH` + Stock-Defaults `_DEF`, and SimSun 16px Chinese–English UI (`913` glyphs, 0 missing).
+* **ANGXUN `Angxun-X99-XD4`** ([README](Angxun-X99-XD4/README_EN.md) · Issue #40):
+  * Built on stock `X9XD4001.bin` (`$FID = X9XD4001`, `2025-01-04`, C612 SPS `3.72.0.0`, single-socket DDR4; ⚠️ **NEVER cross-flash onto XD3 or DD41**).
+  * Integrates `SnowMod v5.1` (`A134C001` v5.1 + `A134S3Pei` + 3-site `PpmInitialize` patch), stock native ReBAR (`69,376 B` `PciBus`), `0x306F2` microcode cleanup, full hidden menu unlocks, Sweet-Spot `XD4ZH` + Stock-Defaults `_DEF`, and SimSun 16px UI (`912` glyphs, 0 missing).
+* **JGINYUE `Jingyue-X99-TITANIUM-D4-V1.21`** ([README](Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md) · Issue #45):
+  * Built on JGINYUE's 2024-05-08 ATX V1.21 `JGINYUE_X99M.bin` (`$FID = X99H8816`, `2023-12-06` 8-series desktop ME native ReBAR base; ⚠️ **NEVER cross-flash onto DDR3 or other shared-FID boards**).
+  * Integrates `SnowMod v5.1` (`A134C001` v5.1 with `IntelSetup 0x17A4` + `A134S3Pei` + 3-site `sigB` `PpmInitialize` patch), stock native ReBAR (`69,440 B` `PciBus`), `0x306F2` microcode cleanup (preserving E5 v4 `0x0406F1` `0xB00002E`), full hidden menu unlocks, Sweet-Spot `TID4ZH` + Stock-Defaults `_DEF`, and SimSun 16px UI (`889` glyphs, 0 missing).
+* All 3 boards bundle `fparts.txt` with `FM25W128` definitions, Windows/DOS flash kits, `WIN11_MCUPDATE_TOGGLE.bat`, and CI Release workflow entries.
+
+> **Recommendation for existing users**: These 3 boards are newly added (`⚠️ Untested on real hardware`). Back up the stock BIOS first and prefer `*_BIOS_ONLY.bat` (8 MB BIOS region only).
+
+---
+
 ## 2026-12-13
 
 ### 🔧 Restore `Memory Timings & Voltage Override` (`Form 0x0081`) in `$SPF` Cache Across 16 Boards & Bump to `-v5.2`

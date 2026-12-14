@@ -6,6 +6,25 @@
 
 ---
 
+## 2026-12-14
+
+### ✨ 新增适配 3 款主板（仓库主板总数 45 → 48）
+
+* **华南金牌 `Huananzhi-X99-F8D-PLUS-V1.3`**（[说明](Huananzhi-X99-F8D-PLUS-V1.3/README.md) · Issue #34）：
+  * 基于官方 `F8DPV13.bin`（`$FID = X9F8P009`、`2023-12-12`、C612 SPS `3.72.0.0`、双路 RTL8125BG 2.5GbE，⚠️ **严禁与 X99-F8D V2.0 / V3.x 混刷**）；
+  * 集成 `SnowMod v5.1`（`A134C001` v5.1 + 双路同步伴生驱动 `F8dpMpAll` + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 处解耦补丁）、原生 ReBAR（69,312 B `PciBus`）、`0x306F2` 微码清理（保留 E5 v4 `0x0406F1` 与 `FIT`/`MPDT`）、隐藏菜单全解锁、四重默认值同步（甜点版 `F8DPZH` + 兼容 `_DEF`）与中英对照双语菜单（SimSun 16px 点阵 `913` 字形、0 缺字）。
+* **昂迅 `Angxun-X99-XD4`**（[说明](Angxun-X99-XD4/README.md) · Issue #40）：
+  * 基于官方 `X9XD4001.bin`（`$FID = X9XD4001`、`2025-01-04`、C612 SPS `3.72.0.0`、单路 DDR4，⚠️ **严禁与 XD3 / DD41 混刷**）；
+  * 集成 `SnowMod v5.1`（`A134C001` v5.1 + `A134S3Pei` + `PpmInitialize` 3 处补丁）、原厂原生 ReBAR（69,376 B `PciBus`）、`0x306F2` 微码清理、隐藏菜单全解锁、甜点版 `XD4ZH` + 兼容 `_DEF` 与 SimSun 16px 双语菜单（`912` 字形、0 缺字）。
+* **精粤 `Jingyue-X99-TITANIUM-D4-V1.21`**（[说明](Jingyue-X99-TITANIUM-D4-V1.21/README.md) · Issue #45）：
+  * 基于精粤官方 2024-05-08 大板 V1.21 包 `JGINYUE_X99M.bin`（`$FID = X99H8816`、`2023-12-06` 桌面 8 系 ME 原生 ReBAR 底包，⚠️ **严禁与 DDR3 / 其他同 FID 主板混刷**）；
+  * 集成 `SnowMod v5.1`（`A134C001` v5.1 `IntelSetup 0x17A4` + `A134S3Pei` + `PpmInitialize` `sigB` 3 处补丁）、原厂原生 ReBAR（69,440 B `PciBus`）、`0x306F2` 微码清理（保留 E5 v4 `0x0406F1` `0xB00002E`）、隐藏菜单全解锁、甜点版 `TID4ZH` + 兼容 `_DEF` 与 SimSun 16px 双语菜单（`889` 字形、0 缺字）。
+* 3 款主板均同步内置包含 `FM25W128` 等颗粒定义的 `fparts.txt`、Windows/DOS 一键刷写脚本与 `WIN11_MCUPDATE_TOGGLE.bat`，并已加入 CI Release 构建工作流。
+
+> **老用户重刷建议**：以上 3 款为全新适配主板（当前状态为 `⚠️ 未实机测试`），刷前请先备份原厂固件并优先使用 `*_BIOS_ONLY.bat` 仅刷写 8 MB BIOS 区域。
+
+---
+
 ## 2026-12-13
 
 ### 🔧 全仓 16 款主板补齐 `$SPF` 静态缓存中的 `内存时序与电压手动调节`（`Form 0x0081`）入口并升级 `-v5.2`

@@ -45,6 +45,14 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
         "Jingyue-X99M-PLUS-D3-V4.1",
         "Jingyue-X99M-PLUS-D4-V4.1",
     ],
+    "X99H8816": [
+        "Jingyue-X99M-H-D3",
+        "Jingyue-X99-TITANIUM-D4-V1.21",
+    ],
+    "G3X99911": [
+        "HSGM-X99-PF7",
+        "HSGM-X99-YF3",
+    ],
 }
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
@@ -112,6 +120,42 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "X9MP2009 为精粤 X99M-PLUS D4 V4.1 与 D3 V4.1 共用 $FID！本固件仅限 DDR4 内存插槽的 D4 V4.1，切勿刷入 D3 版！",
     },
+    "Huananzhi-X99-F8D-PLUS-V1.3": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 2,
+        "expected_product_regex": r"X99-F8D PLUS",
+        "danger_product_regex": r"X99-F8D(?!\s*PLUS)|X99-TF|X99-T8|X99-QD4",
+        "danger_version_regex": r"F8DV2|F8DV3|X9F8D006|X9F8D012",
+        "danger_bios_date": "",
+        "pcb_check_note": "本固件仅限双路 12 层板 HUANANZHI X99-F8D PLUS V1.3 (X9F8P009，双 2.5G 网卡)！严禁刷入老款 X99-F8D V2.0 (X9F8D006) 或 F8D V3.x！",
+    },
+    "Angxun-X99-XD4": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-XD4",
+        "danger_product_regex": r"X99-XD3|X99-2D3|X99-DD31|X99-DD41",
+        "danger_version_regex": r"X9XD3003|XD3",
+        "danger_bios_date": "",
+        "pcb_check_note": "本固件仅限单路 DDR4 主板 昂迅 X99-XD4 V2.0 (X9XD4001)！严禁与 DDR3 版 X99-XD3 (X9XD3003) 或双路 DD41 混刷！",
+    },
+    "Jingyue-X99-TITANIUM-D4-V1.21": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"TITANIUM\s*D4",
+        "danger_product_regex": r"X99M-H|TI\s*D3|M-PLUS|GAMING",
+        "danger_version_regex": r"MHD3|TI\s*D3|J99TI302",
+        "danger_bios_date": "",
+        "pcb_check_note": "X99H8816 为精粤部分 8 系/9 系桌面南桥公版共用 $FID！本固件仅限 DDR4 大板 X99 TITANIUM D4 V1.21 (2024-05-08 原生 ReBAR 底包)，严禁刷入 DDR3 的 X99M-H D3 或 X99-TI D3/D4 PLUS！",
+    },
+    "HSGM-X99-YF3": {
+        "expected_memory": "ANY",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99",
+        "danger_product_regex": "",
+        "danger_version_regex": "",
+        "danger_bios_date": "",
+        "pcb_check_note": "火神革命 (HSGM) X99-YF3（16 MB SPI Flash，$FID=G3X99911，2021-06-28；与 X99-PF7 同底包架构，请确认主板为火神革命 X99-YF3，勿刷入其他品牌或非 G3X99911 批次）",
+    },
 }
 
 STRICT_MEMORY_BOARDS: dict[str, str] = {
@@ -122,12 +166,14 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
     "Angxun-X99-P3": "DDR4",
     "Angxun-X99-P8D3": "DDR3",
     "Angxun-X99-XD3": "DDR3",
+    "Angxun-X99-XD4": "DDR4",
     "Angxun-X99M-DM3-V3.2": "DDR3",
     "Huananzhi-X99-AD3": "DDR3",
     "Huananzhi-X99-AD3-V3.0": "DDR3",
     "Huananzhi-X99-BD3": "DDR3",
     "Huananzhi-X99-CD4-GAMING": "DDR4",
     "Huananzhi-X99-F8-V5.0": "DDR4",
+    "Huananzhi-X99-F8D-PLUS-V1.3": "DDR4",
     "Huananzhi-X99-F8D-V2.0": "DDR4",
     "Huananzhi-X99-QD4": "DDR4",
     "Huananzhi-X99-T8-V2.0": "DDR3",
@@ -135,6 +181,7 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
     "Jingsha-X99-8D3": "DDR3",
     "Jingsha-X99-V1.0": "DDR3",
     "Jingyue-X99-8D3-2.5G": "DDR3",
+    "Jingyue-X99-TITANIUM-D4-V1.21": "DDR4",
     "Jingyue-X99M-GAMING-D3-ARGB": "DDR3",
     "Jingyue-X99M-H-D3": "DDR3",
     "Jingyue-X99M-PLUS-D3-V4.0": "DDR3",
@@ -156,6 +203,7 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
 DUAL_SOCKET_BOARDS = {
     "Angxun-X99-DD31-V1.1",
     "Angxun-X99-DD41-V1.0",
+    "Huananzhi-X99-F8D-PLUS-V1.3",
     "Huananzhi-X99-F8D-V2.0",
     "Jingsha-X99-8D3",
     "Jingyue-X99-8D3-2.5G",
