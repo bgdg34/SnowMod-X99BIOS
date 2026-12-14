@@ -8,6 +8,21 @@
 
 ## 2026-12-14
 
+### ✨ 批量新增适配 4 款主板（仓库主板总数 50 → 54）
+
+* **华南金牌 `Huananzhi-X99-TF-V1.1`**（[说明](Huananzhi-X99-TF-V1.1/README.md)）：
+  * 基于 `X99-TF V1.1` 早期 16 MB 底包 `bak/HNX99TF_200525_original_E5C88C6F.bin`（`$FID = GHX99014`、`2020-05-25`、8 系 ME `9.1.37.1002`、`PCHSTRP0 = 0x0020D403`，⚠️ **严禁与 `X99-TF V3.0 (G3X99916)`、`X99-TF V6.0 (HN368001)` 或共 `$FID` 的科脑 `EV3 V1.23` 混刷**）；
+  * 移除 `0x306F2 rev 0x3D`（保留 E5 v4 `0x0406F1 rev 0x0B00002E` 与 `FIT`/`MPDT`），集成 `SnowMod v5.1`（`A134C001` v5-C `0x17CB` + `A134S3Pei` S3 保活 + `PpmInitialize` `sigB` 3 点补丁）、同源移植原生 `PciBus` ReBAR（`SetupSize=0x72`，绑定 `Setup[0x3A]`）、解锁 `0x03F0`/`0x0381`、四重默认同步（`TF_V11ZH` + `_DEF`）与 `SimSun 16px` 0 缺字汉化（`894` 字形）。
+* **华南金牌 `Huananzhi-X99-8M-T-V1.3`**（[说明](Huananzhi-X99-8M-T-V1.3/README.md)）：
+  * 基于官方 `X99-8M-T V1.3 22-12-1 图形LOGO ALC897` 16 MB 底包 `bak/8MTV13.bin`（`$FID = X98MT005`、`12/01/2022`、ME `9.1.30.1008`、DDR3、`NCT5532D + ALC897`）；
+  * 移除 `0x306F2 rev 0x3D`（保留 E5 v4 `0x0406F1 rev 0x0B000038` 与 `FIT`/`MPDT`），集成 `SnowMod v5.1`（`A134C001` v5-C `0x17CB` + `A134S3Pei` + `PpmInitialize` `sigB` 3 点补丁）、同源移植原生 `PciBus` ReBAR（`SetupSize=0x7D`，绑定 `Setup[0x47]`）、解除 `0x03F0` 双门并补回 `Form 0x0081` 时序菜单（`$SPF` 同步）、四重默认同步（`8MTZH` + `_DEF`）与 `SimSun 16px` 0 缺字汉化（`907` 字形）。
+* **科脑 `Koenao-ZX-X99D3-V1.5`**（[说明](Koenao-ZX-X99D3-V1.5/README.md)）：
+  * 基于科脑 `ZX-X99D3 V1.5` **8 MB 纯 BIOS Region** 底包 `bak/afuwin.rom`（`$FID = KLX99117`、DDR3，仅提供 8M 镜像与 `-bios` 刷写脚本，⚠️ **严禁与 `ZX-X99D3 V2.0` 或鹰捷 `ZX-X99D3M V2.1` 混刷**）；
+  * 清理原机实时转储残留的 1,606 条脏 NVAR 为纯净单 `StdDefaults` 激活卷并擦除 `FV[1]`，将 `GraphicsConsole`/`CsmVideo` Mode 0 从 `640×480` 对齐为 `800×600`，移除 `0x306F2 rev 0x43`（保留 `0x0406F1 rev 0x0B000036`），集成 `SnowMod v5.1`（`0x17CA`）、保留原厂原生 `PciBus` ReBAR、补回 `Form 0x0081` 时序菜单（自动扩容 `.rsrc` 并同步 `$SPF`）、四重默认同步（`ZXD3V15ZH_8M` + `_DEF`）与 `SimSun 16px` 0 缺字汉化（`887` 字形）。
+* **爱国者 `Aigo-X99L-D3`**（[说明](Aigo-X99L-D3/README.md)）：
+  * 基于爱国者 `aigo X99L D3 V1.0` 16 MB 底包 `bak/AGX99111_stock.rom`（`$FID = AGX99111`、8 系 ME `9.1.37.1002`、DDR3，⚠️ **严禁与 C612 南桥 `X99-D3MAX` 混刷**）；
+  * 清理原厂实时转储残留的 494 条脏 NVAR 为纯净单 `StdDefaults` 激活卷并擦除 `FV[1]`，移除 `0x306F2 rev 0x43`（保留 `0x0406F1 rev 0x0B000036`），集成 `SnowMod v5.1`（`0x17CA`）、同源移植原生 `PciBus` ReBAR（`SetupSize=0x4F`，绑定 `Setup[0x17]`）、补回 `Form 0x0081` 时序菜单（自动扩容 `.rsrc` 并同步 `$SPF`）、四重默认同步（`X99LD3ZH` + `_DEF`）与 `SimSun 16px` 0 缺字汉化（`887` 字形）。
+
 ### ✨ 新增适配鹰捷 `Yingjie-ZX-X99D3M-V2.1`（仓库主板总数 49 → 50，覆盖品牌 10 → 11）
 
 * **鹰捷 `Yingjie-ZX-X99D3M-V2.1`**（[说明](Yingjie-ZX-X99D3M-V2.1/README.md) · Issue #24）：

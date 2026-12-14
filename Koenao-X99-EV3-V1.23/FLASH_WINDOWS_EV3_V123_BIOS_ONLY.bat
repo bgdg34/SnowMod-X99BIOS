@@ -76,7 +76,7 @@ Write-Host $Sep -ForegroundColor Cyan
 $BoardPrecheck = @{
     Board                = 'Koenao-X99-EV3-V1.23'
     Fid                  = 'GHX99014'
-    SharedFidSiblings    = @()
+    SharedFidSiblings    = @('Huananzhi-X99-TF-V1.1')
     ExpectedMemory       = 'ANY'
     ExpectedSockets      = 1
     ExpectedProductRegex = ''

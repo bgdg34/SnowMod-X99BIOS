@@ -53,6 +53,10 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
         "HSGM-X99-PF7",
         "HSGM-X99-YF3",
     ],
+    "GHX99014": [
+        "Huananzhi-X99-TF-V1.1",
+        "Koenao-X99-EV3-V1.23",
+    ],
 }
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
@@ -165,6 +169,42 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "请核对主板 PCB 丝印为 鹰捷 ZX-X99D3M V2.1（$FID=9D3MR202，2026-01-29，8系拆机桥 ME 9.1.37.1002，DDR3 四通道，16MB SPI Flash）；严禁与科脑 ZX-X99D3 V2.0 (X99D3201 / JX9D3205) 或其他 X99D3 批次混刷！",
     },
+    "Huananzhi-X99-TF-V1.1": {
+        "expected_memory": "ANY",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-TF|X99",
+        "danger_product_regex": r"X99-F8|X99-T8|EV3",
+        "danger_version_regex": r"G3X99916|HN368001|V3\.?0|V6\.?0|TF-?V3R|TF-?V60|A9EV3",
+        "danger_bios_date": "2026-04-17",
+        "pcb_check_note": "请确认主板为华南金牌 X99-TF V1.1 早期批次（2020-05-25，ME 9.1.37.1002，PCHSTRP0=0x0020D403，$FID=GHX99014）；严禁与 X99-TF V3.0 (G3X99916)、X99-TF V6.0 (HN368001) 或共 $FID 的科脑 EV3 V1.23 混刷！",
+    },
+    "Huananzhi-X99-8M-T-V1.3": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-8M-T|X98MT",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8|X99-8M-F",
+        "danger_version_regex": r"G3X99916|HN368001|X98MF",
+        "danger_bios_date": "",
+        "pcb_check_note": "请确认主板 PCB 丝印为 华南金牌 X99-8M-T V1.3（DDR3，$FID=X98MT005，2022-12-01，ME 9.1.30.1008，NCT5532D + ALC897）；严禁刷入 DDR4 版 X99-8M-F 或其他华南 X99 型号！",
+    },
+    "Koenao-ZX-X99D3-V1.5": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99|KLX99",
+        "danger_product_regex": r"X99-F8|X99-T8|X99-TF|X99-AD3|X99-QD4|X99D4M4|X99-EV3",
+        "danger_version_regex": r"JX9D3205|X99D3201|9D3MR202",
+        "danger_bios_date": "",
+        "pcb_check_note": "本固件为 8MB 纯 BIOS 区底包（$FID=KLX99117，科脑 ZX-X99D3 V1.5，DDR3），仅支持 -bios 刷写 8MB BIOS 区；严禁与 ZX-X99D3 V2.0 (JX9D3205/X99D3201) 或鹰捷 9D3MR202 混刷！",
+    },
+    "Aigo-X99L-D3": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99L|AGX99",
+        "danger_product_regex": r"D3MAX|X99-TF|X99-F8|X99-T8",
+        "danger_version_regex": r"X9MD3001|D3MAX",
+        "danger_bios_date": "",
+        "pcb_check_note": "请确认主板为爱国者 aigo X99L D3 V1.0（DDR3，$FID=AGX99111，ME 9.1.37.1002，16MB SPI）；严禁与 C612 南桥的爱国者 X99-D3MAX (X9MD3001) 混刷！",
+    },
 }
 
 STRICT_MEMORY_BOARDS: dict[str, str] = {
@@ -207,6 +247,9 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
     "Koenao-ZX-X99D3-V2.0": "DDR3",
     "Koenao-ZX-X99D3-V2.0-X99D3201": "DDR3",
     "Soyo-X99E-D3": "DDR3",
+    "Aigo-X99L-D3": "DDR3",
+    "Huananzhi-X99-8M-T-V1.3": "DDR3",
+    "Koenao-ZX-X99D3-V1.5": "DDR3",
     "Yingjie-ZX-X99D3M-V2.1": "DDR3",
 }
 
@@ -239,6 +282,7 @@ OEM_GENERIC_PRODUCT_OK = {
     "Koenao-X99-EV3-V1.23",
     "Koenao-X99-EV3-V2.0",
     "Koenao-X99D4M4",
+    "Koenao-ZX-X99D3-V1.5",
     "Koenao-ZX-X99D3-V2.0",
     "Koenao-ZX-X99D3-V2.0-X99D3201",
     "Yingjie-ZX-X99D3M-V2.1",

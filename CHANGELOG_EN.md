@@ -8,6 +8,21 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-14
 
+### ✨ 4 New Boards Adapted (Total: 50 → 54 Boards)
+
+* **HUANANZHI `Huananzhi-X99-TF-V1.1`** ([README](Huananzhi-X99-TF-V1.1/README_EN.md)):
+  * Built on early `X99-TF V1.1` stock 16 MB `bak/HNX99TF_200525_original_E5C88C6F.bin` (`$FID = GHX99014`, `2020-05-25`, 8-series ME `9.1.37.1002`, `PCHSTRP0 = 0x0020D403`; ⚠️ **NEVER cross-flash with `X99-TF V3.0 (G3X99916)`, `X99-TF V6.0 (HN368001)`, or shared-FID Koenao `EV3 V1.23`**).
+  * Removed `0x306F2 rev 0x3D` (keeping E5 v4 `0x0406F1 rev 0x0B00002E` & `FIT`/`MPDT`), integrated `SnowMod v5.1` (`A134C001` v5-C `0x17CB` + `A134S3Pei` S3 resume + 3-site `sigB` `PpmInitialize` patch), transplanted native `PciBus` ReBAR (`SetupSize=0x72`, bound to `Setup[0x3A]`), unlocked `0x03F0`/`0x0381`, synced 4-way defaults (`TF_V11ZH` + `_DEF`), and built SimSun 16px Chinese–English UI (`894` glyphs, 0 missing).
+* **HUANANZHI `Huananzhi-X99-8M-T-V1.3`** ([README](Huananzhi-X99-8M-T-V1.3/README_EN.md)):
+  * Built on official `X99-8M-T V1.3 22-12-1` stock 16 MB `bak/8MTV13.bin` (`$FID = X98MT005`, `12/01/2022`, ME `9.1.30.1008`, DDR3, `NCT5532D + ALC897`).
+  * Removed `0x306F2 rev 0x3D` (keeping E5 v4 `0x0406F1 rev 0x0B000038` & `FIT`/`MPDT`), integrated `SnowMod v5.1` (`A134C001` v5-C `0x17CB` + `A134S3Pei` + 3-site `sigB` `PpmInitialize` patch), transplanted native `PciBus` ReBAR (`SetupSize=0x7D`, bound to `Setup[0x47]`), unlocked dual-gate `0x03F0` and inserted `Form 0x0081` (`$SPF` synced), synced 4-way defaults (`8MTZH` + `_DEF`), and built SimSun 16px Chinese–English UI (`907` glyphs, 0 missing).
+* **KOENAO `Koenao-ZX-X99D3-V1.5`** ([README](Koenao-ZX-X99D3-V1.5/README_EN.md)):
+  * Built on `ZX-X99D3 V1.5` **8 MB pure BIOS Region** `bak/afuwin.rom` (`$FID = KLX99117`, DDR3; 8M images & `-bios` flash scripts only; ⚠️ **NEVER cross-flash with `ZX-X99D3 V2.0` or YINGJIE `ZX-X99D3M V2.1`**).
+  * Rebuilt 1,606 dirty NVARs into a pure single-`StdDefaults` `FV[0]` and erased `FV[1]`, aligned `GraphicsConsole`/`CsmVideo` Mode 0 from `640×480` to `800×600`, removed `0x306F2 rev 0x43` (keeping `0x0406F1 rev 0x0B000036`), integrated `SnowMod v5.1` (`0x17CA`), preserved stock native `PciBus` ReBAR, inserted `Form 0x0081` (`.rsrc` expanded + `$SPF` synced), synced 4-way defaults (`ZXD3V15ZH_8M` + `_DEF`), and built SimSun 16px Chinese–English UI (`887` glyphs, 0 missing).
+* **aigo `Aigo-X99L-D3`** ([README](Aigo-X99L-D3/README_EN.md)):
+  * Built on `aigo X99L D3 V1.0` stock 16 MB `bak/AGX99111_stock.rom` (`$FID = AGX99111`, 8-series ME `9.1.37.1002`, DDR3; ⚠️ **NEVER cross-flash with C612 `X99-D3MAX`**).
+  * Rebuilt 494 dirty NVARs into a pure single-`StdDefaults` `FV[0]` and erased `FV[1]`, removed `0x306F2 rev 0x43` (keeping `0x0406F1 rev 0x0B000036`), integrated `SnowMod v5.1` (`0x17CA`), transplanted native `PciBus` ReBAR (`SetupSize=0x4F`, bound to `Setup[0x17]`), inserted `Form 0x0081` (`.rsrc` expanded + `$SPF` synced), synced 4-way defaults (`X99LD3ZH` + `_DEF`), and built SimSun 16px Chinese–English UI (`887` glyphs, 0 missing).
+
 ### ✨ New Board Adapted: `Yingjie-ZX-X99D3M-V2.1` (Total: 49 → 50 Boards, Brands: 10 → 11)
 
 * **YINGJIE `Yingjie-ZX-X99D3M-V2.1`** ([README](Yingjie-ZX-X99D3M-V2.1/README_EN.md) · Issue #24):
