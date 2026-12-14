@@ -30,7 +30,7 @@
 ### ✨ Key Features
 
 * 🌐 **Player-Focused Chinese–English Reference & Annotation UI**: concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the first line with `[本固件]` practical notes. Newer and flagship builds (AD3, 2D3, DD31, JGINYUE, KOENAO, etc.) embed a SimSun 16px bitmap font with zero missing glyphs.
-* ⚡ **Dynamic Turbo Unlock + 3-Rail IA/CLR/SA Undervolt + S3 Resume Persistence (`v5.1`)**: All **48 boards** (including the 7 previously Classic-primary community-verified boards `X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, and `X99-QD4`, with redundant `*_V5` variants removed) are now unified on **`SnowMod v5.1`** (`A134C001` v5.1 + 32-bit XIP `A134S3Pei` S3 resume restorer in `FV[2]` + unified 3-site `PpmInitialize` patch, except `X99-QD4` and `X99D4M4` which retain stock `PpmInitialize` for hardware compatibility; dual-socket companions `F8dpMpAll` / `F8dv2MpAll` / `Dd41MpAll` / `Dd31MpAll` / `J8d3MpAll` / `Js8d3MpAll` also mirror Socket-1 PCU CSR `Tau`), enabling direct BIOS-level **IA (Core)**, **CLR (Ring/Cache)**, and **Uncore (SA)** `[-]` negative voltage offsets (`5–110 mV`), IFR PL1/PL2 (default **`Auto`** matching stock behavior, running at CPU factory fused TDP `1.0x / 1.2x` from `MSR 0x614`, with `300W / 350W` clamp when manually set), **PL1 `Tau` time window (`1–56 s`)**, and direct **`SVID Support`** control, with `ACPI Sleep State = S3` enabled out-of-the-box on S3-capable boards. See [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md) for the full 48-board convergence matrix.
+* ⚡ **Dynamic Turbo Unlock + 3-Rail IA/CLR/SA Undervolt + S3 Resume Persistence (`v5.1`)**: All **49 boards** (including the 7 previously Classic-primary community-verified boards `X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, and `X99-QD4`, with redundant `*_V5` variants removed) are now unified on **`SnowMod v5.1`** (`A134C001` v5.1 + 32-bit XIP `A134S3Pei` S3 resume restorer in `FV[2]` + unified 3-site `PpmInitialize` patch, except `X99-QD4` and `X99D4M4` which retain stock `PpmInitialize` for hardware compatibility; dual-socket companions `F8dpMpAll` / `F8dv2MpAll` / `Dd41MpAll` / `Dd31MpAll` / `J8d3MpAll` / `Js8d3MpAll` also mirror Socket-1 PCU CSR `Tau`), enabling direct BIOS-level **IA (Core)**, **CLR (Ring/Cache)**, and **Uncore (SA)** `[-]` negative voltage offsets (`5–110 mV`), IFR PL1/PL2 (default **`Auto`** matching stock behavior, running at CPU factory fused TDP `1.0x / 1.2x` from `MSR 0x614`, with `300W / 350W` clamp when manually set), **PL1 `Tau` time window (`1–56 s`)**, and direct **`SVID Support`** control, with `ACPI Sleep State = S3` enabled out-of-the-box on S3-capable boards. See [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md) for the full 49-board convergence matrix.
 * 🔓 **Hidden OC & Memory Menus Unlocked**: Exposes `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`, with PCIe ASPM/L1 and memory stability defaults tuned on supported boards.
 * 🚀 **Native ReBAR First**: Most builds keep or transplant the native `PciBus` engine linked to `Above 4G Decoding` (no `ReBarState.exe` needed, survives CMOS clear); legacy bases (`X99-TF V3.0` initial build, `X99-PF7`) use `ReBarDxe + ReBarState.exe`.
 * 🛠️ **Microcode Cleanup & One-Click Flash Kits**: Newer builds clean redundant Haswell-EP (`0x306F2`) microcode and update the FIT table (preserving Broadwell-EP V4 microcode). Every board directory bundles both 16MB `.ROM` and 8MB `*_8M.bin` images, FPT tools, `*_BIOS_ONLY.bat` / `*_FULL.bat`, `WIN11_MCUPDATE_TOGGLE.bat`, and a `bak/` folder with the stock/base image.
@@ -39,6 +39,7 @@
 
 ### 📢 Recent Updates
 
+* **2026-12-14 (New Board Adapted: HSGM X99-YF3)**: Added full `SnowMod v5.1` build for [HSGM X99-YF3](HSGM-X99-YF3/README_EN.md) (`$FID=G3X99911`, `2021-06-28`, `A134C001` v5.1 + `A134S3Pei` S3 resume + 3-site `PpmInitialize` patch + homologous native `PciBus` ReBAR + `Form 0x0081` & `$SPF` sync + SimSun 16px Chinese–English UI with 0 missing glyphs + `_DEF` variant), bringing the repository to **49 boards**.
 * **2026-12-14 (3 New Boards Adapted: X99-F8D PLUS V1.3, X99-XD4 V2.0, X99 TITANIUM D4 V1.21)**: Added full `SnowMod v5.1` builds (Chinese–English UI with SimSun 16px, 0 missing glyphs, `A134C001` v5.1 + `A134S3Pei`, 3-site `PpmInitialize` patch, `0x306F2` microcode cleanup with E5 v4 & FIT preserved, stock native ReBAR, hidden menu unlocks, 4-way Sweet-Spot & `_DEF` variants, and one-click flash kits with `FM25W128` support) for [HUANANZHI X99-F8D PLUS V1.3 Dual-Socket](Huananzhi-X99-F8D-PLUS-V1.3/README_EN.md) (`$FID=X9F8P009`, with `F8dpMpAll` dual-socket companion), [ANGXUN X99-XD4 V2.0](Angxun-X99-XD4/README_EN.md) (`$FID=X9XD4001`), and [JGINYUE X99 TITANIUM D4 ATX V1.21](Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md) (`$FID=X99H8816`), bringing the repository to **48 boards**.
 * **2026-12-13 (Community Check-ins & `FM25W128` Added to `fparts.txt`)**: Based on community feedback from Bilibili video [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC), promoted 7 boards to `✅ Community-tested`: [JGINYUE X99M GAMING D3/ARGB](Jingyue-X99M-GAMING-D3-ARGB/README_EN.md) (肆肆幺零), [JGINYUE X99M-PLUS D3 V3.1 / V4.0](Jingyue-X99M-PLUS-D3-V4.0/README_EN.md) (Destroy毁海 / 本心依旧在), [HUANANZHI X99-T8 GAMING V6.0](Huananzhi-X99-T8-V6.0/README_EN.md) (z栎樗z), [KOENAO X99-D3M4](Koenao-X99-D3M4/README_EN.md) (米咻丶 / 新时代的废弃物 / 起笔就很愁), [KOENAO ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README_EN.md) (大西瓜没你甜), [KOENAO X99D4M4](Koenao-X99D4M4/README_EN.md) (激棍浩克), and [KOENAO X99-EV3](Koenao-X99-EV3/README_EN.md) (梅麗阿泰斯); also logged additional successful flash reports for [ANGXUN X99-XD3](Angxun-X99-XD3/README_EN.md) (魔力小鱼人 / 我的一切呢 / 柳橙飞), [JGINYUE X99-TI D3 PLUS](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README_EN.md) (评论不存在ljbz), and [HUANANZHI X99-AD3](Huananzhi-X99-AD3/README_EN.md) (修理锅的钢), and synced `FM25W128` (`0xA12818`) and extra 16MB SPI flash chip definitions into all 13 `fparts.txt` files that previously lacked them to resolve FPT Error 103.
 * **2026-12-12 (Full 45-Board `v5.1` Release)**: Unified all **45 boards** (including the 7 previously Classic-primary verified boards, removing redundant `*_V5` variants) and `_DEF` builds onto **`SnowMod v5.1`** (`12/12/2026`): changed default `PL1 / PL2` to **`Auto`** matching stock behavior (running at CPU factory fused TDP `1.0x / 1.2x` via `MSR 0x614`, with `300W / 350W` clamp when manually overridden; Socket-1 PCU CSR `Tau` mirrored on dual-socket `X99MpAll`), fixed `PL1 Tau` (`1–56 s`) and direct `SVID` control, injected XIP 32-bit `A134S3Pei` into `FV[2]` for S3 resume persistence (enabling `ACPI Sleep State = S3` on S3-capable sweetspot builds), and added VRM thermal/power safety warnings.
@@ -449,7 +450,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </tbody>
 </table>
 
-#### HSGM (1)
+#### HSGM (2)
 
 <table>
   <thead>
@@ -468,6 +469,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/hsgm-x99-pf7/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="HSGM-X99-YF3/README_EN.md"><strong>X99-YF3</strong> (<code>G3X99911</code> · same-source ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/hsgm-x99-yf3/#checkin">Check-in</a></td>
     </tr>
   </tbody>
 </table>
@@ -646,6 +654,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - Base: localized `火神革命X99_PF7_ZH_16M.rom` (2021-06-28); E5 v4 microcode kept at `0x0B000038`
 - ReBAR: `PF7ZH_NATIVE` transplants same-source native `PciBus` bound to `Above 4G` (no `ReBarState.exe`, ⚠️ untested on real hardware); `PF7ZH` retains `ReBarDxe` + `ReBarState.exe` (re-run after clearing CMOS)
 - Highlights: TF V3.0 / V3R-style mod set (primary images keep community-tested classic `A134C001` `IntelSetup=0x17CB` with IA/CLR undervolt + dual ReBAR options); optional `PF7ZH_V5*` / `PF7ZH_NATIVE_V5*` (v5 3-rail IA/CLR/SA undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched, ⚠️ untested on real hardware) included
+
+**HSGM-X99-YF3** — [`HSGM-X99-YF3/`](HSGM-X99-YF3/README_EN.md), images `YF3ZH.ROM` / `YF3ZH_8M.bin`
+- Board: HSGM X99-YF3 Motherboard (`$FID = G3X99911`)
+- Download: [8MB image][YF3-8M] · [16MB image][YF3-16M] · [Flash Kit][YF3-KIT] (⚠️ untested on real hardware)
+- Base: stock English 16MB `X99YF3.bin` (2021-06-28, SMBIOS `HSGM / X99`); cleaned live-dumped dirty NVRAM, removed `0x306F2` with `FIT`/`MPDT` preserved, E5 v4 kept at `0x0B000038`
+- ReBAR: same-source native `PciBus` ported from `G3X99911` (`HSGM-X99-PF7 NATIVE`) bound to `Above 4G Decoding` (`Setup+0x1E`, no `ReBarState.exe`)
+- Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (900 glyphs) + `A134C001` v5.1 (`IntelSetup=0x17CB`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR + 3 `PpmInitialize` patches + `A134S3Pei` S3 resume) + `0x03F0`/`0x007D`/`0x007E`/`0x0381` unlocked + `Form 0x0081` inserted with 2,112 `$SPF` offsets shifted + 4-way default sync (incl. `_DEF` variant) + SnowMod banners & SMBIOS branding
 
 **Jingyue-X99M-PLUS-D4-V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README_EN.md), images `X99MZH.ROM` / `X99MZH_8M.bin`
 - Board: JGINYUE X99M-PLUS D4 V5.X Motherboard
@@ -929,6 +944,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 [PF7-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin
 [PF7-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM
 [PF7-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip
+[YF3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH_8M.bin
+[YF3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH.ROM
+[YF3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip
 [X99M-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_8M.bin
 [X99M-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH.ROM
 [X99M-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip

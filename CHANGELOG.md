@@ -8,6 +8,13 @@
 
 ## 2026-12-14
 
+### ✨ 新增适配火神革命 `HSGM-X99-YF3`（仓库主板总数 48 → 49）
+
+* **火神革命 `HSGM-X99-YF3`**（[说明](HSGM-X99-YF3/README.md)）：
+  * 基于原厂英文 16 MB 底包 `X99YF3.bin`（`$FID = G3X99911`、`2021-06-28`、SMBIOS `HSGM / X99`，⚠️ **仅限火神革命 X99-YF3，勿与其他品牌或非 G3X99911 主板混刷**）；
+  * 清理原厂实时转储脏 NVRAM 链表为纯净单 `StdDefaults`，移除 `0x306F2` 微码并维护 `FIT`/`MPDT`（保留 E5 v4 `0x0406F1 rev 0x0B000038`）；
+  * 集成 `SnowMod v5.1`（`A134C001` v5-C `IntelSetup=0x17CB` + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点补丁）、同源移植原生 `PciBus` ReBAR（绑定 `Setup+0x1E`、免 `ReBarState.exe`）、解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381` 并补回 `Form 0x0081` 内存时序菜单（`$SPF` 同步 2,112 处偏移）、四重默认同步（甜点版 `YF3ZH` + 兼容 `_DEF`）、`SimSun 16px` 0 缺字汉化（`900` 字形）与 SnowMod 顶底栏/SMBIOS 品牌印记；随附 `FM25W128` 支持与 Windows/DOS 一键刷写套件。
+
 ### ✨ 新增适配 3 款主板（仓库主板总数 45 → 48）
 
 * **华南金牌 `Huananzhi-X99-F8D-PLUS-V1.3`**（[说明](Huananzhi-X99-F8D-PLUS-V1.3/README.md) · Issue #34）：

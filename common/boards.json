@@ -2,10 +2,6 @@
   "schema_version": 1,
   "board_count": 49,
   "shared_fid_groups": {
-    "G3X99911": [
-      "HSGM-X99-PF7",
-      "HSGM-X99-YF3"
-    ],
     "G3X99916": [
       "Huananzhi-X99-F8-V5.0",
       "Huananzhi-X99-T8-V2.0",
@@ -22,6 +18,10 @@
     "X99H8816": [
       "Jingyue-X99M-H-D3",
       "Jingyue-X99-TITANIUM-D4-V1.21"
+    ],
+    "G3X99911": [
+      "HSGM-X99-PF7",
+      "HSGM-X99-YF3"
     ]
   },
   "intel_setup_profiles": {
@@ -1607,7 +1607,9 @@
       },
       "flash_precheck": {
         "fid": "G3X99911",
-        "shared_fid_siblings": [],
+        "shared_fid_siblings": [
+          "HSGM-X99-YF3"
+        ],
         "expected_memory": "ANY",
         "expected_sockets": 1,
         "expected_product_regex": "X99",

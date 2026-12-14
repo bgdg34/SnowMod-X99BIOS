@@ -30,7 +30,7 @@
 ### ✨ Snow X99 核心特性
 
 * 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；主力及新近定制型号（如 AD3、2D3、DD31、精粤全系、科脑全系等）均内置 `SimSun 16px` 点阵字库，全固件 0 缺字。
-* ⚡ **全动态鸡血（动态北桥 + 三路 Offset 负压 + 功耗与 S3 唤醒控制）**：默认采用**动态北桥（Dynamic Uncore，`MSR 0x620` 保留低频下限）**，配合 **EIST / C-States 动态变频**与 **IA / CLR / SA 三路 Offset 动态负压**，兼顾轻载低功耗待机与重载核心 TDP 余量；全仓 **48 款主板**（含此前 7 款已验证主板 `X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）已统一升级至 **`SnowMod v5.1`**（`A134C001` v5.1 + `A134S3Pei` 32 位 XIP S3 唤醒恢复驱动 + 统一 `PpmInitialize` 3 点补丁，仅 `X99-QD4` 与 `X99D4M4` 按实机兼容性保留原厂 `PpmInitialize`；双路主板 `F8D PLUS V1.3` / `F8D V2.0` / `DD41 V1.0` / `DD31 V1.1` / `精粤 8D3/2.5G` / `劲鲨 8D3` / `劲鲨 X99 V1.0` 搭配同步升级 `Tau` 镜像的 `*MpAll` 伴随驱动），支持在 BIOS 菜单内直接调节 **CPU 核心（IA）**、**缓存/环形总线（CLR）** 与 **非核心/系统代理（SA）** 三路 `[-]` 负压（`5–110 mV`）、IFR `PL1 / PL2`（默认与原厂一致为 **`Auto`**，实际按 CPU 出厂熔丝 TDP 运行；手动指定时上限钳位 `300W / 350W`）、**`PL1 Tau` 长期功耗时间窗口（`1–56s`）**与 **`SVID` 通信直控**，并在支持 S3 的主板上默认开启 S3 唤醒全状态恢复。全仓库收敛基线见 [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md)，详见下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
+* ⚡ **全动态鸡血（动态北桥 + 三路 Offset 负压 + 功耗与 S3 唤醒控制）**：默认采用**动态北桥（Dynamic Uncore，`MSR 0x620` 保留低频下限）**，配合 **EIST / C-States 动态变频**与 **IA / CLR / SA 三路 Offset 动态负压**，兼顾轻载低功耗待机与重载核心 TDP 余量；全仓 **49 款主板**（含此前 7 款已验证主板 `X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）已统一升级至 **`SnowMod v5.1`**（`A134C001` v5.1 + `A134S3Pei` 32 位 XIP S3 唤醒恢复驱动 + 统一 `PpmInitialize` 3 点补丁，仅 `X99-QD4` 与 `X99D4M4` 按实机兼容性保留原厂 `PpmInitialize`；双路主板 `F8D PLUS V1.3` / `F8D V2.0` / `DD41 V1.0` / `DD31 V1.1` / `精粤 8D3/2.5G` / `劲鲨 8D3` / `劲鲨 X99 V1.0` 搭配同步升级 `Tau` 镜像的 `*MpAll` 伴随驱动），支持在 BIOS 菜单内直接调节 **CPU 核心（IA）**、**缓存/环形总线（CLR）** 与 **非核心/系统代理（SA）** 三路 `[-]` 负压（`5–110 mV`）、IFR `PL1 / PL2`（默认与原厂一致为 **`Auto`**，实际按 CPU 出厂熔丝 TDP 运行；手动指定时上限钳位 `300W / 350W`）、**`PL1 Tau` 长期功耗时间窗口（`1–56s`）**与 **`SVID` 通信直控**，并在支持 S3 的主板上默认开启 S3 唤醒全状态恢复。全仓库收敛基线见 [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md)，详见下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
 * 🔓 **隐藏超频与内存菜单解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 及 `Memory Timings & Voltage Override` 等隐藏选项，部分型号同步调优 PCIe ASPM/L1 与内存稳定性默认值。
 * 🚀 **原生 ReBAR 为主（免工具）**：绝大多数型号保留或移植官方原生 `PciBus` 引擎，配合 `Above 4G Decoding` 开箱自动启用 Resizable BAR，清 CMOS 不失效；少数早期基底（`X99-TF V3.0` 初版、`X99-PF7`）采用 `ReBarDxe + ReBarState.exe` 方案。
 * 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN11_MCUPDATE_TOGGLE.bat`（Win11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
@@ -39,6 +39,7 @@
 
 ### 📢 最近更新
 
+* **2026-12-14（新增主板适配：火神革命 X99-YF3）**：新增 [火神革命 X99-YF3](HSGM-X99-YF3/README.md)（`$FID = G3X99911`、`2021-06-28`，`A134C001` v5.1 + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点解耦 + 移植同源原生 ReBAR + 补回 `Form 0x0081` 时序菜单与 `$SPF` 同步 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版），全仓收录主板扩至 **49 款**。
 * **2026-12-14（新增 3 款主板适配：Issue #34 / #40 / #45）**：新增 [华南金牌 X99-F8D PLUS V1.3 双路](Huananzhi-X99-F8D-PLUS-V1.3/README.md)（`X9F8P009`，`A134C001` v5.1 + `F8dpMpAll` 双路同步 + 原生 ReBAR + S3 保活）、[昂迅 X99-XD4 V2.0](Angxun-X99-XD4/README.md)（`X9XD4001`，`A134C001` v5.1 + 原生 ReBAR）与 [精粤 X99 TITANIUM D4 大板 V1.21](Jingyue-X99-TITANIUM-D4-V1.21/README.md)（`X99H8816`，`2023-12-06` 原生 ReBAR 底包，`A134C001` v5.1），三板均已完成 `0x306F2` 微码精简、`PpmInitialize` 3 点解耦、`SimSun 16px` 0 缺字汉化与 `_DEF` 伴随版构建，全仓收录主板扩至 **48 款**。
 * **2026-12-13（社区实测同步 & `fparts.txt` 补全 `FM25W128`）**：根据 B 站视频 [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC) 评论区社区实测反馈，新增 7 款主板晋级 `✅ 社区已实测`：[精粤 X99M GAMING D3/ARGB](Jingyue-X99M-GAMING-D3-ARGB/README.md)（肆肆幺零）、[精粤 X99M-PLUS D3 V3.1 / V4.0](Jingyue-X99M-PLUS-D3-V4.0/README.md)（Destroy毁海 / 本心依旧在）、[华南金牌 X99-T8 GAMING V6.0](Huananzhi-X99-T8-V6.0/README.md)（z栎樗z）、[科脑 X99-D3M4](Koenao-X99-D3M4/README.md)（米咻丶 / 新时代的废弃物 / 起笔就很愁）、[科脑 ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README.md)（大西瓜没你甜）、[科脑 X99D4M4](Koenao-X99D4M4/README.md)（激棍浩克）与 [科脑 X99-EV3](Koenao-X99-EV3/README.md)（梅麗阿泰斯）；另记录 [昂迅 X99-XD3](Angxun-X99-XD3/README.md)（魔力小鱼人 / 我的一切呢 / 柳橙飞）、[精粤 X99-TI D3 PLUS](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md)（评论不存在ljbz）与 [华南金牌 X99-AD3](Huananzhi-X99-AD3/README.md)（修理锅的钢）等主板复测打卡；同时向仓库内此前缺失 `FM25W128` 等 16MB SPI 芯片定义的 13 个主板目录 `fparts.txt` 统一补全 `FM25W128`（`0xA12818`）等芯片条目，修复 Windows 刷写时可能出现的 FPT Error 103。
 * **2026-12-12（全仓 45 款主板统一升级 `v5.1`）**：全仓 **45 款主板**（含此前 7 款已验证经典主板，移除冗余 `*_V5` 分支，全系统一为单一 `v5.1`）及 `_DEF` 镜像统一升级至 **`SnowMod v5.1`**（日期 `12/12/2026`）——`PL1 / PL2` 改为与原厂一致的 **`Auto`**（按 `MSR 0x614` CPU 出厂熔丝 TDP 1.0x / 1.2x 自动运行，手动指定时上限 `300W / 350W`；双路同步 Socket 1 PCU CSR `Tau` 镜像）；修复 `PL1 Tau` 时间窗口（`1–56s`）与 `SVID` 通信直控；在 `FV[2]` 注入 32 位 XIP `A134S3Pei` 实现 S3 睡眠唤醒全状态恢复（并在支持 S3 选项的甜点版默认开启 S3）；同步补充供电散热安全警告。
@@ -449,7 +450,7 @@
   </tbody>
 </table>
 
-#### 火神革命 (HSGM)（1）
+#### 火神革命 (HSGM)（2）
 
 <table>
   <thead>
@@ -468,6 +469,13 @@
       <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/hsgm-x99-pf7/#checkin">打卡反馈</a></td>
+    </tr>
+    <tr>
+      <td><a href="HSGM-X99-YF3/README.md"><strong>X99-YF3</strong>（<code>G3X99911</code> · 同源移植 ReBAR）</a></td>
+      <td>原生（免工具）</td>
+      <td>⚠️ 未实机测试</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip">刷写套件</a></td>
+      <td><a href="https://snow930.github.io/boards/hsgm-x99-yf3/#checkin">打卡反馈</a></td>
     </tr>
   </tbody>
 </table>
@@ -646,6 +654,13 @@
 - 基底：汉化底包 `火神革命X99_PF7_ZH_16M.rom`（2021-06-28）；E5 v4 微码保留 `0x0B000038`
 - ReBAR：`PF7ZH_NATIVE` 版已移植同源原生 `PciBus` 并绑定 `Above 4G`（免 `ReBarState.exe`，⚠️ 暂未实机测试）；原 `PF7ZH` 版保留 `ReBarDxe` + `ReBarState.exe`（清 CMOS 后需重新运行工具）
 - 亮点：按 TF V3.0 / V3R 体系集成经典 `A134C001`（`IntelSetup=0x17CB`，IA/CLR 独立调压）+ 双方案 ReBAR（主镜像保留已实测设置）；另附可选 `PF7ZH_V5*` / `PF7ZH_NATIVE_V5*`（v5 IA/CLR/SA 三路负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`，⚠️ 暂未实机测试）
+
+**HSGM-X99-YF3** — [`HSGM-X99-YF3/`](HSGM-X99-YF3/README.md)，镜像 `YF3ZH.ROM` / `YF3ZH_8M.bin`
+- 主板：火神革命 X99-YF3 主板（`$FID = G3X99911`）
+- 下载：[8MB 镜像][YF3-8M] · [16MB 镜像][YF3-16M] · [完整刷写套件（一键刷写）][YF3-KIT]（⚠️ 暂未实机测试）
+- 基底：原厂英文 16MB 底包 `X99YF3.bin`（2021-06-28，SMBIOS `HSGM / X99`）；清理脏 NVRAM 链表、移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
+- ReBAR：同源移植 `G3X99911`（`HSGM-X99-PF7 NATIVE`）原生 `PciBus` 并绑定 `Above 4G Decoding`（`Setup+0x1E`，免 `ReBarState.exe`）
+- 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（900 字形）+ `A134C001` v5.1（`IntelSetup=0x17CB`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR + `PpmInitialize` 3 补丁 + `A134S3Pei` S3 恢复）+ 解锁 `0x03F0`/`0x007D`/`0x007E`/`0x0381` 并补回 `Form 0x0081` 时序菜单（`$SPF` 同步 2,112 处偏移）+ 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 顶底栏与 SMBIOS 印记
 
 **Jingyue-X99M-PLUS-D4-V5.X** — [`Jingyue-X99M-PLUS-D4-V5.X/`](Jingyue-X99M-PLUS-D4-V5.X/README.md)，镜像 `X99MZH.ROM` / `X99MZH_8M.bin`
 - 主板：精粤 X99M-PLUS D4 V5.X 主板
@@ -929,6 +944,9 @@
 [PF7-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH_8M.bin
 [PF7-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/PF7ZH.ROM
 [PF7-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-PF7-2021.06/X99-PF7-flash-kit.zip
+[YF3-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH_8M.bin
+[YF3-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/YF3ZH.ROM
+[YF3-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip
 [X99M-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH_8M.bin
 [X99M-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99MZH.ROM
 [X99M-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-PLUS-D4-V5.X/X99M-PLUS-D4-flash-kit.zip

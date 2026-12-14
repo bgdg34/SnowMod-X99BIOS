@@ -107,3 +107,4 @@ jobs:
           package_and_upload "X99-F8D-PLUS-V1.3" "Huananzhi-X99-F8D-PLUS-V1.3" "X99-F8D-PLUS-V1.3-flash-kit.zip"
           package_and_upload "X99-XD4-V2.0" "Angxun-X99-XD4" "X99-XD4-flash-kit.zip"
           package_and_upload "X99-TITANIUM-D4-V1.21" "Jingyue-X99-TITANIUM-D4-V1.21" "X99-TITANIUM-D4-V1.21-flash-kit.zip"
+          package_and_upload "HSGM-X99-YF3" "HSGM-X99-YF3" "HSGM-X99-YF3-flash-kit.zip"

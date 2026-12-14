@@ -8,6 +8,13 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-14
 
+### ✨ New Board Adapted: `HSGM-X99-YF3` (Total: 48 → 49 Boards)
+
+* **HSGM `HSGM-X99-YF3`** ([README](HSGM-X99-YF3/README_EN.md)):
+  * Built on stock English 16 MB `X99YF3.bin` (`$FID = G3X99911`, `2021-06-28`, SMBIOS `HSGM / X99`; ⚠️ **Strictly for HSGM X99-YF3, NEVER cross-flash onto other brands or non-G3X99911 revisions**).
+  * Rebuilt live-dumped dirty NVRAM into clean `StdDefaults`-only `FV[0]`, removed `0x306F2` microcode with `FIT`/`MPDT` preserved (keeping E5 v4 `0x0406F1 rev 0x0B000038`).
+  * Integrates `SnowMod v5.1` (`A134C001` v5-C `IntelSetup=0x17CB` + `A134S3Pei` S3 resume + 3-site `PpmInitialize` patch), homologous transplanted native `PciBus` ReBAR (bound to `Setup+0x1E`, no `ReBarState.exe`), hidden menu unlocks (`0x03F0`/`0x007D`/`0x007E`/`0x0381`) + `Form 0x0081` inserted (`2,112` `$SPF` offsets shifted), 4-way default sync (Sweet-Spot `YF3ZH` + Stock-Defaults `_DEF`), SimSun 16px UI (`900` glyphs, 0 missing), SnowMod banners/SMBIOS branding, and one-click Windows/DOS flash kits with `FM25W128` support.
+
 ### ✨ 3 New Boards Adapted (Total: 45 → 48 Boards)
 
 * **HUANANZHI `Huananzhi-X99-F8D-PLUS-V1.3`** ([README](Huananzhi-X99-F8D-PLUS-V1.3/README_EN.md) · Issue #34):
