@@ -1,6 +1,6 @@
 # HUANANZHI X99-F8D PLUS V1.3 Dual-Socket (Custom BIOS)
 
-> **Supported Motherboard**: HUANANZHI X99-F8D PLUS V1.3 Dual-Socket (LGA2011-3 DDR4, 12-layer PCB, 8+8 phase VRM, dual RTL8125BG 2.5GbE, `$FID = X9F8P009`, `2023-12-12`, 16 MB SPI Flash) ｜ **Verification Status**: ⚠️ Untested on real hardware
+> **Supported Motherboard**: HUANANZHI X99-F8D PLUS V1.3 Dual-Socket (LGA2011-3 DDR4, 12-layer PCB, 8+8 phase VRM, dual RTL8125BG 2.5GbE, `$FID = X9F8P009`, `2023-12-12`, 16 MB SPI Flash) ｜ **Verification Status**: ✅ Community-tested (verified by GitHub user [GaleFu](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453): dual-socket boot, 38x all-core turbo unlock, native ReBAR variant, and thermals all working; ~30x under full load with PL Auto is normal fused-TDP power-limit behavior)
 > **Quick Entry**: [📥 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/X99-F8D-PLUS-V1.3-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BIOS [`bak/F8DPV13.bin`](bak/F8DPV13.bin) (`$FID = X9F8P009`, `2023-12-12`, C612 SPS `3.72.0.0`), preserving stock IFD/ME, SMBIOS/DMI hardware identifiers, Super I/O, and dual RTL8125BG 2.5GbE support; provides Chinese–English reference & annotation UI, dual-socket `A134C001` v5.1 + `F8dpMpAll` dynamic all-core turbo unlock, 3-rail undervolting, power-limit decoupling, S3 resume persistence, and stock native Resizable BAR.
@@ -20,7 +20,7 @@ Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BI
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Check PCB Revision — NEVER Cross-Flash Older F8D Revisions**: This firmware is strictly for **HUANANZHI X99-F8D PLUS V1.3 Dual-Socket (`$FID = X9F8P009`, `2023-12-12`, dual 2.5GbE, 16 MB SPI Flash)**. **NEVER flash onto `X99-F8D V2.0` (`X9F8D006`) or `X99-F8D V3.x` (`X9F8D012`)**. All static, container, alignment, and font checks have passed, but this build is **untested on real hardware** — always back up first.
+> 1. **Check PCB Revision — NEVER Cross-Flash Older F8D Revisions**: This firmware is strictly for **HUANANZHI X99-F8D PLUS V1.3 Dual-Socket (`$FID = X9F8P009`, `2023-12-12`, dual 2.5GbE, 16 MB SPI Flash)**. **NEVER flash onto `X99-F8D V2.0` (`X9F8D006`) or `X99-F8D V3.x` (`X9F8D012`)**. Now **✅ Community-tested** (GitHub user [GaleFu](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453) confirmed dual-socket boot, 38x turbo unlock, native ReBAR, and normal thermals; ~30x under full load at default `PL = Auto` is normal fused-TDP behavior) — still verify your board revision and back up first.
 > 2. **Choose `[1]` or `[2]` Based on Your GPU**:
 >    - Modern UEFI GOP GPUs + GPT OS drives: choose **`[1]` Sweet-Spot Default** (`F8DPZH_8M.bin`, CSM off, Above 4G/native ReBAR on);
 >    - Legacy/non-GOP GPUs or MBR boot: choose **`[2]` Stock-Defaults Variant** (`F8DPZH_DEF_8M.bin`, keeps all mods/menus/localization while reverting defaults to stock).

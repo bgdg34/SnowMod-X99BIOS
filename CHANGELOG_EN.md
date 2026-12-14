@@ -8,6 +8,15 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-14
 
+### ✅ Community Verification & Microcode Toggle Script Title Fixes
+
+* **HUANANZHI `Huananzhi-X99-F8D-PLUS-V1.3` Promoted to `✅ Community-tested`** ([README](Huananzhi-X99-F8D-PLUS-V1.3/README_EN.md) · [Issue #34](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453)):
+  * Verified on real hardware by GitHub user `GaleFu`: dual-socket boot ✅, 38x all-core turbo unlock ✅, native ReBAR variant ✅, normal thermals ✅ (~30x under full load with default `PL = Auto` is normal factory fused-TDP power-limit behavior).
+* **KINGBOX `Kingbox-X99-Ultra-D4` Promoted to `✅ Community-tested`** ([README](Kingbox-X99-Ultra-D4/README_EN.md)):
+  * Verified on real hardware by Bilibili commenter `蓝雨地` (confirmed working without issues).
+* **Fixed `WIN11_MCUPDATE_TOGGLE.bat` Window Titles & Banners**:
+  * Fixed `Huananzhi-X99-F8D-PLUS-V1.3` showing `X99-F8 V5.0 (G3X99916)` (corrected to `HUANANZHI X99-F8D PLUS V1.3 (X9F8P009)`), and audited/corrected copy-pasted titles and banners in `WIN11_MCUPDATE_TOGGLE.bat` across 14 additional boards (`F8D-V2.0`, `Angxun-X99-XD4`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Aigo-X99L-D3`, `Angxun-X99-A3-V1.2`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-TF-V1.1`, `Huananzhi-X99-TF-V6.0`, `Jingsha-X99-V1.0`, `Koenao-X99-EV3-V2.0`, `Koenao-ZX-X99D3-V1.5`, `Koenao-ZX-X99D3-V2.0`, `Koenao-ZX-X99D3-V2.0-X99D3201`, and `Yingjie-ZX-X99D3M-V2.1`). **BIOS image binaries are untouched; existing users do not need to re-flash.**
+
 ### ✨ 4 New Boards Adapted (Total: 50 → 54 Boards)
 
 * **HUANANZHI `Huananzhi-X99-TF-V1.1`** ([README](Huananzhi-X99-TF-V1.1/README_EN.md)):

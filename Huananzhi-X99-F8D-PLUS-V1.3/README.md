@@ -1,6 +1,6 @@
 # 华南金牌 HUANANZHI X99-F8D PLUS V1.3 双路（定制版 BIOS）
 
-> **适用主板**：华南金牌 HUANANZHI X99-F8D PLUS V1.3 双路（LGA2011-3 DDR4，12 层板，8+8 相供电，双 RTL8125BG 2.5G 网卡，`$FID = X9F8P009`，`2023-12-12`，16 MB SPI Flash） ｜ **验证状态**：⚠️ 暂未实机测试
+> **适用主板**：华南金牌 HUANANZHI X99-F8D PLUS V1.3 双路（LGA2011-3 DDR4，12 层板，8+8 相供电，双 RTL8125BG 2.5G 网卡，`$FID = X9F8P009`，`2023-12-12`，16 MB SPI Flash） ｜ **验证状态**：✅ 社区已实测（GitHub 玩家 [GaleFu](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453) 实测通过：双路正常点亮、鸡血解锁 38x、原生 ReBAR 版与温度均正常；PL Auto 下满载 ~30x 属出厂熔丝功耗墙正常行为）
 > **快速入口**：[📥 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/X99-F8D-PLUS-V1.3-flash-kit.zip) ｜ [English](README_EN.md)
 
 基于华南官方 **X99-F8D PLUS V1.3** 官网原厂底包 [`bak/F8DPV13.bin`](bak/F8DPV13.bin)（`$FID = X9F8P009`，`2023-12-12`，C612 SPS `3.72.0.0`）深度定制，完整保留原厂 IFD/ME、SMBIOS/DMI 硬件标识、Super I/O 与双 RTL8125BG 2.5G 网卡支持；提供中英对照与批注菜单、`A134C001` v5.1 + `F8dpMpAll` 双路全动态鸡血、三路负压、功耗墙解耦、S3 唤醒保活与原厂原生 Resizable BAR。
@@ -20,7 +20,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **严格核对批次，严禁与老款 F8D 混刷**：本固件仅适用 **华南金牌 X99-F8D PLUS V1.3 双路（`$FID = X9F8P009`，`2023-12-12`，双 2.5G 网卡，16 MB SPI Flash）**。**严禁刷入老款 `X99-F8D V2.0`（`X9F8D006`）或 `X99-F8D V3.x`（`X9F8D012`）**，跨刷必砖！本版已完成全部静态与容器/对齐/字库校验，**暂未在真实 X99-F8D PLUS V1.3 实机测试**，请务必先做好备份。
+> 1. **严格核对批次，严禁与老款 F8D 混刷**：本固件仅适用 **华南金牌 X99-F8D PLUS V1.3 双路（`$FID = X9F8P009`，`2023-12-12`，双 2.5G 网卡，16 MB SPI Flash）**。**严禁刷入老款 `X99-F8D V2.0`（`X9F8D006`）或 `X99-F8D V3.x`（`X9F8D012`）**，跨刷必砖！现已获 **✅ 社区已实测**（[Issue #34](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453) 玩家 GaleFu 反馈双路点亮、鸡血 38x、原生 ReBAR 与温度均正常；默认 `PL = Auto` 下满载 ~30x 属出厂熔丝功耗墙正常行为），刷前仍请务必核对批次并做好备份。
 > 2. **按显卡选择 `[1]` 或 `[2]`**：
 >    - 现代支持 UEFI GOP 的显卡 + GPT 系统盘请选 **`[1]` 甜点默认版**（`F8DPZH_8M.bin`，默认关 CSM、开 Above 4G/原生 ReBAR）；
 >    - 老显卡、无 GOP 亮机卡、传统 MBR 引导或不确定兼容性，请选 **`[2]` 原版默认版**（`F8DPZH_DEF_8M.bin`，保留全部魔改功能与菜单解锁但四重默认恢复原厂设置）。

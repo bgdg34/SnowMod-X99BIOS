@@ -1,7 +1,7 @@
 @echo off
 setlocal
 set "FLASH_BAT=%~f0"
-title JINGSHA X99 V1.0 (KLX99018) (KLX99018) - Win11 24H2/25H2 Safe Microcode Toggle
+title JINGSHA X99 V1.0 (KLX99018) - Win11 24H2/25H2 Safe Microcode Toggle
 fltmc >nul 2>&1
 if errorlevel 1 (
     powershell -NoProfile -Command "Start-Process -FilePath $env:FLASH_BAT -Verb RunAs"
@@ -40,7 +40,7 @@ $KitBak   = Join-Path $BakDir 'mcupdate_GenuineIntel.dll.intel_orig'
 $Sep = '===================================================================='
 Write-Host $Sep -ForegroundColor Cyan
 Write-Host ('  ' + '劲鲨 JINGSHA X99 V1.0（KLX99018 2023新版） - Win11 24H2/25H2 微码安全旁路开关') -ForegroundColor White
-Write-Host ('  ' + 'JINGSHA X99 V1.0 (KLX99018) (KLX99018) - Win11 24H2/25H2 Safe Microcode Toggle') -ForegroundColor Gray
+Write-Host ('  ' + 'JINGSHA X99 V1.0 (KLX99018) - Win11 24H2/25H2 Safe Microcode Toggle') -ForegroundColor Gray
 Write-Host '  原理/Method: 微软签名 mcupdate_AuthenticAMD.dll 原位替换' -ForegroundColor DarkCyan
 Write-Host $Sep -ForegroundColor Cyan
 Write-Host ''

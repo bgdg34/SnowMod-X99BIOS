@@ -2729,7 +2729,7 @@
     },
     {
       "board": "Huananzhi-X99-F8D-PLUS-V1.3",
-      "status": "untested",
+      "status": "community",
       "fid": "X9F8P009",
       "bak_file": "bak/F8DPV13.bin",
       "bak_size": 16777216,
@@ -6041,7 +6041,7 @@
     },
     {
       "board": "Kingbox-X99-Ultra-D4",
-      "status": "untested",
+      "status": "community",
       "fid": "X9UD4001",
       "bak_file": "bak/X9UD4001_8M.rom",
       "bak_size": 8388608,

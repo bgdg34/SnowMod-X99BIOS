@@ -1,7 +1,7 @@
 # KINGBOX X99 Ultra D4 (Modded BIOS)
 
 > **Supported Motherboard**: KINGBOX X99 Ultra D4 (`$FID = X9UD4001`, SMBIOS `KINGBOX / X99Ultra-D4`, 8 MB BIOS-only Region)
-> **Verification Status**: ⚠️ Not yet hardware-tested
+> **Verification Status**: ✅ Community-tested (confirmed working without issues on real hardware by Bilibili commenter 蓝雨地)
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Kingbox-X99-Ultra-D4-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from the hardware-dumped 8 MB BIOS-only Region stock image [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) of the KINGBOX X99 Ultra D4. **No third-party EFI turbo driver setup required**—after flashing, you can directly adjust Core/Cache/SA three-rail undervolting and all-core turbo right inside the full Chinese BIOS UI, with native ReBAR enabled out of the box.
@@ -17,7 +17,7 @@ Deeply customized from the hardware-dumped 8 MB BIOS-only Region stock image [`b
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Untested Notice & Model Verification**: This firmware is **⚠️ not yet hardware-tested** (all FV/FFS checksums, 233 LZMA streams, bitmap font checks, `audit-ffs`, and `capstone` disassembly audits are complete; real-hardware feedback is pending). Flashing carries risk—confirm your board is **KINGBOX X99 Ultra D4 (`$FID = X9UD4001`)** and ensure stable power before flashing.
+> 1. **Model Verification & Community Feedback**: This firmware is now **✅ Community-tested** (Bilibili commenter 蓝雨地 confirmed KINGBOX X99 Ultra D4 works without issues on real hardware). Flashing carries risk—still confirm your board is **KINGBOX X99 Ultra D4 (`$FID = X9UD4001`)**, back up first, and ensure stable power before flashing.
 > 2. **Choose `[1]` or `[2]` When Flashing?**: The script prompts you to select a variant:
 >    - **`[1]` Sweet-Spot Defaults Edition (`KBUD4ZH_8M.bin`, recommended for modern GPUs)**: Disables CSM, enables Above 4G and native ReBAR by default, and applies turbo/C-State/ASPM tuning.
 >    - **`[2]` Stock-Defaults Edition (`KBUD4ZH_DEF_8M.bin`, legacy GPU compatibility)**: Keeps all modded features and Chinese–English reference-and-annotation menus while restoring defaults to stock (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy or non-GOP GPUs that black-screen when CSM is disabled**.

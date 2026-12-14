@@ -1,7 +1,7 @@
 # 黑金刚 X99 Ultra D4（定制版 BIOS）
 
 > **适用主板**：黑金刚 KINGBOX X99 Ultra D4（`$FID = X9UD4001`，SMBIOS `KINGBOX / X99Ultra-D4`，8 MB 纯 BIOS Region）
-> **验证状态**：⚠️ 暂未实机测试
+> **验证状态**：✅ 社区已实测（B 站评论玩家「蓝雨地」反馈黑金刚 X99 Ultra D4 实机刷入正常无问题）
 > **快速入口**：[📦 下载一键刷写套件 (Kingbox-X99-Ultra-D4-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip)
 
 基于黑金刚 X99 Ultra D4 实机提取的 8 MB 纯 BIOS Region 底包 [`bak/X9UD4001_8M.rom`](bak/X9UD4001_8M.rom) 深度定制。**无需外挂第三方 EFI 鸡血驱动**，刷完就能直接在全中文界面 BIOS 里调核心/缓存/SA 三路负压与全核睿频，并自带原生 ReBAR 开箱生效。
@@ -17,7 +17,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **未实机测试提醒 & 核对型号**：本固件 **⚠️ 暂未实机测试**（已完成全部 FV/FFS 校验和、233 路 LZMA 流、点阵字库、`audit-ffs` 与 `capstone` 反汇编审计，尚待实机反馈）。刷写有风险，请务必确认主板为 **黑金刚 KINGBOX X99 Ultra D4（`$FID = X9UD4001`）**，刷前确保供电稳定。
+> 1. **核对型号与实测说明**：本固件现已获 **✅ 社区已实测**（B 站评论玩家「蓝雨地」反馈黑金刚 X99 Ultra D4 实机使用正常无问题）。刷写有风险，请务必确认主板为 **黑金刚 KINGBOX X99 Ultra D4（`$FID = X9UD4001`）**，刷前确保供电稳定并做好备份。
 > 2. **刷写时选 `[1]` 还是 `[2]`？**：运行脚本时会提示选择版本：
 >    - **`[1]` 甜点默认版（`KBUD4ZH_8M.bin`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
 >    - **`[2]` 原版默认版（`KBUD4ZH_DEF_8M.bin`，老显卡兼容）**：保留全部魔改功能及中英对照与批注菜单，同时把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。

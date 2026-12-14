@@ -39,6 +39,7 @@
 
 ### 📢 最近更新
 
+* **2026-12-14（社区实测同步 & 微码开关脚本标题修正）**：[华南金牌 X99-F8D PLUS V1.3 双路](Huananzhi-X99-F8D-PLUS-V1.3/README.md)（[Issue #34](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453) 玩家 GaleFu 实测反馈双路点亮、鸡血解锁 38x、原生 ReBAR 与温度均正常，默认 `PL Auto` 下满载 ~30x 属出厂熔丝功耗墙正常行为）与 [黑金刚 X99 Ultra D4](Kingbox-X99-Ultra-D4/README.md)（B 站评论玩家「蓝雨地」反馈实机正常无问题）晋级 `✅ 社区已实测`；同步修正 `F8D PLUS V1.3` 及仓库内另外 14 款主板 `WIN11_MCUPDATE_TOGGLE.bat` 标题栏与 Banner 错写问题（不涉及 BIOS 镜像改动，已刷机用户无需重刷）。
 * **2026-12-14（批量新增 4 款主板适配）**：新增 [华南金牌 X99-TF V1.1](Huananzhi-X99-TF-V1.1/README.md)（`$FID = GHX99014`、`2020-05-25` 早期 ME `9.1.37.1002`、同源移植原生 ReBAR + S3 保活）、[华南金牌 X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README.md)（`$FID = X98MT005`、`2022-12-01` DDR3、`NCT5532D + ALC897`、同源移植原生 ReBAR + 补回 `Form 0x0081` 时序菜单）、[科脑 ZX-X99D3 V1.5](Koenao-ZX-X99D3-V1.5/README.md)（`$FID = KLX99117`、8MB 纯 BIOS 区、原厂原生 ReBAR、清理 1,606 条脏 NVAR、`800×600` 对齐 + 补回 `0x0081`）与 [爱国者 X99L D3 V1.0](Aigo-X99L-D3/README.md)（`$FID = AGX99111`、DDR3、清理 494 条脏 NVAR、同源移植原生 ReBAR + 补回 `0x0081`）；四板均集成 `SnowMod v5.1`（`A134C001` v5-C + `A134S3Pei` + `PpmInitialize` 3 点补丁）、`0x306F2` 微码精简与 `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版，全仓收录扩至 **11 品牌 / 54 款主板**。
 * **2026-12-14（新增主板适配：鹰捷 ZX-X99D3M V2.1 / Issue #24）**：新增 [鹰捷 ZX-X99D3M V2.1](Yingjie-ZX-X99D3M-V2.1/README.md)（`$FID = 9D3MR202`、`2026-01-29`、8 系芯片组 ME `9.1.37.1002` / DDR3 四通道，清理 186 条脏 NVAR 并移除 `0x306F2` + 维护 `FIT`/`MPDT` + `A134C001` v5-C + `A134S3Pei` + `PpmInitialize` 3 点补丁 + 原厂原生 ReBAR + 补回 `Form 0x0081` 时序菜单与 `$SPF` 同步 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版），全仓收录扩至 **11 品牌 / 50 款主板**。
 * **2026-12-14（新增主板适配：火神革命 X99-YF3）**：新增 [火神革命 X99-YF3](HSGM-X99-YF3/README.md)（`$FID = G3X99911`、`2021-06-28`，`A134C001` v5.1 + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点解耦 + 移植同源原生 ReBAR + 补回 `Form 0x0081` 时序菜单与 `$SPF` 同步 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版），全仓收录主板扩至 **49 款**。
@@ -185,7 +186,7 @@
     <tr>
       <td><a href="Huananzhi-X99-F8D-PLUS-V1.3/README.md"><strong>X99-F8D PLUS V1.3 双路</strong>（<code>X9F8P009</code> · 2023-12-12 · 双路同步 + 原生 ReBAR）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-F8D-PLUS-V1.3/X99-F8D-PLUS-V1.3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-f8d-plus-v1-3/#checkin">打卡反馈</a></td>
     </tr>
@@ -519,7 +520,7 @@
     <tr>
       <td><a href="Kingbox-X99-Ultra-D4/README.md"><strong>X99 Ultra D4</strong>（<code>X9UD4001</code> · 仅 8MB BIOS 区）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D4/Kingbox-X99-Ultra-D4-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/kingbox-x99-ultra-d4/#checkin">打卡反馈</a></td>
     </tr>
@@ -829,7 +830,7 @@
 
 **Kingbox-X99-Ultra-D4** — [`Kingbox-X99-Ultra-D4/`](Kingbox-X99-Ultra-D4/README.md)，镜像 `KBUD4ZH_8M.bin`
 - 主板：黑金刚 KINGBOX X99 Ultra D4（`X9UD4001`，仅 8 MB 纯 BIOS Region）
-- 下载：[8MB 镜像][KBUD4-8M] · [完整刷写套件（一键刷写）][KBUD4-KIT]（⚠️ 暂未实机测试）
+- 下载：[8MB 镜像][KBUD4-8M] · [完整刷写套件（一键刷写）][KBUD4-KIT]（✅ 社区已实测：B 站「蓝雨地」）
 - 基底：原厂 8 MB 提取底包 `X9UD4001_8M.rom`（SMBIOS `KINGBOX / X99Ultra-D4`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（917 字形）+ `A134C001` v5（`IntelSetup=0x17EC`，三路 `[-]` 负压 + PCU CSR + `PpmInitialize` 3 补丁）+ 解锁 `OverClocking` 双门防灰显 + 反向 `Overclocking Lock = 1` + SnowMod 三层品牌印记（重渲染 `1920×1080 24bpp` Logo）
