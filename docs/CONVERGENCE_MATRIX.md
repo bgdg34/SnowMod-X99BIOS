@@ -38,7 +38,7 @@
 | `Huananzhi-X99-QD4` | 社区 | `QD4ZH_8M.bin` | `v5-C(11776B)` | `HuanaA134Dig` | 无 | Orig(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-T8-V2.0` | 未测 | `T8V20ZH_8M.bin` | `v5-C(11776B)` | `Js8d3A134Dig` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-T8-V6.0` | 社区 | `T8ZH_V60_8M.bin` | `v5-C(11776B)` | `Sm17A4A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
-| `Huananzhi-X99-TF-V1.1` | 未测 | `TF_V11ZH_8M.bin` | `v5-C(11776B)` | `Tfv1A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |
+| `Huananzhi-X99-TF-V1.1` | 未测 | `TF_V11ZH_8M.bin` | `v5-C(11776B)` | `TFV3RA134Dg` | 无 | Patched(sigB) | OK | 正常 | OK | V1.1 原厂 ME + V3R v5.1 BIOS |
 | `Huananzhi-X99-TF-V3.0-ReBAR-Native` | 自测 | `TFZH_V3R_8M.bin` | `v5-C(11776B)` | `TFV3RA134Dg` | 无 | Patched(sigA) | OK | 正常 | OK | - |
 | `Huananzhi-X99-TF-V6.0` | 未测 | `TFZH_V60_8M.bin` | `v5-C(11776B)` | `Sm17A4A134D` | 无 | Patched(sigB) | OK | 正常 | OK | - |
 | `Jingsha-X99-8D3` | 未测 | `JS8D3ZH_8M.bin` | `v5-C(11776B)` | `Js8d3A134Dig` | 无 | Patched(sigB) | OK | 正常 | OK | - |

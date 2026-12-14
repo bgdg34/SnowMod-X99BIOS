@@ -3460,7 +3460,7 @@
       "sockets": 1,
       "a134": {
         "primary_gen": "v5-C",
-        "diag_tag": "Tfv1A134Dig",
+        "diag_tag": "TFV3RA134Dg",
         "has_opt_v5": false,
         "intel_setup_size": "0x17CB",
         "intel_setup_offsets": {
@@ -3492,55 +3492,57 @@
         "sig": "sigB"
       },
       "setup": {
-        "setup_size": "0x72",
+        "setup_size": "0x53",
         "sweetspot_deltas": [
           {
-            "offset": "0x3A",
+            "offset": "0x1E",
             "stock": 0,
             "sweetspot": 1
           },
           {
-            "offset": "0x65",
+            "offset": "0x20",
+            "stock": 0,
+            "sweetspot": 1
+          },
+          {
+            "offset": "0x4A",
             "stock": 1,
             "sweetspot": 0
           },
           {
-            "offset": "0x6B",
+            "offset": "0x50",
             "stock": 2,
             "sweetspot": 1
           },
           {
-            "offset": "0x6C",
+            "offset": "0x51",
             "stock": 2,
             "sweetspot": 1
           }
         ]
       },
       "rebar": {
-        "strategy": "native_transplanted_pcibus",
+        "strategy": "native_pcibus",
         "has_rebar_dxe": false,
         "pcibus_modified": true
       },
       "microcode": {
         "strategy": "remove_0x306F2_keep_v4_mpdt",
-        "removed": [
-          "0x306F2:0x3D"
-        ],
+        "removed": [],
         "kept": [
-          "0x306F1:0x14",
-          "0x306F0:0xFFFF0017",
-          "0x406F1:0xB00002E",
-          "0x406F0:0x14"
+          "0x306F1:0x80000013",
+          "0x406F0:0x14",
+          "0x406F1:0xB000038"
         ],
         "has_mpdt": true
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-TF-V11-v5.1",
-        "brand_bios_date": "12/14/2026",
-        "brand_sys_product": "X99-TF V1.1 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.1 / SnowMod-v5.1",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TF-V11-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_tag": "SnowMod-TF-V3R-v5.1",
+        "brand_bios_date": "12/12/2026",
+        "brand_sys_product": "X99-TF (SnowMod-X99BIOS)",
+        "brand_bb_version": "V3R / SnowMod-TF-v5.1",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-TF-V3R-v5.1 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "GHX99014",
@@ -3551,9 +3553,9 @@
         "expected_sockets": 1,
         "expected_product_regex": "X99-TF|X99",
         "danger_product_regex": "X99-F8|X99-T8|EV3",
-        "danger_version_regex": "G3X99916|HN368001|V3\\.?0|V6\\.?0|TF-?V3R|TF-?V60|A9EV3",
+        "danger_version_regex": "HN368001|V6\\.?0|TF-?V60|A9EV3",
         "danger_bios_date": "2026-04-17",
-        "pcb_check_note": "请确认主板为华南金牌 X99-TF V1.1 早期批次（2020-05-25，ME 9.1.37.1002，PCHSTRP0=0x0020D403，$FID=GHX99014）；严禁与 X99-TF V3.0 (G3X99916)、X99-TF V6.0 (HN368001) 或共 $FID 的科脑 EV3 V1.23 混刷！",
+        "pcb_check_note": "请确认主板为华南金牌 X99-TF V1.1（ME 9.1.37.1002，PCHSTRP0=0x0020D403，原厂 $FID=GHX99014；已刷 V3R/G3X99916 的 V1.1 也可直接升级）；严禁刷入 X99-TF V6.0 (HN368001) 或科脑 EV3 主板！",
         "static_smbios_sample": [
           "American Megatrends Inc.",
           "5.11",

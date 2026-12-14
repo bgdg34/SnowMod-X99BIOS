@@ -8,6 +8,16 @@
 
 ## 2026-12-14
 
+### 🐛 华南 `X99-TF V1.1` 转用 V3R 兼容架构 & 全仓 5 款主板 `PciBus` 重定位缺陷修复
+
+* **华南金牌 `Huananzhi-X99-TF-V1.1`**（[说明](Huananzhi-X99-TF-V1.1/README.md)）：
+  * 解决初版 2020-05 底包（`GHX99014`）移植原生 `PciBus` 漏重定位 `0x0e778`（`Link Training Timeout` 被缩水为 `1 uS`）导致实机卡 POST `A6` 的问题；
+  * 改用 **「V1.1 原厂前 8 MB IFD/ME (`9.1.37.1002` / `PCHSTRP0=0x0020D403`) + 经实机验证的 `X99-TF V3R (v5.1)` 后 8 MB BIOS」** 混合兼容方案（甜点 + `_DEF` 16MB/8MB 共 4 个镜像），同步获得 2021 版 Realtek UEFI UNDI、新版 14.3 KB `Nvme` + `NvmeDynamicSetup`、原生 ReBAR 与 `A134C001 v5.1`（含 `PL1/PL2/Tau` 与 `SVID=禁用` 解除 145W 熔丝墙），并修正刷写脚本 `DangerVersionRegex` 移除对 `V3R/G3X99916` 的误拦。
+* **全仓 54 板移植原生 `PciBus` 审计与 5 款主板批量修复**：
+  * **爱国者 `Aigo-X99L-D3`**（[说明](Aigo-X99L-D3/README.md)）与 **华南金牌 `Huananzhi-X99-8M-T-V1.3`**（[说明](Huananzhi-X99-8M-T-V1.3/README.md)）：补齐 `PciBus` `0x0e778` 处 16 位读指令 `Link Training Timeout (uS)` 重定位（`0x2e → 0x26` / `0x57`）并修正 `SR-IOV`（`0x18` / `0x48`）与 `BME DMA`（`0x49`）偏移；
+  * **精煞 `Jingsha-X99-8D3`**（[说明](Jingsha-X99-8D3/README.md)）、**精煞 `Jingsha-X99-V1.0`**（[说明](Jingsha-X99-V1.0/README.md)）与 **精粤 `Jingyue-X99M-H-D3`**（[说明](Jingyue-X99M-H-D3/README.md)）：修复 `PciBus` `GetVariable("Setup")` 缓冲长度未重定位（`0x56 → 0x70` / `0x53 → 0x6c`）导致返回 `EFI_BUFFER_TOO_SMALL` 而回退硬编码默认策略的问题；
+  * 以上 6 块主板全部变体（甜点 + `_DEF`，16MB + 8MB）均已通过全仓 54 板 `PciBus` 偏移审计归零、`x99_rom_inspect.py verify` 与 `UEFIExtract` 0 告警终检，**旧版用户建议重刷并清 CMOS**。
+
 ### 🐛 科脑 `Koenao-X99-EV3-V1.23` `v5.2` 固件修复（卡 POST `02` 与 `IntelRCSetup` 选项卡缺失 · Issue #2）
 
 * **科脑 `Koenao-X99-EV3-V1.23`**（[说明](Koenao-X99-EV3-V1.23/README.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)）：

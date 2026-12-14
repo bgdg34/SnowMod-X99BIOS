@@ -30,9 +30,9 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    '华南金牌 X99-TF V1.1 (GHX99014) - 整片刷写（16MB FD+ME+BIOS）'
-    'HUANANZHI X99-TF V1.1 (GHX99014) - Full 16MB Flash (Stock IFD/ME + Modded BIOS)'
-    '刷写镜像 / Image: TF_V11ZH.ROM / TF_V11ZH_DEF.ROM （前 8MB 与原厂底包一致，后 8MB 为魔改 BIOS）'
+    '华南金牌 X99-TF V1.1 (原厂 ME + V3R 兼容 BIOS) - 整片刷写（16MB FD+ME+BIOS）'
+    'HUANANZHI X99-TF V1.1 (Stock ME + V3R-Compat BIOS) - Full 16MB Flash (V1.1 IFD/ME + V3R BIOS)'
+    '刷写镜像 / Image: TF_V11ZH.ROM / TF_V11ZH_DEF.ROM （前 8MB 与 V1.1 原厂一致，后 8MB 为实机验证 V3R v5.1 BIOS）'
 )
 $Variants = @(
     @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (TF_V11ZH.ROM)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'TF_V11ZH.ROM' }
@@ -48,7 +48,7 @@ $NoticeLines = @(
 $AckPrompt = '确认继续整片写入 16MB %TARGET_IMG%? 输入 Y 确认，其他键退出 [Y/N]: '
 $DoneLines = @(
     '刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值 + F4 保存）。'
-    '注意：本版已同源移植原生 PciBus Resizable BAR（绑定 Above 4G Decoding 并默认开启），无需 ReBarState.exe。'
+    '注意：本版采用 V1.1 原厂前 8MB IFD/ME + 经实机验证的 X99-TF V3R (v5.1) 后 8MB BIOS，内置原生 ReBAR，无需 ReBarState.exe。'
 )
 $BackupFile = 'BACKUP_PRE_TF_V11.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_FULL_16M.BIN'

@@ -107,7 +107,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-tf-v3-0-rebar-native/#checkin">Check-in</a></td>
     </tr>
     <tr>
-      <td><a href="Huananzhi-X99-TF-V1.1/README_EN.md"><strong>X99-TF V1.1</strong> (<code>GHX99014</code> · 2020-05-25 · ported native ReBAR · never cross-flash V3/V6/EV3)</a></td>
+      <td><a href="Huananzhi-X99-TF-V1.1/README_EN.md"><strong>X99-TF V1.1</strong> (<code>GHX99014</code> · Stock ME + <code>V3R v5.1</code> compat BIOS · never flash V6/EV3)</a></td>
       <td>Native (no tool)</td>
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V1.1/Huananzhi-X99-TF-V1.1-flash-kit.zip">Flash Kit</a></td>

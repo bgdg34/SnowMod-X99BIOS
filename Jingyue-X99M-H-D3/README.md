@@ -140,10 +140,10 @@ Jingyue-X99M-H-D3/
 
 | 文件 | 大小 (Bytes) | 说明 | MD5 | SHA-256 |
 |---|---:|---|---|---|
-| **`MHD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `75f4da258c1569d5011caccbc93e474f` | `011c562befaa3d4c44ee047b6fa8ff2adfd1b5058e29b107704bd90f87112fa4` |
-| **`MHD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `feedf05b67a2c2c66a6d7def1c565b48` | `d672d29f1207644a860a1386f77ca335e1c5a5657b932200c213cc03f90f62ac` |
-| **`MHD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `b5e6e979149ad195e97df163826d2fa4` | `e950eb1e1c4265586cfa561492a09ab2b1718db9fc1d50abe125a0bf1acce2e4` |
-| **`MHD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `85b9f1f473e5f3ebe410f05913a86367` | `118f18b98f3634dbbf0c1d1454d5f8014d46e36da972fc189c5a8a110a3e9476` |
+| **`MHD3ZH_8M.bin`** | `8,388,608` | 魔改 8MB 纯 BIOS 区（`0x800000–0xFFFFFF`，Windows `-bios` 首选） | `5ad02e019b237fa9060f01f46cbdc61a` | `da3a582ca9760f48f3df7625451d59ec26284cb199ccc33b6204bf40aa2eb532` |
+| **`MHD3ZH_DEF_8M.bin`** | `8,388,608` | 原版默认版 8MB 纯 BIOS 区（保持原厂默认设置，老显卡/无 GOP 兼容） | `ea65b96cf6b0aaa2f460b39f12548c9e` | `0486afc018c4c102c89810b4471d427d637e187ddb60dfcf3211ef168fdb59bc` |
+| **`MHD3ZH.ROM`** | `16,777,216` | 魔改 16MB 完整镜像（前 8MB IFD/ME 与原厂逐字节一致） | `380cac75cf7d3302009e35f62fd15c18` | `89ec345bc2f4ee90df6ef2b5ef4585014d7cc7902d8f32be1bb44eed8d56159d` |
+| **`MHD3ZH_DEF.ROM`** | `16,777,216` | 原版默认版 16MB 完整镜像（前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `8792446ec20f5593f61ae3a0d369525d` | `88599e1e0344196646d5a7d3da1fbfde4be06ca96232540093531ea6e0458664` |
 | [`bak/X99MHD3HY.rom`](bak/X99MHD3HY.rom) | `16,777,216` | 原厂 16MB 底包（`X99H8816`，2023-07-21） | `5f3bfb7187d40b02d8e5f153ff6031e2` | `e3cab48b1fdff2f75e9dedca973032c8064abbbf1b89a5b0bd150dd7dd2c4a29` |
 
 </details>

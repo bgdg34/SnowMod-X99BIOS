@@ -8,6 +8,16 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-14
 
+### 🐛 HUANANZHI `X99-TF V1.1` Switched to V3R-Compat Architecture & Repo-Wide 5-Board `PciBus` Relocation Fixes
+
+* **HUANANZHI `Huananzhi-X99-TF-V1.1`** ([README](Huananzhi-X99-TF-V1.1/README_EN.md)):
+  * Resolved the POST `A6` hang caused by an un-relocated `0x0e778` (`Link Training Timeout` shrunk to `1 uS`) in the transplanted `PciBus` on the legacy 2020-05 (`GHX99014`) base;
+  * Switched to a **"Stock V1.1 first 8 MB IFD/ME (`9.1.37.1002` / `PCHSTRP0=0x0020D403`) + hardware-verified `X99-TF V3R (v5.1)` rear 8 MB BIOS"** hybrid architecture (4 images: Sweet-Spot & `_DEF`, 16MB/8MB), bringing 2021 Realtek UEFI UNDI, newer 14.3 KB `Nvme` + `NvmeDynamicSetup`, proven native ReBAR, and `A134C001 v5.1` (`PL1/PL2/Tau` + `SVID=Disabled` 145W fuse-wall bypass); updated `DangerVersionRegex` in the Windows flash script so V1.1 boards already on `V3R/G3X99916` can upgrade cleanly.
+* **Repo-Wide 54-Board Transplanted `PciBus` Audit & 5-Board Bug Fixes**:
+  * **aigo `Aigo-X99L-D3`** ([README](Aigo-X99L-D3/README_EN.md)) & **HUANANZHI `Huananzhi-X99-8M-T-V1.3`** ([README](Huananzhi-X99-8M-T-V1.3/README_EN.md)): Relocated the missed 16-bit `Link Training Timeout (uS)` read at `0x0e778` (`0x2e → 0x26` / `0x57`) and corrected `SR-IOV` (`0x18` / `0x48`) and `BME DMA` (`0x49`) offsets;
+  * **JINGSHA `Jingsha-X99-8D3`** ([README](Jingsha-X99-8D3/README_EN.md)), **JINGSHA `Jingsha-X99-V1.0`** ([README](Jingsha-X99-V1.0/README_EN.md)), & **JINGYUE `Jingyue-X99M-H-D3`** ([README](Jingyue-X99M-H-D3/README_EN.md)): Fixed un-relocated `GetVariable("Setup")` buffer sizes (`0x56 → 0x70` / `0x53 → 0x6c`) that previously caused `EFI_BUFFER_TOO_SMALL` and fell back to hardcoded defaults;
+  * All 6 boards (Sweet-Spot + `_DEF`, 16MB + 8MB) passed the 54-board `PciBus` relocation scan (0 issues), `x99_rom_inspect.py verify`, and `UEFIExtract` (0 warnings); **existing users on these boards should re-flash and clear CMOS**.
+
 ### 🐛 KOENAO `Koenao-X99-EV3-V1.23` `v5.2` Fix (POST `02` Hang & Missing `IntelRCSetup` Tab · Issue #2)
 
 * **KOENAO `Koenao-X99-EV3-V1.23`** ([README](Koenao-X99-EV3-V1.23/README_EN.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)):

@@ -107,7 +107,7 @@
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-tf-v3-0-rebar-native/#checkin">打卡反馈</a></td>
     </tr>
     <tr>
-      <td><a href="Huananzhi-X99-TF-V1.1/README.md"><strong>X99-TF V1.1</strong>（<code>GHX99014</code> · 2020-05-25 · 同源移植 ReBAR · 严禁与 V3/V6/EV3 混刷）</a></td>
+      <td><a href="Huananzhi-X99-TF-V1.1/README.md"><strong>X99-TF V1.1</strong>（<code>GHX99014</code> · 原厂 ME + <code>V3R v5.1</code> 兼容 BIOS · 严禁刷 V6/EV3）</a></td>
       <td>原生（免工具）</td>
       <td>⚠️ 未实机测试</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V1.1/Huananzhi-X99-TF-V1.1-flash-kit.zip">刷写套件</a></td>

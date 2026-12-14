@@ -30,9 +30,9 @@ function Wait-KeyExit {
 }
 
 $BannerLines = @(
-    '华南金牌 X99-TF V1.1 (GHX99014) - 刷写 8MB BIOS 区（推荐）'
-    'HUANANZHI X99-TF V1.1 (GHX99014) - Flash Modded BIOS Region (8MB Only)'
-    '刷写镜像 / Image: TF_V11ZH_8M.bin / TF_V11ZH_DEF_8M.bin （仅 BIOS 区，保留原厂 IFD / ME）'
+    '华南金牌 X99-TF V1.1 (原厂 ME + V3R 兼容 BIOS) - 刷写 8MB BIOS 区（推荐）'
+    'HUANANZHI X99-TF V1.1 (Stock ME + V3R-Compat BIOS) - Flash Modded BIOS Region (8MB Only)'
+    '刷写镜像 / Image: TF_V11ZH_8M.bin / TF_V11ZH_DEF_8M.bin （仅 BIOS 区，保留 V1.1 原厂 IFD / ME）'
 )
 $Variants = @(
     @{ Key = '1'; Label = '[1] 甜点默认版 / Sweet-spot Defaults (TF_V11ZH_8M.bin)'; Desc = @('默认关闭 CSM、开启 Above 4G/ReBAR 及鸡血/C-State/ASPM 调优（现代 UEFI 显卡推荐）'); Img = 'TF_V11ZH_8M.bin' }
@@ -48,7 +48,7 @@ $NoticeLines = @(
 $AckPrompt = '确认继续仅刷写 8MB BIOS 区? 输入 Y 确认，其他键退出 [Y/N]: '
 $DoneLines = @(
     '刷写完成！请关机断电清 CMOS（或进 BIOS 按 F3 加载优化默认值 + F4 保存）。'
-    '注意：本版已同源移植原生 PciBus Resizable BAR（绑定 Above 4G Decoding 并默认开启），无需 ReBarState.exe。'
+    '注意：本版采用经长期实机验证的 X99-TF V3R (v5.1) 8MB BIOS 兼容适配 V1.1，内置原生 ReBAR，无需 ReBarState.exe。'
 )
 $BackupFile = 'BACKUP_BIOS_PRE_TF_V11.BIN'
 $InitialBackupFile = 'BACKUP_INITIAL_BIOS_8M.BIN'
@@ -81,9 +81,9 @@ $BoardPrecheck = @{
     ExpectedSockets      = 1
     ExpectedProductRegex = 'X99-TF|X99'
     DangerProductRegex   = 'X99-F8|X99-T8|EV3'
-    DangerVersionRegex   = 'G3X99916|HN368001|V3\.?0|V6\.?0|TF-?V3R|TF-?V60|A9EV3'
+    DangerVersionRegex   = 'HN368001|V6\.?0|TF-?V60|A9EV3'
     DangerBiosDate       = '2026-04-17'
-    PcbCheckNote         = '请确认主板为华南金牌 X99-TF V1.1 早期批次（2020-05-25，ME 9.1.37.1002，PCHSTRP0=0x0020D403，$FID=GHX99014）；严禁与 X99-TF V3.0 (G3X99916)、X99-TF V6.0 (HN368001) 或共 $FID 的科脑 EV3 V1.23 混刷！'
+    PcbCheckNote         = '请确认主板为华南金牌 X99-TF V1.1（ME 9.1.37.1002，PCHSTRP0=0x0020D403，原厂 $FID=GHX99014；已刷 V3R/G3X99916 的 V1.1 也可直接升级）；严禁刷入 X99-TF V6.0 (HN368001) 或科脑 EV3 主板！'
 }
 
 Write-Host '[只读环境体检与智能推荐 / Read-Only Environment Pre-Check]' -ForegroundColor Cyan
