@@ -2,7 +2,7 @@
 
 > **Supported Motherboard**: JGINYUE X99-8D3/2.5G Dual-Socket Motherboard (`$FID = J9984301`, 2024-09-20, Dual-Socket LGA2011-3 DDR3, 16 MB SPI Flash)
 >
-> **Verification Status**: `⚠️ Untested on real hardware` (all structural validations and dual-socket companion driver build checks passed, awaiting real-hardware power-on feedback; keep an SPI programmer or stock image backup ready before flashing)
+> **Verification Status**: `✅ Community-tested` (Bilibili user [拖延派再快点](https://www.bilibili.com/video/BV1bi1RzKEr2#reply323058766369) reports the JGINYUE 8D3 flashed; 3060m cannot enable ReBAR, 580 works (stock also does))
 >
 > **Quick Entry**: [📦 Download One-Click Flash Kit (`X99-8D3-2.5G-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip) ｜ [中文说明](README.md)
 

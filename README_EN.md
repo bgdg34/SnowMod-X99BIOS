@@ -39,6 +39,7 @@
 
 ### 📢 Recent Updates
 
+* **2026-12-15 (Community Check-in: JGINYUE X99-8D3/2.5G & HUANANZHI X99-TF V6.0 + 7 Detail-Line Status Fixes)**: Promoted [JGINYUE X99-8D3/2.5G](Jingyue-X99-8D3-2.5G/README_EN.md) and [HUANANZHI X99-TF V6.0](Huananzhi-X99-TF-V6.0/README_EN.md) to `✅ Community-tested`; also fixed residual `⚠️ untested on real hardware` text in detail download lines of 7 community-tested boards (no BIOS image changes).
 * **2026-12-15 (Community Check-in: KINGBOX X99 Ultra D3 & MACHINIST F-X9D-D4)**: Promoted [KINGBOX X99Ultra-D3](Kingbox-X99-Ultra-D3/README_EN.md) and [MACHINIST F-X9D-D4](Juxieshi-F-X9D-D4/README_EN.md) to `✅ Community-tested`; verification status only — no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-15 (`TFZH_V3R` `$SPF` Offset Fix & `X99-TF V1.1` Subproject Retired)**: Fixed the `$SPF` (`FE612B72`) `Setup` (`899407D7`) IFR `+5`-byte offset mismatch on [HUANANZHI X99-TF V3.0 (V3R)](Huananzhi-X99-TF-V3.0-ReBAR-Native/README_EN.md) (`TFZH_V3R` / `TFZH_V3R_DEF`), restoring `Advanced → NCT5532D Super IO Configuration → Restore AC Power Loss` and all 313 affected controls (324/324 verified aligned); also retired the separate `Huananzhi-X99-TF-V1.1` subproject after real-hardware verification confirmed `X99-TF V1.1` works normally with `V3R` (repository total adjusted to **11 brands / 53 boards**).
 * **2026-12-14 (JINGSHA `X99-D8I+ / X99-D8I` `v5.3` POST `79` Fix & 3-Board `MPDT` Tail Fix)**: Rebuilt [JINGSHA X99-D8I+ / X99-D8I](Jingsha-X99-D8I-PLUS/README_EN.md) (`$FID = X99-D007`) on stock base with **zero-compaction `FV[2]` in-place `PAD (0xF0)` slots**, preserved `MPDT` strictly at microcode FFS tail `0xeaa260`, and synced `AMITSE` `DataDirectory[2].Size`, resolving the legacy POST `79` hang and verifying full native `PciBus` ReBAR + `A134C001 v5.1` on real hardware (promoted to `✅ Community-tested`); also restored `MPDT` tail alignment on the remaining 3 affected untested boards ([ANGXUN X99-P8D3](Angxun-X99-P8D3/README_EN.md), [HUANANZHI X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README_EN.md), [KOENAO X99-EV3 V1.23](Koenao-X99-EV3-V1.23/README_EN.md)), bringing all 54 boards to 0 `MPDT` anomalies.
@@ -651,7 +652,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 **Huananzhi-X99-TF-V6.0** — [`Huananzhi-X99-TF-V6.0/`](Huananzhi-X99-TF-V6.0/README_EN.md), images `TFZH_V60.ROM` / `TFZH_V60_8M.bin`
 - Board: HUANANZHI X99-TF V6.0 (`$FID = HN368001`, 2026-04-17, Intel C612, 16 MB SPI Flash; **hardware design differs from X99-TF V1/V2/V3 — never cross-flash**)
-- Download: [8MB image][TF60-8M] · [16MB image][TF60-16M] · [Flash Kit][TF60-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][TF60-8M] · [16MB image][TF60-16M] · [Flash Kit][TF60-KIT] (✅ community-tested)
 - Base: stock `TFV60.bin` (2026-04-17); `0x306F2` removed with `FIT` updated (`MPDT` preserved), E5 v4 microcode kept at `0x0B00002E`
 - ReBAR: stock native `PciBus` (`Setup[0x42]` / `Setup[0x43]`, no tool); the sweet-spot build also sets `Storage / Video / Other PCI OpROM = UEFI`, while `_DEF` restores `CSM Enabled` / `Legacy OpROM` / `Above 4G+ReBAR Disabled`
 - Highlights: `A134C001` v5 (`IntelSetup=0x17A4`, 3-rail IA/CLR/SA `[-]` undervolt + `MSR 0x610`/PCU CSR `0x0A0040E8/EC` sync, stock `PpmInitialize` kept as on `T8-V6.0`, ⚠️ RAPL override protection pending hardware validation) + hidden OC/Memory menus unlocked + `SnowMod-X99BIOS` branding (`SnowModBrandDxe` `SnowMod-TF-V60` + `AMITSE` banners, stock `DAF4BF89` byte-for-byte) + SimSun 16px bilingual UI (0 missing glyphs)
@@ -735,7 +736,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 **Jingyue-X99-8D3-2.5G** — [`Jingyue-X99-8D3-2.5G/`](Jingyue-X99-8D3-2.5G/README_EN.md), images `8D3ZH.ROM` / `8D3ZH_8M.bin`
 - Board: JGINYUE X99-8D3/2.5G Dual-Socket Motherboard
-- Download: [8MB image][8D3-8M] · [16MB image][8D3-16M] · [Flash Kit][8D3-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][8D3-8M] · [16MB image][8D3-16M] · [Flash Kit][8D3-KIT] (✅ community-tested)
 - Base: stock `J9984301.bin` (2024-09-20); `0x306F2` microcode removed with FIT updated, E5 v4 `0x406F1 rev 0x0B00002E` preserved
 - ReBAR: stock native `PciBus` (no tool)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font + `A134C001` v5 & `J8d3MpAll` v5 dual-socket dynamic turbo/undervolt (`IntelSetup=0x17C5`, 3-rail IA/CLR/SA `[-]` undervolt + dual-socket PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + hidden OC/Memory menus unhidden

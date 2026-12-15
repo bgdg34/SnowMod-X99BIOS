@@ -6,6 +6,21 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-15
+
+### ✅ Community Check-in: JGINYUE `Jingyue-X99-8D3-2.5G` & HUANANZHI `Huananzhi-X99-TF-V6.0` Promoted to `✅ Community-tested` (+ 7 Detail-Line Status Fixes)
+
+* **JGINYUE `Jingyue-X99-8D3-2.5G` promoted to `✅ Community-tested`** ([README](Jingyue-X99-8D3-2.5G/README_EN.md)): Bilibili user `拖延派再快点` reports a successful flash (3060m cannot enable ReBAR; 580 works).
+* **HUANANZHI `Huananzhi-X99-TF-V6.0` promoted to `✅ Community-tested`** ([README](Huananzhi-X99-TF-V6.0/README_EN.md)): Bilibili user `義束红杏涩过墙` reports the V6 board works fine.
+* Fixed residual `⚠️ untested on real hardware` text in the detail download lines of 7 already-`✅ Community-tested` boards: Jingyue X99M PLUS D3, Koenao X99-D3M4, Jingyue X99M GAMING D3/ARGB, Koenao X99-D4M4, Koenao ZX-X99D3 V2.0, Huananzhi X99-T8 GAMING V6.0, Koenao X99-EV3.
+* Verification status only — **no BIOS image changes**; existing users do not need to re-flash.
+
+### ✅ Community Check-in: KINGBOX `Kingbox-X99-Ultra-D3` & MACHINIST `Juxieshi-F-X9D-D4` Promoted to `✅ Community-tested`
+
+* **KINGBOX `Kingbox-X99-Ultra-D3` promoted to `✅ Community-tested`** ([README](Kingbox-X99-Ultra-D3/README_EN.md)): confirmed on real hardware by community users.
+* **MACHINIST `Juxieshi-F-X9D-D4` promoted to `✅ Community-tested`** ([README](Juxieshi-F-X9D-D4/README_EN.md)): confirmed on real hardware by community users.
+* Verification status only — **no BIOS image changes**; existing users do not need to re-flash.
+
 ## 2026-12-14
 
 ### 🐛 JINGSHA `Jingsha-X99-D8I-PLUS` `v5.3` POST `79` Fix (Promoted to Verified) & Repo-Wide 3-Board `MPDT` Tail Fix

@@ -1,7 +1,7 @@
 # KINGBOX X99Ultra-D3 (Modded BIOS)
 
 > **Supported Motherboard**: KINGBOX X99Ultra-D3 (including `KINGBOX X99Ultra-V2.0-D3`, `$FID = X9UD3001`, SMBIOS `KINGBOX / X99Ultra-D3`, 8 MB BIOS-only Region)
-> **Verification Status**: ⚠️ Not yet hardware-tested
+> **Verification Status**: ✅ Community-tested (confirmed on real hardware by community users)
 > **Quick Entry**: [📦 Download One-Click Flash Kit (Kingbox-X99-Ultra-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/Kingbox-X99-Ultra-D3-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) (FFS-by-FFS comparison confirmed that the 2026-04-24 `KINGBOX X99Ultra-V2.0-D3` 8 MB dump shares 100% identical code across all 310 modules with `X9UD3001`, differing only in SMBIOS date, so this firmware is directly compatible). **No external EFI driver setup required**—after flashing, you can directly tune Core/Cache/SA three-rail undervolting and all-core turbo unlock inside the full Chinese UI, with native ReBAR enabled out of the box.
@@ -17,7 +17,7 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Untested Notice & Model Verification**: This firmware is **⚠️ not yet hardware-tested** (all checksums, LZMA streams, bitmap font checks, `audit-ffs`, and `capstone` disassembly audits are complete; real-hardware feedback is pending). Flashing carries risk—confirm your board is **KINGBOX X99Ultra-D3 / X99Ultra-V2.0-D3 (`$FID = X9UD3001`)** and ensure a stable power supply before flashing.
+> 1. **Model Verification & Community Feedback**: This firmware is now **✅ Community-tested** (confirmed on real hardware by community users). Flashing carries risk—confirm your board is **KINGBOX X99Ultra-D3 / X99Ultra-V2.0-D3 (`$FID = X9UD3001`)**, back up first, and ensure a stable power supply before flashing.
 > 2. **Choose `[1]` or `[2]` When Flashing?**: The script prompts you to select a variant:
 >    - **`[1]` Sweet-Spot Defaults Edition (`KBD3ZH_8M.bin`, recommended for modern GPUs)**: Disables CSM, enables Above 4G and native ReBAR by default, and applies turbo/C-State/ASPM tuning.
 >    - **`[2]` Stock-Defaults Edition (`KBD3ZH_DEF_8M.bin`, legacy GPU compatibility)**: Keeps all modded features and Chinese–English reference-and-annotation menus, while restoring default settings to stock (CSM enabled, Above 4G/ReBAR disabled)—**specifically prepared for legacy or non-GOP GPUs that black-screen when CSM is disabled**.

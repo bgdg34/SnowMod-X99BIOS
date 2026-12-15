@@ -1,7 +1,7 @@
 # HUANANZHI X99-TF V6.0 (Custom BIOS)
 
 > **Supported Motherboard**: HUANANZHI X99-TF V6.0 (Intel C612, 16 MB SPI Flash, `$FID = HN368001`)  
-> **Verification Status**: ⚠️ Untested on real hardware  
+> **Verification Status**: ✅ Community-tested (Bilibili user [義束红杏涩过墙](https://www.bilibili.com/video/BV1hhyUzHERz#reply321733918721) reports the V6 board works fine)  
 > **Quick Entry**: [📦 Download Release Flash Kit (X99-TF-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V6.0/X99-TF-V60-flash-kit.zip) ｜ [Board Portal Page](https://snow930.github.io/boards/huananzhi-x99-tf-v6-0/) ｜ [中文说明](README.md)
 
 Deeply customized based on the official HUANANZHI **X99-TF V6.0** BIOS `TFV60.bin` (2026-04-17, `$FID = HN368001`). Retains all V6.0 stock hardware features and native ReBAR while adding Chinese–English reference & annotation menus, dynamic E5 v3 all-core turbo unlock, 3-rail IA/CLR/SA undervolting (`A134C001` v5), and hidden overclocking/memory menu unlocks.

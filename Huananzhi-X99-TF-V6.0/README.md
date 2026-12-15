@@ -1,7 +1,7 @@
 # 华南金牌 X99-TF V6.0（定制版 BIOS）
 
 > **适用主板**：HUANANZHI X99-TF V6.0（Intel C612，16 MB SPI Flash，`$FID = HN368001`）  
-> **验证状态**：⚠️ 暂未实机测试  
+> **验证状态**：✅ 社区已实测（B 站玩家 [義束红杏涩过墙](https://www.bilibili.com/video/BV1hhyUzHERz#reply321733918721) 反馈 v6 板子刷后使用没毛病）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-TF-V60-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V6.0/X99-TF-V60-flash-kit.zip) ｜ [固件库主板页](https://snow930.github.io/boards/huananzhi-x99-tf-v6-0/)
 
 基于华南金牌 **X99-TF V6.0** 官方 BIOS `TFV60.bin`（2026-04-17，`$FID = HN368001`）深度定制。保留 V6.0 原厂全部硬件特性与原生 ReBAR，加入中英对照与批注菜单、动态 E5 v3 全核鸡血、IA/CLR/SA 三路负压（`A134C001` v5）以及隐藏超频与内存菜单解锁。

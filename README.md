@@ -39,6 +39,7 @@
 
 ### 📢 最近更新
 
+* **2026-12-15（社区实测同步：精粤 X99-8D3/2.5G & 华南金牌 X99-TF V6.0；含 7 款详情行残留修正）**：[精粤 X99-8D3/2.5G](Jingyue-X99-8D3-2.5G/README.md) 与 [华南金牌 X99-TF V6.0](Huananzhi-X99-TF-V6.0/README.md) 晋级 `✅ 社区已实测`；并修正 7 款已实测主板详情下载行残留的 `⚠️ 暂未实机测试` 文案（不涉及 BIOS 镜像改动）。
 * **2026-12-15（社区实测同步：黑金刚 X99 Ultra D3、巨械师 F-X9D-D4）**：[黑金刚 X99Ultra-D3](Kingbox-X99-Ultra-D3/README.md) 与 [巨械师 MACHINIST F-X9D-D4](Juxieshi-F-X9D-D4/README.md) 晋级 `✅ 社区已实测`；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-15（`TFZH_V3R` `$SPF` 偏移修复 & 关闭 `X99-TF V1.1` 子项目）**：修正 [华南金牌 X99-TF V3.0 (V3R)](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)（`TFZH_V3R` / `TFZH_V3R_DEF`）中 `$SPF` (`FE612B72`) 遗漏同步 `Setup` (`899407D7`) IFR 主菜单 `+5` 字节偏移的问题，恢复 `高级 → NCT5532D 监控芯片配置 → 断电恢复状态`（来电自启）等全部 313 个受影响表单控件（324/324 全部对齐）；同时因实测确认 `X99-TF V1.1` 直接使用 `TFZH_V3R` 完全正常，关闭并合并 `Huananzhi-X99-TF-V1.1` 子项目至 `V3R`（全仓收录调整为 **11 品牌 / 53 款主板**）。
 * **2026-12-14（劲鲨 `X99-D8I+ / X99-D8I` `v5.3` 修复卡 POST `79` 晋级实测 & 全仓 3 板 `MPDT` 修复）**：[劲鲨 X99-D8I+ / X99-D8I](Jingsha-X99-D8I-PLUS/README.md)（`$FID = X99-D007`）基于原厂底包重构为 **`FV[2]` 零挪动原地 `PAD (0xF0)` 封装**、修正 `MPDT` 尾标留回微码 FFS 末尾 `0xeaa260` 并补齐 `AMITSE` `DataDirectory[2].Size`，彻底解决旧版卡 POST `79` 问题，完整原生 `PciBus` ReBAR + `A134C001 v5.1` 实机点亮正常并晋级 `✅ 社区已实测`；同步修复全仓其余 3 款存在同款 `MPDT` 偏离隐患的未测主板（[昂迅 X99-P8D3](Angxun-X99-P8D3/README.md)、[华南 X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README.md)、[科脑 X99-EV3 V1.23](Koenao-X99-EV3-V1.23/README.md)），全仓 54 板 `MPDT` 异常归零。
@@ -651,7 +652,7 @@
 
 **Huananzhi-X99-TF-V6.0** — [`Huananzhi-X99-TF-V6.0/`](Huananzhi-X99-TF-V6.0/README.md)，镜像 `TFZH_V60.ROM` / `TFZH_V60_8M.bin`
 - 主板：华南金牌 X99-TF V6.0（`$FID = HN368001`，2026-04-17，Intel C612，16 MB SPI Flash；**与 X99-TF V1/V2/V3 硬件设计不同，严禁互刷**）
-- 下载：[8MB 镜像][TF60-8M] · [16MB 镜像][TF60-16M] · [完整刷写套件（一键刷写）][TF60-KIT]（⚠️ 暂未实机测试）
+- 下载：[8MB 镜像][TF60-8M] · [16MB 镜像][TF60-16M] · [完整刷写套件（一键刷写）][TF60-KIT]（✅ 社区已实测）
 - 基底：官方 `TFV60.bin`（2026-04-17）；清理 `0x306F2` 并同步 `FIT`（保留 `MPDT`），E5 v4 微码保留 `0x0B00002E`
 - ReBAR：官方原生 `PciBus`（`Setup[0x42]` / `Setup[0x43]`，免工具）；甜点版另将 `Storage / Video / Other PCI OpROM` 设为 `UEFI`，`_DEF` 版回退 `CSM Enabled` / `Legacy OpROM` / `Above 4G+ReBAR Disabled`
 - 亮点：`A134C001` v5（`IntelSetup=0x17A4`，IA/CLR/SA 三路 `[-]` 负压 + `MSR 0x610`/PCU CSR `0x0A0040E8/EC` 同步，`PpmInitialize` 保持原厂同 `T8-V6.0`，⚠️ RAPL 覆盖保护待实机验证）+ 隐藏超频/降压与内存菜单解锁 + `SnowMod-X99BIOS` 品牌印记（`SnowModBrandDxe` `SnowMod-TF-V60` + `AMITSE` 顶底栏，原厂 `DAF4BF89` 逐字节保留）+ SimSun 16px 双语菜单（0 缺字）
@@ -735,7 +736,7 @@
 
 **Jingyue-X99-8D3-2.5G** — [`Jingyue-X99-8D3-2.5G/`](Jingyue-X99-8D3-2.5G/README.md)，镜像 `8D3ZH.ROM` / `8D3ZH_8M.bin`
 - 主板：精粤 X99-8D3/2.5G 双路主板
-- 下载：[8MB 镜像][8D3-8M] · [16MB 镜像][8D3-16M] · [完整刷写套件（一键刷写）][8D3-KIT]（⚠️ 暂未实机测试）
+- 下载：[8MB 镜像][8D3-8M] · [16MB 镜像][8D3-16M] · [完整刷写套件（一键刷写）][8D3-KIT]（✅ 社区已实测）
 - 基底：官方 `J9984301.bin`（2024-09-20）；E5 v4 微码保留 `0x0B00002E`，清理 `0x306F2` 微码并同步更新 FIT
 - ReBAR：官方原生 `PciBus`（免工具）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库 + `A134C001` v5 & `J8d3MpAll` v5 双路全动态鸡血/负压（`IntelSetup=0x17C5`，IA/CLR/SA 三路 `[-]` 负压 + 双路 PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ 解锁隐藏超频/内存菜单

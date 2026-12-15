@@ -1,6 +1,6 @@
 # MACHINIST F-X9D-D4 (Custom BIOS)
 
-> **Supported Motherboard**: MACHINIST F-X9D-D4 (LGA2011-3 DDR4, 16MB SPI chip, `$FID = FX9D1001`) ｜ **Verification Status**: ⚠️ Untested on real hardware  
+> **Supported Motherboard**: MACHINIST F-X9D-D4 (LGA2011-3 DDR4, 16MB SPI chip, `$FID = FX9D1001`) ｜ **Verification Status**: ✅ Community-tested  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-F-X9D-D4/Juxieshi-F-X9D-D4-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the MACHINIST `F-X9D-D4` stock extracted base image `YBIOS.rom` (`$FID = FX9D1001`, SMBIOS `MACHINIST / F-X9D / V1.0 / MB-202606022026`, 2026-06-02), fully preserving the stock IFD/ME, hardware drivers, and original motherboard model strings. Designed to be **tool-free and ready out of the box**: once flashed, you can directly tune IA/CLR/SA 3-rail undervolting and all-core turbo unlock in the BIOS Chinese–English reference & annotation menu, with native Resizable BAR support included.
@@ -20,7 +20,7 @@ Deeply customized based on the MACHINIST `F-X9D-D4` stock extracted base image `
 ## ⚠️ Must-Read Before Flashing (3 Red Lines)
 
 > [!CAUTION]
-> 1. **Verify Board Model & Untested Notice**: This firmware is **⚠️ untested on real hardware** (all FV/FFS checksums, LZMA round-trips, bitmap font checks, 4-store defaults sync, byte-for-byte stock IFD/ME verification, and `audit-ffs` DXE audits have passed, awaiting real-hardware feedback). Always keep a backup and have an SPI programmer ready before your first flash.
+> 1. **Verify Board Model & Community Feedback**: This firmware is now **✅ Community-tested** (confirmed on real hardware by community users). Always keep a backup and have an SPI programmer ready before your first flash.
 > 2. **Pick the Right Variant Before Flashing (Script Prompts You to Choose 1 of 2)**:
 >    * Choose **`[1]` Sweet-Spot Default (`甜点默认版`)** (`FX9D4ZH_8M.bin`): If your GPU supports pure UEFI/GOP and your OS drive uses GPT partitioning, pick this for **native ReBAR enabled out of the box**.
 >    * Choose **`[2]` Stock Default (`原版默认版`)** (`FX9D4ZH_DEF_8M.bin`): **For legacy GPUs, mining cards, non-GOP GPUs, or if you are unsure whether your GPU/OS supports pure UEFI**, strongly choose this! All modded features are included, except stock CSM Enabled defaults are preserved to **guarantee a safe POST without a black screen**; you can adjust settings in BIOS afterward.

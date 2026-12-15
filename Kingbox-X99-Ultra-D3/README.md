@@ -1,7 +1,7 @@
 # 黑金刚 KINGBOX X99Ultra-D3（定制版 BIOS）
 
 > **适用主板**：黑金刚 KINGBOX X99Ultra-D3（含 `KINGBOX X99Ultra-V2.0-D3`，`$FID = X9UD3001`，SMBIOS `KINGBOX / X99Ultra-D3`，8 MB 纯 BIOS Region）
-> **验证状态**：⚠️ 暂未实机测试
+> **验证状态**：✅ 社区已实测（社区玩家实机验证通过）
 > **快速入口**：[📦 下载一键刷写套件 (Kingbox-X99-Ultra-D3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/Kingbox-X99-Ultra-D3/Kingbox-X99-Ultra-D3-flash-kit.zip)
 
 基于黑金刚 X99Ultra-D3 原厂 8 MB 纯 BIOS Region 底包 [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) 深度定制（经逐 FFS 模块比对，`KINGBOX X99Ultra-V2.0-D3` 2026-04-24 8 MB 提取包与 `X9UD3001` 全部 310 个模块代码完全一致，仅 SMBIOS 日期不同，可直接通用本固件）。**不用手动外挂 EFI 驱动**，刷完即可在全中文界面里直接调核心/缓存/SA 三路降压与全核鸡血，并原生支持 ReBAR 开箱即用。
@@ -17,7 +17,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **未实机测试提醒 & 核对型号**：本固件 **⚠️ 暂未实机测试**（已完成全部校验和、LZMA 流、点阵字库、`audit-ffs` 与 `capstone` 反汇编审计，尚待实机反馈）。刷写有风险，请务必确认主板为 **黑金刚 KINGBOX X99Ultra-D3 / X99Ultra-V2.0-D3（`$FID = X9UD3001`）**，并在刷前准备好稳定电源。
+> 1. **核对型号与实测说明**：本固件现已获 **✅ 社区已实测**（社区玩家实机验证通过）。刷写有风险，请务必确认主板为 **黑金刚 KINGBOX X99Ultra-D3 / X99Ultra-V2.0-D3（`$FID = X9UD3001`）**，刷前确保供电稳定并做好备份。
 > 2. **刷写时选 `[1]` 还是 `[2]`？**：运行脚本时会让你选择版本：
 >    - **`[1]` 甜点默认版（`KBD3ZH_8M.bin`，现代显卡推荐）**：默认关闭 CSM、开启 Above 4G 与原生 ReBAR，并启用鸡血/C-State/ASPM 调优。
 >    - **`[2]` 原版默认版（`KBD3ZH_DEF_8M.bin`，老显卡兼容）**：保留全部魔改功能及中英对照与批注菜单，但把默认设置恢复为原厂默认（默认开启 CSM、关闭 Above 4G/ReBAR），**专为关闭 CSM 后黑屏的老显卡 / 无 GOP 显卡准备**。

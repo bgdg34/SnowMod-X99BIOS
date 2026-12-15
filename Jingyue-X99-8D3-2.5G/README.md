@@ -2,7 +2,7 @@
 
 > **适用主板**：精粤 X99-8D3/2.5G 双路主板（`$FID = J9984301`，2024-09-20，双路 Dual-Socket LGA2011-3 DDR3，16 MB SPI Flash）
 >
-> **验证状态**：`⚠️ 暂未实机测试`（已完成全部结构校验与双路伴随驱动编译校验，尚待实机上电反馈；建议刷写前自备编程器或保留原厂镜像应急）
+> **验证状态**：`✅ 社区已实测`（B 站玩家 [拖延派再快点](https://www.bilibili.com/video/BV1bi1RzKEr2#reply323058766369) 反馈精粤 8D3 已刷入；3060m 无法开启 ReBAR，580 正常（原版亦可））
 >
 > **快速入口**：[📦 下载一键刷写套件 (`X99-8D3-2.5G-flash-kit.zip`)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-8D3-2.5G/X99-8D3-2.5G-flash-kit.zip)
 
