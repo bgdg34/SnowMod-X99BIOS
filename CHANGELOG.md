@@ -8,6 +8,11 @@
 
 ## 2026-12-15
 
+### ✅ 社区实测同步：华南金牌 `Huananzhi-X99-BD3` 晋级 `✅ 社区已实测`
+
+* **华南金牌 `Huananzhi-X99-BD3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-BD3/README.md)）：GitHub 玩家 [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) 实测打卡（`2666v3` + DDR3 1600 16GB×4 + GTX 1080，Win10 专业版 UEFI，甜点默认版）：正常点亮，全核 3.5 GHz，IA -70 mV / CLR -20 mV / SA 0 mV；GPU-Z Resizable BAR 未开启（GTX 1080 属显卡自身不支持）。
+* 本次仅更新验证状态，**不涉及 BIOS 镜像改动**，已刷机用户无需重刷。
+
 ### 🐛 科脑 `Koenao-X99-EV3-V1.23` `v5.3` 隐藏电源管理菜单全解锁 & 甜点默认 `电源技术 = 自定义`（Issue #2 后续）
 
 * **科脑 `Koenao-X99-EV3-V1.23`**（[说明](Koenao-X99-EV3-V1.23/README.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)）：

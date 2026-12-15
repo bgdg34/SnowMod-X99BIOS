@@ -39,6 +39,7 @@
 
 ### 📢 Recent Updates
 
+* **2026-12-15 (Community Check-in: HUANANZHI X99-BD3)**: Promoted [HUANANZHI X99-BD3](Huananzhi-X99-BD3/README_EN.md) to `✅ Community-tested` (GitHub user [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) check-in: `2666v3` + DDR3 1600 16GB×4 + GTX 1080, Windows 10 Pro UEFI, Sweet-Spot Default booted, all-core 3.5 GHz, IA/CLR/SA -70/-20/0 mV; GPU-Z Resizable BAR not enabled, GTX 1080 does not support ReBAR); verification status only — no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-15 (New Board Support: HUANANZHI X99-AD4 V2.3)**: Added [HUANANZHI X99-AD4 V2.3](Huananzhi-X99-AD4-V2.3/README_EN.md) (`$FID = X9AD4010`, `2023-11-21`, genuine C612 server PCH `SPS 3.1.3.72` / DDR4 / `NCT5532D`, `0x306F2` removed with trailing-locked `MPDT` + `A134C001` v5.1 + `A134S3Pei` S3 resume + 3-site `PpmInitialize` patch + stock native `PciBus` ReBAR + zero-shift in-place `PAD` `FV_MAIN` packing + `SimSun 16px` 927-glyph zero-missing localization + `_DEF` companion), expanding the repository to **11 brands / 54 boards**.
 * **2026-12-15 (Community Check-in: JGINYUE X99-8D3/2.5G & HUANANZHI X99-TF V6.0 + 7 Detail-Line Status Fixes)**: Promoted [JGINYUE X99-8D3/2.5G](Jingyue-X99-8D3-2.5G/README_EN.md) and [HUANANZHI X99-TF V6.0](Huananzhi-X99-TF-V6.0/README_EN.md) to `✅ Community-tested`; also fixed residual `⚠️ untested on real hardware` text in detail download lines of 7 community-tested boards (no BIOS image changes).
 * **2026-12-15 (Community Check-in: KINGBOX X99 Ultra D3 & MACHINIST F-X9D-D4)**: Promoted [KINGBOX X99Ultra-D3](Kingbox-X99-Ultra-D3/README_EN.md) and [MACHINIST F-X9D-D4](Juxieshi-F-X9D-D4/README_EN.md) to `✅ Community-tested`; verification status only — no BIOS image changes, existing users do not need to re-flash.
@@ -164,7 +165,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
     <tr>
       <td><a href="Huananzhi-X99-BD3/README_EN.md"><strong>X99-BD3</strong> (<code>V1.35</code> / <code>X9BD3011</code>)</a></td>
       <td>Native (no tool)</td>
-      <td>⚠️ Untested</td>
+      <td>✅ Community-tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/X99-BD3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-bd3/#checkin">Check-in</a></td>
     </tr>
@@ -787,7 +788,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 **Huananzhi-X99-BD3** — [`Huananzhi-X99-BD3/`](Huananzhi-X99-BD3/README_EN.md), images `BD3ZH.ROM` / `BD3ZH_8M.bin`
 - Board: HUANANZHI X99-BD3 (`V1.35` / `X9BD3011`) Motherboard
-- Download: [8MB image][BD3-8M] · [16MB image][BD3-16M] · [Flash Kit][BD3-KIT] (⚠️ untested on real hardware)
+- Download: [8MB image][BD3-8M] · [16MB image][BD3-16M] · [Flash Kit][BD3-KIT] (✅ community-tested)
 - Base: stock `X9BD3011.bin` (2023-11-18); `0x306F2` microcode removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000038` preserved
 - ReBAR: stock native `PciBus` enabled out-of-the-box (no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (915 glyphs) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail `[-]` undervolt + PCU CSR `0x0A0040E8/EC` + 3 `PpmInitialize` patches) + hidden OC menus unlocked & 4-store defaults synced

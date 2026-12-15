@@ -1,7 +1,7 @@
 # HUANANZHI X99-BD3 V1.35 (Custom BIOS)
 
 > **Supported Motherboard**: HUANANZHI X99-BD3 V1.35 (Single-Socket LGA2011-3, 16 MB SPI Flash)  
-> **Verification Status**: ⚠️ Untested on real hardware  
+> **Verification Status**: ✅ Community-tested (GitHub user [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) check-in: 2666v3 + DDR3 1600 16GB×4 + GTX 1080, Windows 10 Pro UEFI, Sweet-Spot Default booted, all-core 3.5 GHz, IA -70 mV / CLR -20 mV / SA 0 mV; GPU-Z Resizable BAR not enabled, GTX 1080 does not support ReBAR)  
 > **Quick Entry**: [📦 Download Release Flash Kit (X99-BD3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/X99-BD3-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware [`bak/X9BD3011.bin`](bak/X9BD3011.bin) (`$FID = X9BD3011`, 2023-11-18). Integrates **SnowMod v5** dynamic E5 v3 all-core turbo unlock and 3-rail IA/CLR/SA undervolting, power-limit PCU CSR synchronization, hidden overclocking menu unlocks, stock native Resizable BAR enabled out of the box, and Chinese–English reference & annotation menus.
@@ -21,7 +21,7 @@ Deeply customized based on the stock HUANANZHI **X99-BD3 V1.35** 16 MB firmware 
 ## ⚠️ Must-Read Before Flashing
 
 > [!CAUTION]
-> 1. **Verify Motherboard Model & Untested Notice**: Strictly for **HUANANZHI X99-BD3 V1.35** (Single-Socket LGA2011-3, 16 MB SPI Flash). Currently **⚠️ Untested on real hardware**; although all low-level checksums and disassembly audits have passed, verify your exact board model and keep a stock backup.
+> 1. **Verify Motherboard Model & Community-Tested Notice**: Strictly for **HUANANZHI X99-BD3 V1.35** (Single-Socket LGA2011-3, 16 MB SPI Flash). Now **✅ Community-tested**; although all low-level checksums and disassembly audits have passed, verify your exact board model and keep a stock backup.
 > 2. **Choose Carefully Between `[1]` Sweet-Spot Default and `[2]` Stock-Defaults (`_DEF`) When Flashing**:
 >    - **`[1]` Sweet-Spot Default** (`BD3ZH_8M.bin` / `BD3ZH.ROM`, best for most users): Enables the OC master switch, C2 Package limit (C3/C6 disabled), pure UEFI (CSM off), and native ReBAR by default — ideal for mainstream GPUs with UEFI GOP support from the last decade.
 >    - **`[2]` Stock-Defaults Variant** (`BD3ZH_DEF_8M.bin` / `BD3ZH_DEF.ROM`, for legacy/non-GOP display cards): Retains 100% of modded features while restoring stock default settings (**CSM enabled, Above 4G/ReBAR disabled by default**), preventing black screens on older GPUs.

@@ -2448,7 +2448,7 @@
     },
     {
       "board": "Huananzhi-X99-BD3",
-      "status": "untested",
+      "status": "community",
       "fid": "X9BD3011",
       "bak_file": "bak/X9BD3011.bin",
       "bak_size": 16777216,

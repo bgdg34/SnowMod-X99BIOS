@@ -1,7 +1,7 @@
 # 华南金牌 X99-BD3 V1.35（定制版 BIOS）
 
 > **适用主板**：HUANANZHI X99-BD3 V1.35（单路 LGA2011-3，16 MB SPI Flash）  
-> **验证状态**：⚠️ 暂未实机测试  
+> **验证状态**：✅ 社区已实测（GitHub 玩家 [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) 实测打卡：2666v3 + DDR3 1600 16GB×4 + GTX 1080，Win10 专业版 UEFI，甜点默认版点亮，全核 3.5 GHz，IA -70 mV / CLR -20 mV / SA 0 mV；GPU-Z Resizable BAR 未开启，GTX 1080 属显卡自身不支持）  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-BD3-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/X99-BD3-flash-kit.zip)
 
 基于华南金牌 **X99-BD3 V1.35** 原厂 16 MB 固件 [`bak/X9BD3011.bin`](bak/X9BD3011.bin)（`$FID = X9BD3011`，2023-11-18）深度定制。集成了 **SnowMod v5** 动态 E5 v3 鸡血与 IA/CLR/SA 三路负压、功耗墙 PCU CSR 同步、隐藏超频菜单解锁、原厂原生 Resizable BAR 开箱启用以及中英对照与批注菜单。
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **核对主板型号与未实机提醒**：本固件仅限 **HUANANZHI X99-BD3 V1.35**（单路 LGA2011-3，16 MB SPI Flash）使用。当前处于 **⚠️ 暂未实机测试** 状态，虽已完成全部底层校验与反汇编审计，仍请核对主板型号并做好原片备份。
+> 1. **核对主板型号与社区实测提醒**：本固件仅限 **HUANANZHI X99-BD3 V1.35**（单路 LGA2011-3，16 MB SPI Flash）使用。当前已获 **✅ 社区已实测**，虽已完成全部底层校验与反汇编审计，仍请核对主板型号并做好原片备份。
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
 >    - **`[1]` 甜点默认版**（`BD3ZH_8M.bin` / `BD3ZH.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C2 封装限制（关 C3/C6）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`BD3ZH_DEF_8M.bin` / `BD3ZH_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。

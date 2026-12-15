@@ -8,6 +8,11 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-15
 
+### ✅ Community Check-in: HUANANZHI `Huananzhi-X99-BD3` Promoted to `✅ Community-tested`
+
+* **HUANANZHI `Huananzhi-X99-BD3` promoted to `✅ Community-tested`** ([README](Huananzhi-X99-BD3/README_EN.md)): GitHub user [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) check-in (`2666v3` + DDR3 1600 16GB×4 + GTX 1080, Windows 10 Pro UEFI, Sweet-Spot Default): booted normally, all-core 3.5 GHz, IA -70 mV / CLR -20 mV / SA 0 mV; GPU-Z Resizable BAR not enabled (GTX 1080 does not support ReBAR).
+* Verification status only — **no BIOS image changes**; existing users do not need to re-flash.
+
 ### 🐛 KOENAO `Koenao-X99-EV3-V1.23` `v5.3` Full Hidden Power-Management Menu Unlock & Sweet-Spot Default `Power Technology = Custom` (Issue #2 Follow-up)
 
 * **KOENAO `Koenao-X99-EV3-V1.23`** ([README](Koenao-X99-EV3-V1.23/README_EN.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)):

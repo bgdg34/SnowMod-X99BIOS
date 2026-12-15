@@ -39,6 +39,7 @@
 
 ### 📢 最近更新
 
+* **2026-12-15（社区实测同步：华南金牌 X99-BD3）**：[华南金牌 X99-BD3](Huananzhi-X99-BD3/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) 实测打卡：`2666v3` + DDR3 1600 16GB×4 + GTX 1080，Win10 专业版 UEFI，甜点默认版点亮，全核 3.5 GHz，IA/CLR/SA 调压 -70/-20/0 mV；GPU-Z Resizable BAR 未开启，GTX 1080 属显卡自身不支持）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
 * **2026-12-15（新增主板适配：华南金牌 X99-AD4 V2.3）**：新增 [华南金牌 X99-AD4 V2.3](Huananzhi-X99-AD4-V2.3/README.md)（`$FID = X9AD4010`、`2023-11-21`、正统 C612 服务器南桥 `SPS 3.1.3.72` / DDR4 / `NCT5532D`，移除 `0x306F2` 并锁定 `MPDT` 末尾 + `A134C001` v5.1 + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点补丁 + 原厂原生 `PciBus` ReBAR + `FV_MAIN` 零挪动原地 `PAD` 封装 + `SimSun 16px` 927 字形 0 缺字汉化 + `_DEF` 伴随版），全仓收录扩至 **11 品牌 / 54 款主板**。
 * **2026-12-15（社区实测同步：精粤 X99-8D3/2.5G & 华南金牌 X99-TF V6.0；含 7 款详情行残留修正）**：[精粤 X99-8D3/2.5G](Jingyue-X99-8D3-2.5G/README.md) 与 [华南金牌 X99-TF V6.0](Huananzhi-X99-TF-V6.0/README.md) 晋级 `✅ 社区已实测`；并修正 7 款已实测主板详情下载行残留的 `⚠️ 暂未实机测试` 文案（不涉及 BIOS 镜像改动）。
 * **2026-12-15（社区实测同步：黑金刚 X99 Ultra D3、巨械师 F-X9D-D4）**：[黑金刚 X99Ultra-D3](Kingbox-X99-Ultra-D3/README.md) 与 [巨械师 MACHINIST F-X9D-D4](Juxieshi-F-X9D-D4/README.md) 晋级 `✅ 社区已实测`；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
@@ -164,7 +165,7 @@
     <tr>
       <td><a href="Huananzhi-X99-BD3/README.md"><strong>X99-BD3</strong>（<code>V1.35</code> / <code>X9BD3011</code>）</a></td>
       <td>原生（免工具）</td>
-      <td>⚠️ 未实机测试</td>
+      <td>✅ 社区已实测</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-BD3/X99-BD3-flash-kit.zip">刷写套件</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-bd3/#checkin">打卡反馈</a></td>
     </tr>
@@ -787,7 +788,7 @@
 
 **Huananzhi-X99-BD3** — [`Huananzhi-X99-BD3/`](Huananzhi-X99-BD3/README.md)，镜像 `BD3ZH.ROM` / `BD3ZH_8M.bin`
 - 主板：华南金牌 X99-BD3（`V1.35` / `X9BD3011`）主板
-- 下载：[8MB 镜像][BD3-8M] · [16MB 镜像][BD3-16M] · [完整刷写套件（一键刷写）][BD3-KIT]（⚠️ 暂未实机测试）
+- 下载：[8MB 镜像][BD3-8M] · [16MB 镜像][BD3-16M] · [完整刷写套件（一键刷写）][BD3-KIT]（✅ 社区已实测）
 - 基底：原厂 `X9BD3011.bin`（2023-11-18）；移除 `0x306F2` 并维护 `FIT`/`MPDT`，E5 v4 微码保留 `0x0B000038`
 - ReBAR：原厂原生 `PciBus` 开箱默认启用（免 `ReBarState.exe`）
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（915 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC` + `PpmInitialize` 3 补丁）+ 解锁隐藏超频菜单与四重默认同步
