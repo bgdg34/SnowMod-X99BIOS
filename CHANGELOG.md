@@ -8,6 +8,15 @@
 
 ## 2026-12-15
 
+### 🆕 新增主板适配：华南金牌 `Huananzhi-X99-AD4-V2.3`（`$FID = X9AD4010`）
+
+* **华南金牌 `Huananzhi-X99-AD4-V2.3`**（[说明](Huananzhi-X99-AD4-V2.3/README.md)）：
+  * 基于官网包 `X99_AD4V2.32023-11-20.rar` 内 `X9AD4010.bin`（`2023-11-21`，正统 Intel C612 服务器南桥 `SPS 3.1.3.72` / `PCHSTRP0 = 0x41209783` / DDR4 / `NCT5532D`，16MB SPI Flash）；
+  * 精准移除 Haswell-EP `0x306F2` 微码并保留 E5 v4 `0x0406F1 rev 0x0B000038`，严格将 `MPDT` 锁定于原厂微码 FFS 末尾 `ffs_end - 0x10` 并同步 `FIT`；
+  * 集成 `SnowMod v5.1`：`A134C001` v5.1（`IntelSetup = 0x17EC`，诊断变量 `Sm17ECA134D`）+ `FV[2]` 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动 + `PpmInitialize` (`sigA`) 3 点防覆写补丁；
+  * 保留原厂原生 `PciBus` ReBAR 引擎（反汇编实证读取 `Setup[0x48]` / `Setup[0x49]`），解锁隐藏超频/内存/XE 倍频菜单（`Form 0x0081` 原厂已原生开放），完成四重默认存储同步并配套生成 `_DEF` 原版默认伴随版；
+  * 采用 `FV_MAIN` 零挪动原地 `PAD (0xF0)` 封装，完整双语汉化 + `SimSun 16px` 927 字形 0 缺字字库 + `SnowModBrandDxe` (`SnowMod-AD4V23-v5.1`)，通过 `x99_rom_inspect` / `x99_bios_localize` / `audit_dxe_driver` / `UEFIExtract` 0 告警全量终检；全仓收录扩至 **11 品牌 / 54 款主板**。
+
 ### ✅ 社区实测同步：精粤 `Jingyue-X99-8D3-2.5G` & 华南金牌 `Huananzhi-X99-TF-V6.0` 晋级 `✅ 社区已实测`（并修正 7 款详情行残留）
 
 * **精粤 `Jingyue-X99-8D3-2.5G` 晋级 `✅ 社区已实测`**（[说明](Jingyue-X99-8D3-2.5G/README.md)）：B 站玩家 `拖延派再快点` 反馈已刷入（3060m 无法开启 ReBAR，580 正常）。

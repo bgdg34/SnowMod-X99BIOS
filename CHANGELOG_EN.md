@@ -8,6 +8,15 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-15
 
+### 🆕 New Board Support: HUANANZHI `Huananzhi-X99-AD4-V2.3` (`$FID = X9AD4010`)
+
+* **HUANANZHI `Huananzhi-X99-AD4-V2.3`** ([README](Huananzhi-X99-AD4-V2.3/README_EN.md)):
+  * Built from official `X99_AD4V2.32023-11-20.rar` (`X9AD4010.bin`, `2023-11-21`, genuine Intel C612 server PCH `SPS 3.1.3.72` / `PCHSTRP0 = 0x41209783` / DDR4 / `NCT5532D`, 16MB SPI Flash);
+  * Removed Haswell-EP `0x306F2` microcode while preserving E5 v4 `0x0406F1 rev 0x0B000038`, strictly locking `MPDT` at stock `ffs_end - 0x10` and syncing `FIT`;
+  * Integrated `SnowMod v5.1`: `A134C001` v5.1 (`IntelSetup = 0x17EC`, `Sm17ECA134D`) + 32-bit XIP `A134S3Pei` in `FV[2]` for S3 resume persistence + 3-site `PpmInitialize` (`sigA`) anti-overwrite patch;
+  * Retained stock native `PciBus` ReBAR (disassembly-verified on `Setup[0x48]` / `Setup[0x49]`), unlocked hidden OC/Memory/XE Ratio menus (`Form 0x0081` natively exposed), synced all 4 default stores, and shipped the `_DEF` stock-defaults companion;
+  * Packed with strict zero-shift in-place `PAD (0xF0)` in `FV_MAIN`, full bilingual Chinese–English UI + `SimSun 16px` 927-glyph zero-missing font + `SnowModBrandDxe` (`SnowMod-AD4V23-v5.1`), passing `x99_rom_inspect`, `x99_bios_localize`, `audit_dxe_driver`, and `UEFIExtract` (0 warnings); repository expanded to **11 brands / 54 boards**.
+
 ### ✅ Community Check-in: JGINYUE `Jingyue-X99-8D3-2.5G` & HUANANZHI `Huananzhi-X99-TF-V6.0` Promoted to `✅ Community-tested` (+ 7 Detail-Line Status Fixes)
 
 * **JGINYUE `Jingyue-X99-8D3-2.5G` promoted to `✅ Community-tested`** ([README](Jingyue-X99-8D3-2.5G/README_EN.md)): Bilibili user `拖延派再快点` reports a successful flash (3060m cannot enable ReBAR; 580 works).

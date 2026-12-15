@@ -174,6 +174,15 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "请确认主板 PCB 丝印为 华南金牌 X99-8M-T V1.3（DDR3，$FID=X98MT005，2022-12-01，ME 9.1.30.1008，NCT5532D + ALC897）；严禁刷入 DDR4 版 X99-8M-F 或其他华南 X99 型号！",
     },
+    "Huananzhi-X99-AD4-V2.3": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-AD4",
+        "danger_product_regex": r"X99-AD3|X99-BD3|X99-CD4|X99-TF|X99-T8|X99-F8|X99-QD4",
+        "danger_version_regex": r"X9AD3010|X9AD3008|AD3V3",
+        "danger_bios_date": "",
+        "pcb_check_note": "请务必肉眼核对主板 PCB 丝印为 华南金牌 X99-AD4 V2.3（DDR4，正统 C612 服务器南桥 SPS 3.1.3.72，$FID=X9AD4010，2023-11-21，16MB SPI Flash，NCT5532D）；严禁与 DDR3 版 X99-AD3 / AD3 V3.0 (X9AD3010) 或 8 系桌面拆机桥批次混刷！",
+    },
     "Koenao-ZX-X99D3-V1.5": {
         "expected_memory": "DDR3",
         "expected_sockets": 1,
@@ -206,6 +215,7 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
     "Angxun-X99M-DM3-V3.2": "DDR3",
     "Huananzhi-X99-AD3": "DDR3",
     "Huananzhi-X99-AD3-V3.0": "DDR3",
+    "Huananzhi-X99-AD4-V2.3": "DDR4",
     "Huananzhi-X99-BD3": "DDR3",
     "Huananzhi-X99-CD4-GAMING": "DDR4",
     "Huananzhi-X99-F8-V5.0": "DDR4",
