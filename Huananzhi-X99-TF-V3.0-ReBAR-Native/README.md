@@ -53,8 +53,8 @@
 | `环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号` | `35` ~ `45` / `[-]` | 缓存与内存控制器不宜降压过猛，建议保持在 `-35 ~ -45 mV` |
 | `非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移` | `0` ~ `30` / `[-]` | 按需微调；若 CPU 步进屏蔽了 SA 调压域，引擎会自动安全跳过 |
 | `CPU C 状态控制 → 封装 C 状态限制 / CPU C6 报告` | `C2 状态` / `禁用`（已默认） | 防止大幅降压后在待机或轻重负载切换瞬间掉压冻屏 |
-| `电源与性能 → CPU 电源管理控制 → 长期功耗时间窗口` | `1`（默认）或 `56` | 控制 PL1/PL2 爆发时间窗口（`0–56 秒`）；145W 零售版至强设 `56` 可拉满短时突发功耗释放 |
-| `电源与性能 → FIVR → SVID 调压通信支持` | `启用`（默认）或 `禁用` | 保持`启用`最稳妥；仅当散热与供电充足、需解除 `pcode` 145W 熔丝墙持续跑 `165W+` 时再设`禁用`（直发 `0x8000079A`） |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口` | `1`（默认）或 `56` | 控制 PL1/PL2 爆发时间窗口（`0–56 秒`）；145W 零售版至强设 `56` 可拉满短时突发功耗释放 |
+| `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持` | `启用`（默认）或 `禁用` | 保持`启用`最稳妥；仅当散热与供电充足、需解除 `pcode` 145W 熔丝墙持续跑 `165W+` 时再设`禁用`（直发 `0x8000079A`） |
 | `高级 → ACPI 设置 → ACPI 睡眠状态` | `S3 (挂起到内存)`（甜点版已默认） | 支持系统休眠唤醒后经 `A134S3Pei` 自动恢复全核睿频、降压与功耗墙 |
 
 > [!WARNING]
@@ -152,7 +152,7 @@ A：
    - 附带 `WIN11_MCUPDATE_TOGGLE.bat`，采用系统同目录微软 WHQL 内核签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），彻底规避 Win11 新版系统直接删改微码 DLL 导致的开机蓝屏修复循环。
 7. **实机诊断结果**
    - 已在 HUANANZHI X99-TF V3.0 与 X99-TF V1.1 实机刷入并验证通过——开机自动开启 Resizable BAR，无需运行 `ReBarState.exe`；V3.0 网卡、NVMe、NCT5532D 风扇/温度监控与`高级 → NCT5532D 监控芯片配置 → 断电恢复状态`（来电自启）全部正常；**SnowMod v5** 实机诊断 `TFV3RA134Dg = 0x000013BE`（IA/CLR/SA 三路负压、`MSR 0x610` + PCU CSR `0x0A0040E8/EC` 同步、全核睿频与 `OC_LOCK` 全部命中且无锁定标志）。
-   - **2026-12-15 `$SPF` 偏移同步修复**：修正此前 `Setup` (`899407D7`) 主菜单调整（`+5` 字节）后未同步 `$SPF` (`FE612B72`) 控件偏移导致 `高级 → NCT5532D 监控芯片配置 → 断电恢复状态` 等后续表单控件丢失的问题（324/324 控件全部对齐）。
+   - **2026-12-15 `$SPF` 64 位条件指针与 PCH 断电自启修复**：修正此前 `$SPF` (`FE612B72`) 同步 `Setup` (`899407D7`) 偏移时 `Form 0x2711[5]`（`构建日期和时间`）的 64 位 `ControlConditionalPtr` 被按 32 位写入（`0x00000000FFFFFFFC` → 修正为 `-4` / `0xFFFFFFFFFFFFFFFC`）的问题，并同步解锁 `Intel 平台设置 → PCH 芯片组配置 → PCH 设备 → 断电恢复后的 AC 电源状态`（`Form 0x0060 @0x0099D: 46 → 47`），使断电来电自启选项在 PCH 菜单中直接可见可调。
 
 </details>
 
@@ -178,16 +178,16 @@ Huananzhi-X99-TF-V3.0-ReBAR-Native/
 
 | 文件 | 大小 (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V3R.ROM`** | 16,777,216 | `88f5a63a2bf494e7a1896f4d0ff9adf2` |
-| **`TFZH_V3R_DEF.ROM`** | 16,777,216 | `6b810a641bea04057fbf7b907bf3fc27` |
-| **`TFZH_V3R_8M.bin`** | 8,388,608 | `d8eb2d58fc9313d0b239350dadbb9e4b` |
-| **`TFZH_V3R_DEF_8M.bin`** | 8,388,608 | `7c5af4db92b190f36b555afde2305b6a` |
+| **`TFZH_V3R.ROM`** | 16,777,216 | `f112a79453494e964d3d7e0537f3a42b` |
+| **`TFZH_V3R_DEF.ROM`** | 16,777,216 | `8860524265176c9312825e8cdf79540f` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `9b1bdbdba88bf22a00e730331dfdc393` |
+| **`TFZH_V3R_DEF_8M.bin`** | 8,388,608 | `05697c5836973d26c645ae6cebce040a` |
 | [`bak/TFV30JX.bin`](bak/TFV30JX.bin) | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 
-* `TFZH_V3R.ROM` SHA-256：`10e5ca02d82d7dcdf2db659b18b8066e4ee29134b254dbe8f75edc309542fc92`
-* `TFZH_V3R_8M.bin` SHA-256：`3b29d465170550ee627a8a2ef899aaa998389c57b296a19caf344def0f1a5424`
-* `TFZH_V3R_DEF_8M.bin` SHA-256：`8458c17cea1323d58defab2a78f7fd403fa2faa1e2d3aab265caf2cb498b306f`
-* `TFZH_V3R_DEF.ROM` SHA-256：`539fcade2810960514d138b1ad67a82e44f33fa346630f9e59e7f51f0e870bc9`
+* `TFZH_V3R.ROM` SHA-256：`96b5e5a3f6f5e21854d48edb229075174330ead6677b89534e235c7ce1b84966`
+* `TFZH_V3R_8M.bin` SHA-256：`a80ec0d07047390af4abfa069bafc809f776dc5b2c1b01f5fef47f3fe03f4982`
+* `TFZH_V3R_DEF_8M.bin` SHA-256：`00b1b493b2d36262e7cedc489221196d784e8510882a1754cac1d83ca05c2883`
+* `TFZH_V3R_DEF.ROM` SHA-256：`46f018e0493625fa461728f13d927ccb49e5e9463000bf4f20d34dc66861f280`
 * [`bak/TFV30JX.bin`](bak/TFV30JX.bin) SHA-256：`8a83a33eb4ec383c0a5c2342b1851638e137b5935679630c7e03e18a9d96e4d5`
 
 </details>
