@@ -8,6 +8,30 @@
 
 ## 2026-12-15
 
+### 🆕 批量新增 2 款华南双路 C612 主板适配（全仓扩至 66 款）
+
+* **新增主板（均为 `SnowMod v5.1`、`A134C001 v5.1` + `*MpAll` 双路全同步、`PpmInitialize` 3 点补丁、`A134S3Pei`、移植 `X99-F8D V2.0` 原生 `PciBus` ReBAR、`0x306F2` 微码精简与 `FIT`/`MPDT` 维护、补回 `Form 0x0081` + `$SPF` 同步、保留 WOL、内置 `SimSun 16px` 921 字形 0 缺字汉化与 `_DEF` 伴随版）**：
+  * **[华南金牌 X99-F8D PLUS V1.2 双路](Huananzhi-X99-F8D-PLUS-V1.2/README.md)**（`$FID = X9F8P003` · `2022-12-10` DDR4 · C612 `SPS 3.1.3.72` · 双 Realtek 千兆网卡 · `F8dp12MpAll` · 原厂已启用 S3）；
+  * **[华南金牌 X99-T8D V2.4 双路](Huananzhi-X99-T8D-V2.4/README.md)**（`$FID = X9T8D003` · `2022-07-12` DDR3 · C612 `SPS 3.1.3.72` · 扩容 `Platform` `.rsrc` 补回 `0x0081` · 甜点版默认启用 S3 · `T8d24MpAll`）。
+
+### 🆕 批量新增 4 款移植原生 ReBAR 单路主板适配（全仓扩至 64 款）
+
+* **新增主板（均为 `SnowMod v5.1`、`capstone` 反汇编重定位移植 `X99-TF V3R` 原生 `PciBus` ReBAR、`0x306F2` 微码精简与 `MPDT`/`FIT` 维护、`PpmInitialize` 3 点补丁、`A134S3Pei`、`SimSun 16px` 0 缺字汉化与 `_DEF` 原版默认伴随版）**：
+  * **[火神革命 X99-S680](HSGM-X99-S680/README.md)**（`$FID = FLX99011` · `2022-05-07` DDR3 · 非 C612 ME `9.1.37.1002` · 清理脏 NVAR、`Setup=0x72` 原生 ReBAR + S3 保活）；
+  * **[科脑 ZX-X99D3T V1.01](Koenao-ZX-X99D3T-V1.01/README.md)**（`$FID = X993T001` · `2020-07-02` DDR3 · 非 C612 ME `9.1.37.1002` · 清理脏 NVAR、`640×480 → 800×600` 对齐、补回 `0x0081`、原厂无 S3）；
+  * **[科脑 ZX-X99D3 V1.2](Koenao-ZX-X99D3-V1.2/README.md)**（`$FID = KLX99109` · `2020-12-23` DDR3 · **仅 8MB 纯 BIOS 区 `-bios` 刷写** · 清理脏 NVAR、`800×600` 对齐、扩容 `Platform` `.rsrc` 补回 `0x0081`、原厂无 S3）；
+  * **[华南金牌 X99-TF V1.0](Huananzhi-X99-TF-V1.0/README.md)**（`$FID = G3X99016` · `2021-10-01` · QQ 群 `tfjix30.bin` · 清理第三方 `XFMod` 并修复 2021 年残缺 `FIT[3]`/`FIT[4]`、补回 `0x0081`、S3 保活）。
+
+### 🆕 批量新增 6 款原生 ReBAR 单路主板适配（全仓扩至 60 款）
+
+* **新增主板（均为 `SnowMod v5.1` 原厂原生 `PciBus` ReBAR、`0x306F2` 微码精简 + `MPDT`/`FIT` 维护、`PpmInitialize` 3 点补丁、`FV_MAIN` 零挪动 `PAD` 封装、`SimSun 16px` 0 缺字汉化与 `_DEF` 原版默认伴随版）**：
+  * **[精粤 X99M-PLUS D3 V5.1](Jingyue-X99M-PLUS-D3-V5.1/README.md)**（`$FID = X9MP2014` · `2024-01-17` DDR3 · 非 C612 ME `9.1.30.1008` · 与 DDR4 版 `D4-V5.X` 共享 `$FID`，独立目录并保留 D3 SMBIOS/严禁混刷警示；原厂无 S3 模块）；
+  * **[昂迅 X99-DS4 V1.6](Angxun-X99-DS4-V1.6/README.md)**（`$FID = X9DS4006` · `2025-11-17` DDR4 · ME `9.1.30.1008` + `A134S3Pei`）；
+  * **[昂迅 X99-DS3 V4.0](Angxun-X99-DS3-V4.0/README.md)**（`$FID = X9DS3009` · `2026-06-30` DDR3 · ME `9.1.30.1008` + `A134S3Pei`）；
+  * **[精粤 X99M-PLUS V1.0](Jingyue-X99M-PLUS-V1.0/README.md)**（`$FID = X9MPS002` · `2023-11-27` · C612 服务器南桥 `SPS 3.1.3.72` + `A134S3Pei`）；
+  * **[巨械师 X99-K9-D3 V1.0](Juxieshi-X99-K9-D3/README.md)**（`$FID = X9XK9007` · `2023-12-25` DDR3 · C612 `SPS 3.1.3.72` + `A134S3Pei`）；
+  * **[华南金牌 X99-4MT PLUS V1.0](Huananzhi-X99-4MT-PLUS-V1.0/README.md)**（`$FID = X94TP001` · `2024-12-26` DDR3 · C612 `SPS 3.1.3.72` + `A134S3Pei`）。
+
 ### ✅ 社区实测同步：华南金牌 `Huananzhi-X99-BD3` 晋级 `✅ 社区已实测`
 
 * **华南金牌 `Huananzhi-X99-BD3` 晋级 `✅ 社区已实测`**（[说明](Huananzhi-X99-BD3/README.md)）：GitHub 玩家 [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) 实测打卡（`2666v3` + DDR3 1600 16GB×4 + GTX 1080，Win10 专业版 UEFI，甜点默认版）：正常点亮，全核 3.5 GHz，IA -70 mV / CLR -20 mV / SA 0 mV；GPU-Z Resizable BAR 未开启（GTX 1080 属显卡自身不支持）。

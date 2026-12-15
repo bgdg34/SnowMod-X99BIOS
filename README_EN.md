@@ -30,7 +30,7 @@
 ### ✨ Key Features
 
 * 🌐 **Player-Focused Chinese–English Reference & Annotation UI**: concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the first line with `[本固件]` practical notes. Newer and flagship builds (AD3, 2D3, DD31, JGINYUE, KOENAO, etc.) embed a SimSun 16px bitmap font with zero missing glyphs.
-* ⚡ **Dynamic Turbo Unlock + 3-Rail IA/CLR/SA Undervolt + S3 Resume Persistence (`v5.1`)**: All **54 boards** (including the 7 previously Classic-primary community-verified boards `X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, and `X99-QD4`, with redundant `*_V5` variants removed) are now unified on **`SnowMod v5.1`** (`A134C001` v5.1 + 32-bit XIP `A134S3Pei` S3 resume restorer in `FV[2]` + unified 3-site `PpmInitialize` patch, except `X99-QD4`, `X99D4M4`, and `X99M-DM3 V3.2` which retain stock `PpmInitialize` for hardware compatibility; dual-socket companions `F8dpMpAll` / `F8dv2MpAll` / `Dd41MpAll` / `Dd31MpAll` / `J8d3MpAll` / `Js8d3MpAll` also mirror Socket-1 PCU CSR `Tau`), enabling direct BIOS-level **IA (Core)**, **CLR (Ring/Cache)**, and **Uncore (SA)** `[-]` negative voltage offsets (`5–110 mV`), IFR PL1/PL2 (default **`Auto`** matching stock behavior, running at CPU factory fused TDP `1.0x / 1.2x` from `MSR 0x614`, with `300W / 350W` clamp when manually set), **PL1 `Tau` time window (`1–56 s`)**, and direct **`SVID Support`** control, with `ACPI Sleep State = S3` enabled out-of-the-box on S3-capable boards. See [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md) for the full 54-board convergence matrix.
+* ⚡ **Dynamic Turbo Unlock + 3-Rail IA/CLR/SA Undervolt + S3 Resume Persistence (`v5.1`)**: All **66 boards** (including the 7 previously Classic-primary community-verified boards `X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, and `X99-QD4`, with redundant `*_V5` variants removed) are now unified on **`SnowMod v5.1`** (`A134C001` v5.1 + 32-bit XIP `A134S3Pei` S3 resume restorer in `FV[2]` + unified 3-site `PpmInitialize` patch, except `X99-QD4`, `X99D4M4`, and `X99M-DM3 V3.2` which retain stock `PpmInitialize` for hardware compatibility; dual-socket companions `F8dp12MpAll` / `F8dpMpAll` / `F8dv2MpAll` / `T8d24MpAll` / `Dd41MpAll` / `Dd31MpAll` / `J8d3MpAll` / `Js8d3MpAll` also mirror Socket-1 PCU CSR `Tau`), enabling direct BIOS-level **IA (Core)**, **CLR (Ring/Cache)**, and **Uncore (SA)** `[-]` negative voltage offsets (`5–110 mV`), IFR PL1/PL2 (default **`Auto`** matching stock behavior, running at CPU factory fused TDP `1.0x / 1.2x` from `MSR 0x614`, with `300W / 350W` clamp when manually set), **PL1 `Tau` time window (`1–56 s`)**, and direct **`SVID Support`** control, with `ACPI Sleep State = S3` enabled out-of-the-box on S3-capable boards. See [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md) for the full 66-board convergence matrix.
 * 🔓 **Hidden OC & Memory Menus Unlocked**: Exposes `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`, with PCIe ASPM/L1 and memory stability defaults tuned on supported boards.
 * 🚀 **Native ReBAR First**: Most builds keep or transplant the native `PciBus` engine linked to `Above 4G Decoding` (no `ReBarState.exe` needed, survives CMOS clear); legacy bases (`X99-TF V3.0` initial build, `X99-PF7`) use `ReBarDxe + ReBarState.exe`.
 * 🛠️ **Microcode Cleanup & One-Click Flash Kits**: Newer builds clean redundant Haswell-EP (`0x306F2`) microcode and update the FIT table (preserving Broadwell-EP V4 microcode). Every board directory bundles both 16MB `.ROM` and 8MB `*_8M.bin` images, FPT tools, `*_BIOS_ONLY.bat` / `*_FULL.bat`, `WIN11_MCUPDATE_TOGGLE.bat`, and a `bak/` folder with the stock/base image.
@@ -39,6 +39,9 @@
 
 ### 📢 Recent Updates
 
+* **2026-12-15 (2 Dual-Socket C612 Motherboards Adapted)**: Added [HUANANZHI X99-F8D PLUS V1.2 Dual-Socket](Huananzhi-X99-F8D-PLUS-V1.2/README_EN.md) (`$FID = X9F8P003`, `2022-12-10` DDR4, C612 `SPS 3.1.3.72`, dual Realtek GbE, `F8dp12MpAll`) and [HUANANZHI X99-T8D V2.4 Dual-Socket](Huananzhi-X99-T8D-V2.4/README_EN.md) (`$FID = X9T8D003`, `2022-07-12` DDR3, C612 `SPS 3.1.3.72`, expanded `Platform` `.rsrc` slack for `Form 0x0081`, S3 enabled on Sweet-Spot, `T8d24MpAll`); both port `X99-F8D V2.0`'s native `PciBus` ReBAR (`Setup=0x7D`, direct single-toggle binding via `Above 4G`, no `ReBarState.exe`), `A134C001 v5.1` + `*MpAll` dual-socket sync + 3-site `PpmInitialize` patch + `A134S3Pei`, `0x306F2` cleanup preserving `FIT`/`MPDT` & WOL, `921`-glyph `SimSun 16px` 0-missing-glyph bilingual UI, and `_DEF` variants, bringing the repository to **11 brands / 66 boards**.
+* **2026-12-15 (4 Additional Native-ReBAR Single-Socket Boards via Ported `PciBus`)**: Added [HSGM X99-S680](HSGM-X99-S680/README_EN.md) (`$FID = FLX99011`, DDR3), [KOENAO ZX-X99D3T V1.01](Koenao-ZX-X99D3T-V1.01/README_EN.md) (`$FID = X993T001`, DDR3, no stock S3), [KOENAO ZX-X99D3 V1.2](Koenao-ZX-X99D3-V1.2/README_EN.md) (`$FID = KLX99109`, 8MB pure BIOS Region, expanded `Platform` `.rsrc` slack for `Form 0x0081`), and [HUANANZHI X99-TF V1.0](Huananzhi-X99-TF-V1.0/README_EN.md) (`$FID = G3X99016`, `tfjix30.bin`, stripped `XFMod` & repaired broken 2021 `FIT`); all 4 feature relocated native ReBAR `PciBus` ported from `X99-TF V3R` (no `ReBarState.exe`), `A134C001 v5.1`, 3-site `PpmInitialize` patch, `A134S3Pei`, dirty NVRAM cleanup (first 3), Koenao `800×600` alignment, hidden OC/memory menu unlocks, `SimSun 16px` 0-missing-glyph Chinese–English UI, and `_DEF` variants, bringing the repository to **11 brands / 64 boards**.
+* **2026-12-15 (6 New Native-ReBAR Single-Socket Boards Adapted)**: Added [JGINYUE X99M-PLUS D3 V5.1](Jingyue-X99M-PLUS-D3-V5.1/README_EN.md) (`$FID = X9MP2014`, independent DDR3 package without stock S3), [ANGXUN X99-DS4 V1.6](Angxun-X99-DS4-V1.6/README_EN.md) (`X9DS4006`), [ANGXUN X99-DS3 V4.0](Angxun-X99-DS3-V4.0/README_EN.md) (`X9DS3009`, clean S3 baseline), [JGINYUE X99M-PLUS V1.0](Jingyue-X99M-PLUS-V1.0/README_EN.md) (`X9MPS002`, C612), [MACHINIST X99-K9-D3 V1.0](Juxieshi-X99-K9-D3/README_EN.md) (`X9XK9007`, C612), and [HUANANZHI X99-4MT PLUS V1.0](Huananzhi-X99-4MT-PLUS-V1.0/README_EN.md) (`X94TP001`, C612); all include `0x306F2` microcode cleanup with `MPDT`/`FIT` preserved, `A134C001 v5.1`, 3-site `PpmInitialize` patch, `A134S3Pei` (on the 5 S3-capable boards), stock native `PciBus` ReBAR, hidden OC/memory menu unlocks, 4-store Sweet-Spot & `_DEF` sync, and SimSun 16px Chinese–English UI with 0 missing glyphs, expanding the repository to **11 brands / 60 boards**.
 * **2026-12-15 (Community Check-in: HUANANZHI X99-BD3)**: Promoted [HUANANZHI X99-BD3](Huananzhi-X99-BD3/README_EN.md) to `✅ Community-tested` (GitHub user [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) check-in: `2666v3` + DDR3 1600 16GB×4 + GTX 1080, Windows 10 Pro UEFI, Sweet-Spot Default booted, all-core 3.5 GHz, IA/CLR/SA -70/-20/0 mV; GPU-Z Resizable BAR not enabled, GTX 1080 does not support ReBAR); verification status only — no BIOS image changes, existing users do not need to re-flash.
 * **2026-12-15 (New Board Support: HUANANZHI X99-AD4 V2.3)**: Added [HUANANZHI X99-AD4 V2.3](Huananzhi-X99-AD4-V2.3/README_EN.md) (`$FID = X9AD4010`, `2023-11-21`, genuine C612 server PCH `SPS 3.1.3.72` / DDR4 / `NCT5532D`, `0x306F2` removed with trailing-locked `MPDT` + `A134C001` v5.1 + `A134S3Pei` S3 resume + 3-site `PpmInitialize` patch + stock native `PciBus` ReBAR + zero-shift in-place `PAD` `FV_MAIN` packing + `SimSun 16px` 927-glyph zero-missing localization + `_DEF` companion), expanding the repository to **11 brands / 54 boards**.
 * **2026-12-15 (Community Check-in: JGINYUE X99-8D3/2.5G & HUANANZHI X99-TF V6.0 + 7 Detail-Line Status Fixes)**: Promoted [JGINYUE X99-8D3/2.5G](Jingyue-X99-8D3-2.5G/README_EN.md) and [HUANANZHI X99-TF V6.0](Huananzhi-X99-TF-V6.0/README_EN.md) to `✅ Community-tested`; also fixed residual `⚠️ untested on real hardware` text in detail download lines of 7 community-tested boards (no BIOS image changes).
@@ -82,7 +85,7 @@
 All version labels in this repository (`V3.0` / `V3R` / …) refer to **this repository's modded builds**, not factory vendor revisions:
 
 * **Firmware images**: `<BoardCode>ZH[_Ver].ROM` (full 16MB) and `<BoardCode>ZH[_Ver]_8M.bin` (8MB BIOS region only, recommended), e.g., `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`.
-  * **Stock-Defaults Variant (`*_DEF.ROM` / `*_DEF_8M.bin`)**: All 54 boards also ship a companion **`_DEF`** variant — preserving 100% of modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001`/dual-socket undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.) for **legacy GPUs without UEFI GOP** that fail to display when CSM is disabled. Both Windows and DOS flash scripts provide interactive variant selection.
+  * **Stock-Defaults Variant (`*_DEF.ROM` / `*_DEF_8M.bin`)**: All 66 boards also ship a companion **`_DEF`** variant — preserving 100% of modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001`/dual-socket undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.) for **legacy GPUs without UEFI GOP** that fail to display when CSM is disabled. Both Windows and DOS flash scripts provide interactive variant selection.
 * **Flash kits**: `X99-<Model>-flash-kit.zip` (`*_BIOS_ONLY.bat` flashes the 8MB BIOS region; `*_FULL.bat` / `FLASH_WINDOWS.bat` flashes full 16MB).
 * **ReBAR modes**:
   * **Native (no tool)**: Native `PciBus` engine, automatically active when `Above 4G Decoding` is enabled.
@@ -91,9 +94,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ---
 
-### 📋 Supported Motherboards (11 Brands / 54 Models)
+### 📋 Supported Motherboards (11 Brands / 66 Models)
 
-#### HUANANZHI (14)
+#### HUANANZHI (18)
 
 <table>
   <thead>
@@ -204,10 +207,38 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-CD4-GAMING/X99-CD4-GAMING-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-cd4-gaming/#checkin">Check-in</a></td>
     </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-4MT-PLUS-V1.0/README_EN.md"><strong>X99-4MT PLUS V1.0</strong> (<code>X94TP001</code> · C612 Server PCH)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X94TP/Huananzhi-X99-4MT-PLUS-V1.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-4mt-plus-v1-0/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-TF-V1.0/README_EN.md"><strong>X99-TF V1.0</strong> (<code>G3X99016</code> · 2021-10-01 · ported native ReBAR + fixed <code>FIT</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/TFV10/Huananzhi-X99-TF-V1.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-tf-v1-0/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-F8D-PLUS-V1.2/README_EN.md"><strong>X99-F8D PLUS V1.2 Dual-Socket</strong> (<code>X9F8P003</code> · DDR4 · <code>F8dp12MpAll</code> + ported native ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/F8DPV12/Huananzhi-X99-F8D-PLUS-V1.2-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-f8d-plus-v1-2/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-T8D-V2.4/README_EN.md"><strong>X99-T8D V2.4 Dual-Socket</strong> (<code>X9T8D003</code> · DDR3 · <code>T8d24MpAll</code> + ported native ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8DV24/Huananzhi-X99-T8D-V2.4-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-t8d-v2-4/#checkin">Check-in</a></td>
+    </tr>
   </tbody>
 </table>
 
-#### JGINYUE (10)
+#### JGINYUE (12)
 
 <table>
   <thead>
@@ -290,10 +321,24 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99M-H-D3/X99M-H-D3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-h-d3/#checkin">Check-in</a></td>
     </tr>
+    <tr>
+      <td><a href="Jingyue-X99M-PLUS-D3-V5.1/README_EN.md"><strong>X99M-PLUS D3 V5.1</strong> (<code>X9MP2014</code> · DDR3 separate pkg · no S3)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPD3V5/Jingyue-X99M-PLUS-D3-V5.1-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-d3-v5-1/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingyue-X99M-PLUS-V1.0/README_EN.md"><strong>X99M-PLUS V1.0</strong> (<code>X9MPS002</code> · C612 Server PCH)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPV10/Jingyue-X99M-PLUS-V1.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-v1-0/#checkin">Check-in</a></td>
+    </tr>
   </tbody>
 </table>
 
-#### ANGXUN (9)
+#### ANGXUN (11)
 
 <table>
   <thead>
@@ -369,10 +414,24 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Angxun-X99-A3-V1.2/Angxun-X99-A3-V1.2-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/angxun-x99-a3-v1-2/#checkin">Check-in</a></td>
     </tr>
+    <tr>
+      <td><a href="Angxun-X99-DS4-V1.6/README_EN.md"><strong>X99-DS4 V1.6</strong> (<code>X9DS4006</code> · DDR4)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS4/Angxun-X99-DS4-V1.6-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/angxun-x99-ds4-v1-6/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Angxun-X99-DS3-V4.0/README_EN.md"><strong>X99-DS3 V4.0</strong> (<code>X9DS3009</code> · 2026-06-30 · DDR3)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/AXDS3/Angxun-X99-DS3-V4.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/angxun-x99-ds3-v4-0/#checkin">Check-in</a></td>
+    </tr>
   </tbody>
 </table>
 
-#### KOENAO (8)
+#### KOENAO (10)
 
 <table>
   <thead>
@@ -441,6 +500,20 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Koenao-ZX-X99D3-V1.5/Koenao-ZX-X99D3-V1.5-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-5/#checkin">Check-in</a></td>
     </tr>
+    <tr>
+      <td><a href="Koenao-ZX-X99D3T-V1.01/README_EN.md"><strong>ZX-X99D3T V1.01</strong> (<code>X993T001</code> · DDR3 · ported native ReBAR + <code>0x0081</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3T101/Koenao-ZX-X99D3T-V1.01-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3t-v1-01/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Koenao-ZX-X99D3-V1.2/README_EN.md"><strong>ZX-X99D3 V1.2</strong> (<code>KLX99109</code> · 8MB BIOS only · ported native ReBAR + <code>0x0081</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/ZXD3V12/Koenao-ZX-X99D3-V1.2-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/koenao-zx-x99d3-v1-2/#checkin">Check-in</a></td>
+    </tr>
   </tbody>
 </table>
 
@@ -481,7 +554,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </tbody>
 </table>
 
-#### HSGM (2)
+#### HSGM (3)
 
 <table>
   <thead>
@@ -507,6 +580,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSGM-X99-YF3/HSGM-X99-YF3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/hsgm-x99-yf3/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="HSGM-X99-S680/README_EN.md"><strong>X99-S680</strong> (<code>FLX99011</code> · DDR3 · ported native ReBAR)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/HSS680/HSGM-X99-S680-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/hsgm-x99-s680/#checkin">Check-in</a></td>
     </tr>
   </tbody>
 </table>
@@ -564,7 +644,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </tbody>
 </table>
 
-#### MACHINIST (2)
+#### MACHINIST (3)
 
 <table>
   <thead>
@@ -590,6 +670,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>✅ Community Tested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/Juxieshi-F-X9D-D4/Juxieshi-F-X9D-D4-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/juxieshi-f-x9d-d4/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Juxieshi-X99-K9-D3/README_EN.md"><strong>X99-K9-D3 V1.0</strong> (<code>X9XK9007</code> · DDR3 · C612 Server PCH)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXK9D3/Juxieshi-X99-K9-D3-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/juxieshi-x99-k9-d3/#checkin">Check-in</a></td>
     </tr>
   </tbody>
 </table>

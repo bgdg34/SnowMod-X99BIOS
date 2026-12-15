@@ -8,6 +8,30 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-15
 
+### 🆕 Batch Added 2 Dual-Socket C612 Motherboards (66 Boards Total)
+
+* **New boards (both built on `SnowMod v5.1`, `A134C001 v5.1` + `*MpAll` dual-socket sync, 3-site `PpmInitialize` patch, `A134S3Pei`, ported `X99-F8D V2.0` native `PciBus` ReBAR, `0x306F2` microcode cleanup with `FIT`/`MPDT` preserved, `Form 0x0081` & `$SPF` sync, WOL preserved, `SimSun 16px` 921-glyph 0-missing bilingual UI, and `_DEF` stock-defaults variants)**:
+  * **[HUANANZHI X99-F8D PLUS V1.2 Dual-Socket](Huananzhi-X99-F8D-PLUS-V1.2/README_EN.md)** (`$FID = X9F8P003`, `2022-12-10` DDR4, C612 `SPS 3.1.3.72`, dual Realtek GbE, `F8dp12MpAll`, stock S3 preserved);
+  * **[HUANANZHI X99-T8D V2.4 Dual-Socket](Huananzhi-X99-T8D-V2.4/README_EN.md)** (`$FID = X9T8D003`, `2022-07-12` DDR3, C612 `SPS 3.1.3.72`, expanded `Platform` `.rsrc` slack for `Form 0x0081`, S3 enabled on Sweet-Spot, `T8d24MpAll`).
+
+### 🆕 Batch Added 4 Single-Socket Motherboards with Ported Native ReBAR (64 Boards Total)
+
+* **New boards (all built on `SnowMod v5.1` with `capstone`-relocated native `PciBus` ReBAR ported from `X99-TF V3R`, `0x306F2` microcode cleanup & `MPDT`/`FIT` maintenance, 3-site `PpmInitialize` patch, `A134S3Pei`, `SimSun 16px` 0-missing-glyph bilingual UI, and `_DEF` stock-defaults variants)**:
+  * **[HSGM X99-S680](HSGM-X99-S680/README_EN.md)** (`$FID = FLX99011`, `2022-05-07` DDR3, ME `9.1.37.1002`, dirty NVAR cleanup, `Setup=0x72` native ReBAR + S3 resume);
+  * **[KOENAO ZX-X99D3T V1.01](Koenao-ZX-X99D3T-V1.01/README_EN.md)** (`$FID = X993T001`, `2020-07-02` DDR3, ME `9.1.37.1002`, dirty NVAR cleanup, `640×480 → 800×600` Mode 0 fix, `Form 0x0081` added, lacks stock S3);
+  * **[KOENAO ZX-X99D3 V1.2](Koenao-ZX-X99D3-V1.2/README_EN.md)** (`$FID = KLX99109`, `2020-12-23` DDR3, **8MB pure BIOS Region `-bios` flash ONLY**, dirty NVAR cleanup, `800×600` fix, expanded `Platform` `.rsrc` slack for `Form 0x0081`, lacks stock S3);
+  * **[HUANANZHI X99-TF V1.0](Huananzhi-X99-TF-V1.0/README_EN.md)** (`$FID = G3X99016`, `2021-10-01`, QQ-group `tfjix30.bin`, stripped `XFMod` & repaired broken 2021 `FIT[3]`/`FIT[4]`, `Form 0x0081` added, S3 resume).
+
+### 🆕 Batch Added 6 Native-ReBAR Single-Socket Motherboards (60 Boards Total)
+
+* **New boards (all built on `SnowMod v5.1` with stock native `PciBus` ReBAR, `0x306F2` microcode cleanup + `MPDT`/`FIT` preservation, 3-site `PpmInitialize` patch, zero-shift `FV_MAIN` `PAD` packing, `SimSun 16px` 0-missing-glyph bilingual UI, and `_DEF` stock-defaults variants)**:
+  * **[JGINYUE X99M-PLUS D3 V5.1](Jingyue-X99M-PLUS-D3-V5.1/README_EN.md)** (`$FID = X9MP2014`, `2024-01-17` DDR3, ME `9.1.30.1008`; shares `$FID` with DDR4 `D4-V5.X` — separate directory preserving D3 SMBIOS and cross-flash warning; lacks stock S3 modules);
+  * **[ANGXUN X99-DS4 V1.6](Angxun-X99-DS4-V1.6/README_EN.md)** (`$FID = X9DS4006`, `2025-11-17` DDR4, ME `9.1.30.1008` + `A134S3Pei`);
+  * **[ANGXUN X99-DS3 V4.0](Angxun-X99-DS3-V4.0/README_EN.md)** (`$FID = X9DS3009`, `2026-06-30` DDR3, ME `9.1.30.1008` + `A134S3Pei`);
+  * **[JGINYUE X99M-PLUS V1.0](Jingyue-X99M-PLUS-V1.0/README_EN.md)** (`$FID = X9MPS002`, `2023-11-27`, genuine C612 `SPS 3.1.3.72` + `A134S3Pei`);
+  * **[MACHINIST X99-K9-D3 V1.0](Juxieshi-X99-K9-D3/README_EN.md)** (`$FID = X9XK9007`, `2023-12-25` DDR3, genuine C612 `SPS 3.1.3.72` + `A134S3Pei`);
+  * **[HUANANZHI X99-4MT PLUS V1.0](Huananzhi-X99-4MT-PLUS-V1.0/README_EN.md)** (`$FID = X94TP001`, `2024-12-26` DDR3, genuine C612 `SPS 3.1.3.72` + `A134S3Pei`).
+
 ### ✅ Community Check-in: HUANANZHI `Huananzhi-X99-BD3` Promoted to `✅ Community-tested`
 
 * **HUANANZHI `Huananzhi-X99-BD3` promoted to `✅ Community-tested`** ([README](Huananzhi-X99-BD3/README_EN.md)): GitHub user [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) check-in (`2666v3` + DDR3 1600 16GB×4 + GTX 1080, Windows 10 Pro UEFI, Sweet-Spot Default): booted normally, all-core 3.5 GHz, IA -70 mV / CLR -20 mV / SA 0 mV; GPU-Z Resizable BAR not enabled (GTX 1080 does not support ReBAR).
