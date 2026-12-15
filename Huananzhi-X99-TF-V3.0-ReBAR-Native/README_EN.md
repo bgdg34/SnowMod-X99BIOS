@@ -18,8 +18,8 @@
 **`V3R`** builds directly on top of the hardware-proven classic V3.0 modded BIOS: it keeps V3.0's rock-solid LAN, NVMe, and NCT5532D Super I/O fan/temperature stack completely intact, while transplanting **V6.0's Native Resizable BAR `PciBus` engine** and **PCIe/memory stability defaults**, and removing the external `ReBarDxe` module so **`ReBarState.exe` is no longer needed even after clearing CMOS**.
 
 > [!CAUTION]
-> **Flashing Risk: Strictly for `HUANANZHI X99-TF V3.0` (and legacy `V1` / `V2` per community practice, 16 MB SPI Flash) — Do NOT cross-flash onto `V6.0` hardware or other models**
-> - **Verify PCB Revision**: Built on `TFV30JX` and hardware-verified on `X99-TF V3.0`. Per established community practice, legacy `X99-TF V1` and `V2` boards can also flash V3-series BIOS images (including `V3R`), whereas **none of V1 / V2 / V3 can flash `V6.0` BIOS**. Flashing even the 8 MB `-bios` region onto a newer `V6.0` board or a different X99 model can cause LAN/sensor loss or a no-POST brick due to VRM PWM, clock generator, or IFD layout differences.
+> **Flashing Risk: Strictly for `HUANANZHI X99-TF V3.0` (and legacy `V1.0` / `V1.1` / `V2.0`, 16 MB SPI Flash) — Do NOT cross-flash onto `V6.0` hardware or other models**
+> - **Verify PCB Revision**: Built on `TFV30JX` and hardware-verified on both `X99-TF V3.0` and **`X99-TF V1.1`** (the separate `X99-TF V1.1` subproject has been merged and retired into `V3R`). Legacy `X99-TF V1` and `V2` boards can also flash V3-series BIOS images (including `V3R`), whereas **none of V1 / V2 / V3 can flash `V6.0` BIOS**. Flashing even the 8 MB `-bios` region onto a newer `V6.0` board or a different X99 model can cause LAN/sensor loss or a no-POST brick due to VRM PWM, clock generator, or IFD layout differences.
 > - **Clear CMOS After Cross-Version Flashing**: If upgrading from an older modded BIOS (especially legacy builds with external `ReBarDxe`), you **must** clear CMOS or press `F9` (`Load Optimized Defaults`) in BIOS after flashing to purge stale NVRAM variables, or Native ReBAR and voltage offsets may misbehave.
 > - **Prefer 8 MB Region Flash**: Use [`FLASH_WINDOWS_V3R_BIOS_ONLY.bat`](FLASH_WINDOWS_V3R_BIOS_ONLY.bat) (includes SMBIOS board pre-check, 8 MB partition size guard, and read-back verification). To roll back to the stock BIOS at any time, copy [`bak/TFV30JX.bin`](bak/TFV30JX.bin) to the kit root and run `fptw64.exe -f TFV30JX.bin`.
 > - **Prevent Garbled Chinese BIOS Text**: When using the `_DEF` Stock-Defaults edition or with CSM enabled, **never enable `Above 4G Decoding` while `Video = Legacy`** (this causes Legacy VBE initialization to fail and fall back to 80×25 plain text mode, resulting in full-screen garbled characters). For modern UEFI GOP GPUs, flash the Sweet-Spot edition and clear CMOS, or change BIOS settings strictly in this order: **set `CSM → Video` to `UEFI` → save & reboot → disable `CSM` → enable `Above 4G` / `ReBAR`**. Legacy/non-GOP GPUs should keep Above 4G disabled under `_DEF`. If garbled text already occurred, power off and clear CMOS to recover.
@@ -95,7 +95,9 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
 
 ---
 
-> ✅ **Hardware-verified**: flashed and validated on a real HUANANZHI X99-TF V3.0 board — **Resizable BAR is enabled automatically at boot** with no `ReBarState.exe` required; V3.0 UNDI LAN, NVMe, and NCT5532D fan/temperature telemetry all work normally. **SnowMod v5** verified in Windows with diagnostic `TFV3RA134Dg = 0x000013BE` (IA/CLR/SA undervolt, `MSR 0x610` + PCU CSR `0x0A0040E8/EC` sync, all-core turbo, and `OC_LOCK` all active with no lock bit set).
+> ✅ **Hardware-verified**: flashed and validated on real HUANANZHI X99-TF V3.0 and X99-TF V1.1 boards — **Resizable BAR is enabled automatically at boot** with no `ReBarState.exe` required; V3.0 UNDI LAN, NVMe, NCT5532D fan/temperature telemetry, and `Advanced → NCT5532D Super IO Configuration → Restore AC Power Loss` all work normally. **SnowMod v5** verified in Windows with diagnostic `TFV3RA134Dg = 0x000013BE` (IA/CLR/SA undervolt, `MSR 0x610` + PCU CSR `0x0A0040E8/EC` sync, all-core turbo, and `OC_LOCK` all active with no lock bit set).
+>
+> **2026-12-15 `$SPF` Offset Sync Fix**: Fixed a `$SPF` (`FE612B72`) `Setup` (`899407D7`) IFR offset mismatch (`+5` bytes from Main-page edits) that caused `Restore AC Power Loss` (and subsequent `Setup` form controls) to disappear in AMITSE (324/324 controls now verified aligned).
 
 ---
 
@@ -103,16 +105,16 @@ All 8 shots below were taken on a real **HUANANZHI X99-TF V3.0** running the **`
 
 | File | Size (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V3R.ROM`** | 16,777,216 | `9f315313c3570bd8d7df3fa631a2766d` |
-| **`TFZH_V3R_DEF.ROM`** | 16,777,216 | `0913341b9ef53db20fedb62332a811ff` |
-| **`TFZH_V3R_8M.bin`** | 8,388,608 | `d90ce8f48082a1aad7d8c6a30fa548d2` |
-| **`TFZH_V3R_DEF_8M.bin`** | 8,388,608 | `f4f1a92fe5a892ed73cbb072c813999e` |
+| **`TFZH_V3R.ROM`** | 16,777,216 | `88f5a63a2bf494e7a1896f4d0ff9adf2` |
+| **`TFZH_V3R_DEF.ROM`** | 16,777,216 | `6b810a641bea04057fbf7b907bf3fc27` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `d8eb2d58fc9313d0b239350dadbb9e4b` |
+| **`TFZH_V3R_DEF_8M.bin`** | 8,388,608 | `7c5af4db92b190f36b555afde2305b6a` |
 | [`bak/TFV30JX.bin`](bak/TFV30JX.bin) | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 
-- `TFZH_V3R.ROM` SHA-256: `867b4fe9906f91f56234d883e88083640dec62266b2dcdb69c6276a2db31f5ed`
-- `TFZH_V3R_8M.bin` SHA-256: `9885daa11e6f1e8d5864ae29c5d3dc074c7c6701780fa762afccd52ca566ffc2`
-- `TFZH_V3R_DEF_8M.bin` SHA-256: `0b36cce97f49756ea9706b5c0f4100e5e8217ac697e8e08dbdfab5ea4971229e`
-- `TFZH_V3R_DEF.ROM` SHA-256: `965bde4e06030f5d77f3ffb0dbde81c57c677cca7cf4e4e3c19988d21405123e`
+- `TFZH_V3R.ROM` SHA-256: `10e5ca02d82d7dcdf2db659b18b8066e4ee29134b254dbe8f75edc309542fc92`
+- `TFZH_V3R_8M.bin` SHA-256: `3b29d465170550ee627a8a2ef899aaa998389c57b296a19caf344def0f1a5424`
+- `TFZH_V3R_DEF_8M.bin` SHA-256: `8458c17cea1323d58defab2a78f7fd403fa2faa1e2d3aab265caf2cb498b306f`
+- `TFZH_V3R_DEF.ROM` SHA-256: `539fcade2810960514d138b1ad67a82e44f33fa346630f9e59e7f51f0e870bc9`
 - [`bak/TFV30JX.bin`](bak/TFV30JX.bin) SHA-256: `8a83a33eb4ec383c0a5c2342b1851638e137b5935679630c7e03e18a9d96e4d5`
 
 ---

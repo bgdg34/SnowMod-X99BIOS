@@ -109,7 +109,6 @@ jobs:
           package_and_upload "X99-TITANIUM-D4-V1.21" "Jingyue-X99-TITANIUM-D4-V1.21" "X99-TITANIUM-D4-V1.21-flash-kit.zip"
           package_and_upload "HSGM-X99-YF3" "HSGM-X99-YF3" "HSGM-X99-YF3-flash-kit.zip"
           package_and_upload "Yingjie-ZX-X99D3M-V2.1" "Yingjie-ZX-X99D3M-V2.1" "Yingjie-ZX-X99D3M-V2.1-flash-kit.zip"
-          package_and_upload "X99-TF-V1.1" "Huananzhi-X99-TF-V1.1" "Huananzhi-X99-TF-V1.1-flash-kit.zip"
           package_and_upload "X99-8M-T-V1.3" "Huananzhi-X99-8M-T-V1.3" "Huananzhi-X99-8M-T-V1.3-flash-kit.zip"
           package_and_upload "Koenao-ZX-X99D3-V1.5" "Koenao-ZX-X99D3-V1.5" "Koenao-ZX-X99D3-V1.5-flash-kit.zip"
           package_and_upload "Aigo-X99L-D3" "Aigo-X99L-D3" "Aigo-X99L-D3-flash-kit.zip"

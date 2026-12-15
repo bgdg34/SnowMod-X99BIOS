@@ -53,10 +53,6 @@ SHARED_FID_GROUPS: dict[str, list[str]] = {
         "HSGM-X99-PF7",
         "HSGM-X99-YF3",
     ],
-    "GHX99014": [
-        "Huananzhi-X99-TF-V1.1",
-        "Koenao-X99-EV3-V1.23",
-    ],
 }
 
 # Curated safety cross-check rules per board (merged into common/boards.json)
@@ -68,7 +64,7 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_product_regex": r"X99-F8|X99-T8",
         "danger_version_regex": r"V6\.?0|TF-?V60|HN368001",
         "danger_bios_date": "2026-04-17",
-        "pcb_check_note": "请务必肉眼核对主板 PCB 丝印为 X99-TF V1.0 / V2.0 / V3.0！严禁刷入 X99-TF V6.0，也勿刷入共 $FID(G3X99916) 的 X99-F8 / X99-T8！",
+        "pcb_check_note": "请务必肉眼核对主板 PCB 丝印为 X99-TF V1.0 / V1.1 / V2.0 / V3.0！严禁刷入 X99-TF V6.0，也勿刷入共 $FID(G3X99916) 的 X99-F8 / X99-T8！",
     },
     "Huananzhi-X99-TF-V6.0": {
         "expected_memory": "ANY",
@@ -168,15 +164,6 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_version_regex": r"X99D3201|JX9D3205",
         "danger_bios_date": "",
         "pcb_check_note": "请核对主板 PCB 丝印为 鹰捷 ZX-X99D3M V2.1（$FID=9D3MR202，2026-01-29，8系拆机桥 ME 9.1.37.1002，DDR3 四通道，16MB SPI Flash）；严禁与科脑 ZX-X99D3 V2.0 (X99D3201 / JX9D3205) 或其他 X99D3 批次混刷！",
-    },
-    "Huananzhi-X99-TF-V1.1": {
-        "expected_memory": "ANY",
-        "expected_sockets": 1,
-        "expected_product_regex": r"X99-TF|X99",
-        "danger_product_regex": r"X99-F8|X99-T8|EV3",
-        "danger_version_regex": r"G3X99916|HN368001|V3\.?0|V6\.?0|TF-?V3R|TF-?V60|A9EV3",
-        "danger_bios_date": "2026-04-17",
-        "pcb_check_note": "请确认主板为华南金牌 X99-TF V1.1 早期批次（2020-05-25，ME 9.1.37.1002，PCHSTRP0=0x0020D403，$FID=GHX99014）；严禁与 X99-TF V3.0 (G3X99916)、X99-TF V6.0 (HN368001) 或共 $FID 的科脑 EV3 V1.23 混刷！",
     },
     "Huananzhi-X99-8M-T-V1.3": {
         "expected_memory": "DDR3",

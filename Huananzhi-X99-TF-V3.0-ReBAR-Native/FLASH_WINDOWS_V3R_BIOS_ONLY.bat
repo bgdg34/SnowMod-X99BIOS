@@ -87,7 +87,7 @@ $BoardPrecheck = @{
     DangerProductRegex   = 'X99-F8|X99-T8'
     DangerVersionRegex   = 'V6\.?0|TF-?V60|HN368001'
     DangerBiosDate       = '2026-04-17'
-    PcbCheckNote         = '请务必肉眼核对主板 PCB 丝印为 X99-TF V1.0 / V2.0 / V3.0！严禁刷入 X99-TF V6.0，也勿刷入共 $FID(G3X99916) 的 X99-F8 / X99-T8！'
+    PcbCheckNote         = '请务必肉眼核对主板 PCB 丝印为 X99-TF V1.0 / V1.1 / V2.0 / V3.0！严禁刷入 X99-TF V6.0，也勿刷入共 $FID(G3X99916) 的 X99-F8 / X99-T8！'
 }
 
 Write-Host '[只读环境体检与智能推荐 / Read-Only Environment Pre-Check]' -ForegroundColor Cyan

@@ -76,7 +76,7 @@ Write-Host $Sep -ForegroundColor Cyan
 $BoardPrecheck = @{
     Board                = 'Koenao-X99-EV3-V1.23'
     Fid                  = 'GHX99014'
-    SharedFidSiblings    = @('Huananzhi-X99-TF-V1.1')
+    SharedFidSiblings    = @()
     ExpectedMemory       = 'ANY'
     ExpectedSockets      = 1
     ExpectedProductRegex = ''
@@ -185,7 +185,7 @@ if ($IsLegacyOrMbr) {
     Write-Host '      => 强烈建议优先选择 [2] _DEF 原版默认版（保持 CSM 开启），或先用 mbr2gpt 转换 GPT 并启用 UEFI 后再切甜点版。' -ForegroundColor Green
     Write-Host ''
 } elseif ($IsUefiGpt) {
-    Write-Host '  [OK] 当前为 UEFI + GPT 引导，满足甜点版纯 UEFI 与 ReBarDxe 前置条件；若显卡支持 UEFI GOP，推荐选 [1] 甜点版。' -ForegroundColor Green
+    Write-Host '  [OK] 当前为 UEFI + GPT 引导，满足甜点版纯 UEFI 与原生 ReBAR 前置条件；若显卡支持 UEFI GOP，推荐选 [1] 甜点版。' -ForegroundColor Green
     Write-Host ''
 } else {
     Write-Host '  [i] 未能确认引导模式/分区表：若不确定显卡是否支持 UEFI GOP 或系统盘是否为 GPT，建议先选 [2] _DEF 保底亮机。' -ForegroundColor Yellow

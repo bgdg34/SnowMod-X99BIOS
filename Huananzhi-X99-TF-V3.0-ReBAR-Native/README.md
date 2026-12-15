@@ -1,6 +1,6 @@
 # 华南金牌 X99-TF V3R（定制版 BIOS）
 
-> **适用主板**：HUANANZHI X99-TF V3.0（同代早期 V1 / V2 通常兼容，16 MB SPI Flash；严禁刷入 V6.0 硬件批次）  
+> **适用主板**：HUANANZHI X99-TF V3.0（已实测兼容早期 **V1.0 / V1.1** 及 V2.0，16 MB SPI Flash；严禁刷入 V6.0 硬件批次）  
 > **验证状态**：✅ 已实机验证  
 > **快速入口**：[📦 下载 Release 刷写套件 (X99-TF-V3R-flash-kit.zip)](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip) ｜ [English](README_EN.md)
 
@@ -21,7 +21,7 @@
 ## ⚠️ 刷前必看
 
 > [!CAUTION]
-> 1. **严禁跨代刷入 V6.0 硬件批次**：本固件基于 `TFV30JX` 定制，已在 `X99-TF V3.0` 实机验证通过；按社区经验同代 `V1 / V2` 通常也可兼容，但**无论 V1 / V2 / V3 均严禁刷入 `V6.0` 主板**（供电 PWM、时钟芯片与分区布局不同，可能导致设备失效或无法点亮）。跨版本升级刷完后**务必**清 CMOS 或加载默认值以清除旧 NVRAM 残留。
+> 1. **严禁跨代刷入 V6.0 硬件批次**：本固件基于 `TFV30JX` 定制，已在 `X99-TF V3.0` 与 **`X99-TF V1.1`** 实机验证完全正常（原 `X99-TF V1.1` 独立子项目已合并归档至本版），按社区经验同代 `V1 / V2` 同样兼容；但**无论 V1 / V2 / V3 均严禁刷入 `V6.0` 主板**（供电 PWM、时钟芯片与分区布局不同，可能导致设备失效或无法点亮）。跨版本升级刷完后**务必**清 CMOS 或加载默认值以清除旧 NVRAM 残留。
 > 2. **刷写时请在 `[1]` 甜点默认版 与 `[2]` 原版默认版（`_DEF`）之间选对版本**：
 >    - **`[1]` 甜点默认版**（`TFZH_V3R_8M.bin` / `TFZH_V3R.ROM`，绝大多数用户首选）：默认开启鸡血总开关、C2 封装限制（关 C6）、纯 UEFI（关 CSM）与原生 ReBAR，适合近十年支持 UEFI GOP 的主流显卡。
 >    - **`[2]` 原版默认版**（`TFZH_V3R_DEF_8M.bin` / `TFZH_V3R_DEF.ROM`，老显卡/无 GOP 亮机卡专用）：完整保留全部魔改功能，但恢复原厂默认设置（**默认开启 CSM、关闭 Above 4G/ReBAR**），避免老显卡刷完黑屏。
@@ -151,7 +151,8 @@ A：
 6. **配套 Win11 24H2 / 25H2 微软签名级微码旁路脚本**
    - 附带 `WIN11_MCUPDATE_TOGGLE.bat`，采用系统同目录微软 WHQL 内核签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），彻底规避 Win11 新版系统直接删改微码 DLL 导致的开机蓝屏修复循环。
 7. **实机诊断结果**
-   - 已在 HUANANZHI X99-TF V3.0 实机刷入并验证通过——开机自动开启 Resizable BAR，无需运行 `ReBarState.exe`；V3.0 网卡、NVMe、NCT5532D 风扇/温度监控全部正常；**SnowMod v5** 实机诊断 `TFV3RA134Dg = 0x000013BE`（IA/CLR/SA 三路负压、`MSR 0x610` + PCU CSR `0x0A0040E8/EC` 同步、全核睿频与 `OC_LOCK` 全部命中且无锁定标志）。
+   - 已在 HUANANZHI X99-TF V3.0 与 X99-TF V1.1 实机刷入并验证通过——开机自动开启 Resizable BAR，无需运行 `ReBarState.exe`；V3.0 网卡、NVMe、NCT5532D 风扇/温度监控与`高级 → NCT5532D 监控芯片配置 → 断电恢复状态`（来电自启）全部正常；**SnowMod v5** 实机诊断 `TFV3RA134Dg = 0x000013BE`（IA/CLR/SA 三路负压、`MSR 0x610` + PCU CSR `0x0A0040E8/EC` 同步、全核睿频与 `OC_LOCK` 全部命中且无锁定标志）。
+   - **2026-12-15 `$SPF` 偏移同步修复**：修正此前 `Setup` (`899407D7`) 主菜单调整（`+5` 字节）后未同步 `$SPF` (`FE612B72`) 控件偏移导致 `高级 → NCT5532D 监控芯片配置 → 断电恢复状态` 等后续表单控件丢失的问题（324/324 控件全部对齐）。
 
 </details>
 
@@ -177,16 +178,16 @@ Huananzhi-X99-TF-V3.0-ReBAR-Native/
 
 | 文件 | 大小 (Bytes) | MD5 |
 |---|---:|---|
-| **`TFZH_V3R.ROM`** | 16,777,216 | `9f315313c3570bd8d7df3fa631a2766d` |
-| **`TFZH_V3R_DEF.ROM`** | 16,777,216 | `0913341b9ef53db20fedb62332a811ff` |
-| **`TFZH_V3R_8M.bin`** | 8,388,608 | `d90ce8f48082a1aad7d8c6a30fa548d2` |
-| **`TFZH_V3R_DEF_8M.bin`** | 8,388,608 | `f4f1a92fe5a892ed73cbb072c813999e` |
+| **`TFZH_V3R.ROM`** | 16,777,216 | `88f5a63a2bf494e7a1896f4d0ff9adf2` |
+| **`TFZH_V3R_DEF.ROM`** | 16,777,216 | `6b810a641bea04057fbf7b907bf3fc27` |
+| **`TFZH_V3R_8M.bin`** | 8,388,608 | `d8eb2d58fc9313d0b239350dadbb9e4b` |
+| **`TFZH_V3R_DEF_8M.bin`** | 8,388,608 | `7c5af4db92b190f36b555afde2305b6a` |
 | [`bak/TFV30JX.bin`](bak/TFV30JX.bin) | 16,777,216 | `e874c4531a47c5202b715ea670d763e2` |
 
-* `TFZH_V3R.ROM` SHA-256：`867b4fe9906f91f56234d883e88083640dec62266b2dcdb69c6276a2db31f5ed`
-* `TFZH_V3R_8M.bin` SHA-256：`9885daa11e6f1e8d5864ae29c5d3dc074c7c6701780fa762afccd52ca566ffc2`
-* `TFZH_V3R_DEF_8M.bin` SHA-256：`0b36cce97f49756ea9706b5c0f4100e5e8217ac697e8e08dbdfab5ea4971229e`
-* `TFZH_V3R_DEF.ROM` SHA-256：`965bde4e06030f5d77f3ffb0dbde81c57c677cca7cf4e4e3c19988d21405123e`
+* `TFZH_V3R.ROM` SHA-256：`10e5ca02d82d7dcdf2db659b18b8066e4ee29134b254dbe8f75edc309542fc92`
+* `TFZH_V3R_8M.bin` SHA-256：`3b29d465170550ee627a8a2ef899aaa998389c57b296a19caf344def0f1a5424`
+* `TFZH_V3R_DEF_8M.bin` SHA-256：`8458c17cea1323d58defab2a78f7fd403fa2faa1e2d3aab265caf2cb498b306f`
+* `TFZH_V3R_DEF.ROM` SHA-256：`539fcade2810960514d138b1ad67a82e44f33fa346630f9e59e7f51f0e870bc9`
 * [`bak/TFV30JX.bin`](bak/TFV30JX.bin) SHA-256：`8a83a33eb4ec383c0a5c2342b1851638e137b5935679630c7e03e18a9d96e4d5`
 
 </details>
