@@ -1,0 +1,55 @@
+name: Notify Owner of New Discussion
+
+on:
+  discussion:
+    types: [created]
+  discussion_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  notify-owner:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mention owner in the discussion
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const payload = context.payload;
+            const discussion = payload.discussion;
+            if (!discussion) {
+              core.info('No discussion payload; skip.');
+              return;
+            }
+            const isComment = context.eventName === 'discussion_comment';
+            const actor = (isComment ? payload.comment?.user?.login : discussion.user?.login) || 'unknown';
+            if (actor === 'snow930' || actor === 'github-actions[bot]') {
+              core.info(`Skip self/bot activity from ${actor}.`);
+              return;
+            }
+            const sourceText = isComment ? (payload.comment?.body || '') : (discussion.body || '');
+            if (sourceText.includes('@snow930')) {
+              core.info('Owner already mentioned in the post body; skip extra comment.');
+              return;
+            }
+            const quote = sourceText
+              .replace(/\s+/g, ' ')
+              .trim()
+              .slice(0, 200);
+            const link = isComment ? payload.comment?.html_url : discussion.html_url;
+            const text = [
+              `🔔 @snow930 有新的${isComment ? '评论' : '帖子'}：**${discussion.title}**`,
+              '',
+              `- 作者：@${actor}`,
+              `- 分类：${discussion.category?.name || '未分类'}`,
+              `- 链接：${link}`,
+              quote ? `- 摘要：${quote}` : '',
+            ].filter(Boolean).join('\n');
+            const result = await github.graphql(
+              'mutation($discussionId: ID!, $body: String!) { addDiscussionComment(input: {discussionId: $discussionId, body: $body}) { comment { url } } }',
+              { discussionId: discussion.node_id, body: text }
+            );
+            core.info(`Notified: ${result?.addDiscussionComment?.comment?.url || 'ok'}`);

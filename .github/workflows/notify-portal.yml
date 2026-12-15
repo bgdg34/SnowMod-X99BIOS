@@ -3,6 +3,10 @@ name: Notify Portal Rebuild
 on:
   release:
     types: [published, edited, deleted]
+  discussion:
+    types: [created, edited, deleted]
+  discussion_comment:
+    types: [created, edited, deleted]
   push:
     branches: ["main"]
     paths:
