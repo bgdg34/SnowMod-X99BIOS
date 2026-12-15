@@ -8,6 +8,14 @@
 
 ## 2026-12-15
 
+### 🐛 科脑 `Koenao-X99-EV3-V1.23` `v5.3` 隐藏电源管理菜单全解锁 & 甜点默认 `电源技术 = 自定义`（Issue #2 后续）
+
+* **科脑 `Koenao-X99-EV3-V1.23`**（[说明](Koenao-X99-EV3-V1.23/README.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)）：
+  * **`Platform` IFR 9 处原位解锁（零 IFR 长度变化，`$SPF` 指针保持有效）**：解锁 `XE 倍频限制` 全部 1–24 核倍频限制、`CPU - 高级电源管理调优` 6 个子菜单（含 `配置 PowerCTL_MSR` 与 `配置 PP0_CURT_CFG_CTRL_MSR`，MSR `0x601` 电流限制输入 `2048` 即不限制 ICC）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU C 状态` 开关与 `增强停机状态 (C1E)`、`CPU 温控管理`、`CPU 电源管理调优`、`Filter Pll` / `Adjust Pll` / `Change PllTrim` / `TJ-Max offset` / `SfrTrim`、`Uncore (SA 电压)` 与 `SVID/FIVR`；
+  * **甜点版四重默认存储同步 `电源技术 = 自定义 (2)`**：`IntelSetup[0x135A]` 在 `Platform` IFR（`OneOfOption Value=2 Default`）、`FV[0]/FV[1] StdDefaults` 及活跃 `FV[1] IntelSetup` 尾节点、`9221315B` 与 `AMITSE $SPF`（`DefaultId=0`）四处同步为 `2`（`MfgDefault` 保持 `1`）；`EV3V123ZH_DEF` 保持原厂默认 `1`（节能）；
+  * **版本递增至 `SnowMod-EV3-V123-v5.3`**（`12/15/2026`）：重算 `Platform` / `SnowModBrandDxe` PE CheckSum，重封 `Platform`、`9221315B` 与 `$SPF` LZMA 节（精确解压长度 + `Attributes & 0x01`，保留 `Platform` 外层 `0x13 DXE_DEPEX` 与 `$SPF` 内层 `0x18 + 0x15` 封装）；`$SPF` 扩容采用 `FV[2]` 零挪动原地 `PAD (0xF0)` + 尾部追加，未移动任何原厂 FFS 模块；同步更新 4 个镜像哈希与中英文文档；
+  * **旧版 `v5.2` 用户建议重刷并清 CMOS**（`EV3V123ZH_DEF*` 同步获得菜单解锁与 `v5.3` 品牌版本）。
+
 ### 🆕 新增主板适配：华南金牌 `Huananzhi-X99-AD4-V2.3`（`$FID = X9AD4010`）
 
 * **华南金牌 `Huananzhi-X99-AD4-V2.3`**（[说明](Huananzhi-X99-AD4-V2.3/README.md)）：

@@ -8,6 +8,14 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ## 2026-12-15
 
+### 🐛 KOENAO `Koenao-X99-EV3-V1.23` `v5.3` Full Hidden Power-Management Menu Unlock & Sweet-Spot Default `Power Technology = Custom` (Issue #2 Follow-up)
+
+* **KOENAO `Koenao-X99-EV3-V1.23`** ([README](Koenao-X99-EV3-V1.23/README_EN.md) · [Issue #2](https://github.com/snow930/SnowMod-X99BIOS/issues/2)):
+  * **9 In-Place `Platform` IFR Unlocks (Zero IFR Length Change, `$SPF` Pointers Remain Valid)**: Unlocked all 1–24 core `XE Ratio Limit` ratios, 6 `CPU - Advanced Power Management Tuning` submenus (including `Program PowerCTL_MSR` and `Program PP0_CURT_CFG_CTRL_MSR`; entering `2048` as the MSR `0x601` current limit removes the ICC limit), `CPU C State Control` / `CPU T State Control`, `CPU C State` switch & `Enhanced Halt State (C1E)`, `CPU Thermal Management`, `CPU PM Tuning`, `Filter Pll` / `Adjust Pll` / `Change PllTrim` / `TJ-Max offset` / `SfrTrim`, `Uncore (SA Voltage)`, and `SVID/FIVR`;
+  * **Sweet-Spot 4-Store Default Sync for `Power Technology = Custom (2)`**: Updated `IntelSetup[0x135A]` to `2` across `Platform` IFR (`OneOfOption Value=2 Default`), `FV[0]/FV[1] StdDefaults` plus the active `FV[1] IntelSetup` tail node, `9221315B`, and `AMITSE $SPF` (`DefaultId=0`, keeping `MfgDefault=1`); `EV3V123ZH_DEF` keeps the stock default `1` (`Energy Efficient`);
+  * **Bumped to `SnowMod-EV3-V123-v5.3`** (`12/15/2026`): Recomputed `Platform` / `SnowModBrandDxe` PE CheckSum and repacked `Platform`, `9221315B`, and `$SPF` LZMA sections (explicit uncompressed size + `Attributes & 0x01`, preserving `Platform` outer `0x13 DXE_DEPEX` and `$SPF` inner `0x18 + 0x15` wrappers); the grown `$SPF` uses `FV[2]` zero-shift in-place `PAD (0xF0)` + tail append with zero untouched stock FFS moved; synced all 4 image hashes and bilingual docs;
+  * **Existing `v5.2` users should re-flash and clear CMOS** (`EV3V123ZH_DEF*` also receives the menu unlocks and `v5.3` brand version).
+
 ### 🆕 New Board Support: HUANANZHI `Huananzhi-X99-AD4-V2.3` (`$FID = X9AD4010`)
 
 * **HUANANZHI `Huananzhi-X99-AD4-V2.3`** ([README](Huananzhi-X99-AD4-V2.3/README_EN.md)):

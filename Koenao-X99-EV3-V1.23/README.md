@@ -4,17 +4,18 @@
 > **验证状态**：⚠️ 暂未实机测试（已完成完整固件结构、校验和、字库、`$SPF`/NVAR 四重默认值与指令级重定位静态校验，尚待实机上电反馈）
 > **快速入口**：[📦 下载整合刷写包（Release Zip）](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-EV3-V1.23/X99-EV3-V1.23-flash-kit.zip) · [📄 实机底包备份（X99-TF / GHX99014）](bak/ZX-99EV3_V1.23.bin)
 
-本定制版 BIOS 基于 `ZX-99EV3 V1.23` 实机备份底包 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 深度定制（**经校验该实机底包实际为早期华南金牌 `HUANANZHI X99-TF` 通刷固件：`$FID: GHX99014`、编译日期 `2019-10-28`、Intel ME `9.1.37.1002`、SMBIOS Type 2 `HUANANZHI / X99-TF`，并非科脑官方原厂 `ZX-99EV3` 底包**），提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5 + `PpmInitialize` 三点防覆写补丁）、`ReBarDxe` 可调 Resizable BAR 以及隐藏超频菜单全解锁**，同时完整保留底包 IFD/ME、原厂 `PciBus`、温控与网卡/声卡驱动（`v5.2` 已修复移植 `PciBus` 卡 POST `02` 及 `IntelRCSetup` 选项卡缺失问题）。
+本定制版 BIOS 基于 `ZX-99EV3 V1.23` 实机备份底包 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 深度定制（**经校验该实机底包实际为早期华南金牌 `HUANANZHI X99-TF` 通刷固件：`$FID: GHX99014`、编译日期 `2019-10-28`、Intel ME `9.1.37.1002`、SMBIOS Type 2 `HUANANZHI / X99-TF`，并非科脑官方原厂 `ZX-99EV3` 底包**），提供**中英对照与批注菜单、E5 v3 动态全核睿频与核/环/SA 三路独立降压（`A134C001` v5 + `PpmInitialize` 三点防覆写补丁）、`ReBarDxe` 可调 Resizable BAR 以及隐藏超频菜单全解锁**，同时完整保留底包 IFD/ME、原厂 `PciBus`、温控与网卡/声卡驱动（`v5.2` 已修复移植 `PciBus` 卡 POST `02` 及 `IntelRCSetup` 选项卡缺失问题；`v5.3` 进一步解锁 `XE 倍频限制` 2–24 核、`CPU - 高级电源管理调优`（含 `PP0_CURT_CFG_CTRL_MSR`）、`CPU C/T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移`，并将甜点版默认 `电源技术` 设为 `自定义`）。
 
 ---
 
 ## ✨ 刷完能带来什么？
 
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（`901` 个字形），零缺失字形。
-- **E5 v3 动态全核鸡血 + 核/环/SA 三路独立降压 + `PpmInitialize` 防覆写**：注入 `A134C001` v5 DXE 驱动并应用 `PpmInitialize` 三点防覆写补丁，自动解锁全核最高睿频并同步 IFR PL1/PL2 与 PCU CSR 功耗墙（默认 `PL1=220W / PL2=250W`），可在 BIOS 中直接设置 Core / Ring / SA 降压（`5–110 mV`）与倍频。
-- **支持 `ReBarDxe` Resizable BAR（搭配 `ReBarState.exe`）**：为兼容早期 `ZX-99EV3 V1.23`（`GHX99014`）硬件基座、避免跨代移植 `PciBus` 触发卡 POST `02`，`v5.2` 保留原厂 `PciBus` 并注入 `ReBarDxe` 驱动（默认关闭 CSM 并启用 `Above 4G Decoding`），进系统后以管理员运行目录内 `ReBarState.exe` 输入 `32` 回车重启即可启用 Resizable BAR。
-- **隐藏超频与内存调节菜单全解锁**：解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（XE 倍频限制）隐藏子菜单（原厂已在 `Memory Configuration` 内开放 `Memory Timings & Voltage Override` 时序电压菜单）。
+- **E5 v3 动态全核鸡血 + 核/环/SA 三路独立降压 + `PpmInitialize` 防覆写**：注入 `A134C001` v5 DXE 驱动并应用 `PpmInitialize` 三点防覆写补丁，自动解锁全核最高睿频并同步 IFR PL1/PL2 与 PCU CSR 功耗墙（默认 `Auto` 出厂熔丝 TDP，支持在 `SOCKET RAPL` 中手动调整 PL1/PL2 与时间窗口），可在 BIOS 中直接设置 Core / Ring / SA 降压（`5–110 mV`）与倍频。
+- **支持 `ReBarDxe` Resizable BAR（搭配 `ReBarState.exe`）**：为兼容早期 `ZX-99EV3 V1.23`（`GHX99014`）硬件基座、避免跨代移植 `PciBus` 触发卡 POST `02`，`v5.3` 延续 `v5.2` 兼容方案，保留原厂 `PciBus` 并注入 `ReBarDxe` 驱动（默认关闭 CSM 并启用 `Above 4G Decoding`），进系统后以管理员运行目录内 `ReBarState.exe` 输入 `32` 回车重启即可启用 Resizable BAR。
+- **隐藏超频、电源管理与内存调节菜单全解锁**：解锁 `OverClocking Feature`（超频设置）、`Page Policy`（页面策略）、`Memory Training`（内存训练）与 `XE Ratio Limit`（`XE 倍频限制`，`v5.3` 解锁全部 `1–24 核`倍频限制）；`v5.3` 同步解锁 `CPU - 高级电源管理调优`（含 `配置 PP0_CURT_CFG_CTRL_MSR`，MSR `0x601` 电流限制输入 `2048` 即不限制 ICC）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU 温控管理`、`Uncore (SA 电压)`、`SVID/FIVR` 与 `TJ-Max 偏移` 等隐藏菜单（原厂已在 `Memory Configuration` 内开放 `Memory Timings & Voltage Override` 时序电压菜单）。
 - **精准微码清理 & 稳定性调优**：移除 `0x000306F2 rev 0x3D` 微码同时完整保留 `MPDT` 与 E5 v4 `0x000406F1 rev 0x0B00002E`，预设 C2 封装限制、禁用 C6 / PCH DMI ASPM / PCIe Root Port 1~8 L1 Substates / MemTest，兼顾鸡血降压高负载稳定性。
+- **开箱甜点默认（`v5.3`）**：甜点版默认 `电源技术 = 自定义`（`IntelSetup[0x135A] = 2`），在 `Platform` IFR、`FV[0]/FV[1] StdDefaults`（含活跃 `IntelSetup` 尾节点）、`9221315B` 与 `AMITSE $SPF` 四重默认存储同步；`_DEF` 原版默认版保持原厂 `电源技术 = 节能`（`1`）。
 
 ---
 
@@ -68,7 +69,7 @@
   - 可先清 CMOS 或借支持 UEFI 的显卡进 BIOS 开启 `CSM 兼容支持`；或者重刷时直接选择 **`[2]` 原版默认版（`EV3V123ZH_DEF_8M.bin` / `EV3V123ZH_DEF.ROM`）**。
 - **Q：为什么 BIOS 里“大于 4G 地址解码”下面没有单独的 `Re-Size BAR` 选项？GPU-Z 显示 `Disabled` 怎么办？**
   - **这是正常现象，并非漏加 ReBAR**：`ZX-99EV3 V1.23` 原厂菜单与 `$SPF` 中未预留独立的 `Re-Size BAR Support` 控件，因此在 `高级 → PCI 子系统设置` 中 **`大于 4G 地址解码` 下方直接就是 `SR-IOV 支持`**。
-  - 为确保早期 `V1.23` 主板不卡 `02`，`v5.2` 保留了原厂 `PciBus` 并注入 **`ReBarDxe` 驱动**。只要确认 **`大于 4G 地址解码` = `启用`** 且 **`CSM 兼容支持` = `禁用`**，进 Windows 后右键以管理员身份运行套件目录内的 **`ReBarState.exe`** 输入 **`32`** 回车并重启，GPU-Z 即可显示 `Resizable BAR: Enabled`。若曾清过 CMOS 或需关闭 ReBAR，重新运行 `ReBarState.exe`（输入 `0` 可关闭）即可。
+  - 为确保早期 `V1.23` 主板不卡 `02`，`v5.3` 延续 `v5.2` 兼容方案，保留了原厂 `PciBus` 并注入 **`ReBarDxe` 驱动**。只要确认 **`大于 4G 地址解码` = `启用`** 且 **`CSM 兼容支持` = `禁用`**，进 Windows 后右键以管理员身份运行套件目录内的 **`ReBarState.exe`** 输入 **`32`** 回车并重启，GPU-Z 即可显示 `Resizable BAR: Enabled`。若曾清过 CMOS 或需关闭 ReBAR，重新运行 `ReBarState.exe`（输入 `0` 可关闭）即可。
 - **Q：怎么回退到刷机前或本次实机备份底包？**
   - **回退到刷机前备份**：以管理员身份在当前目录执行 `fptw64.exe -f BACKUP_BIOS_PRE_EV3_V123.BIN -bios` 即可还原 8 MB BIOS 区（若此前使用 `FULL` 脚本则备份为 `BACKUP_PRE_EV3_V123.BIN`）。
   - **回退到本次实机备份底包（`X99-TF / GHX99014`）**：将 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 复制到同级目录并执行 `fptw64.exe -f ZX-99EV3_V1.23.bin`（或配合 CH341A / XGecu 等编程器写入）。
@@ -83,7 +84,7 @@
 
 1. **原厂硬件基座完整保留 & 品牌印记**
    - 经静态解析确认，实机备份底包 `ZX-99EV3_V1.23.bin` 实际源自早期 **`HUANANZHI X99-TF` 通刷固件**（`$FID: GHX99014`，Build `2019-10-28`，Intel ME `9.1.37.1002`，SMBIOS `HUANANZHI / X99-TF`），并非科脑官方原厂 `ZX-99EV3` 底包。本固件完整保留底包 `0x000000..0x7FFFFF`（IFD + Intel ME）、`FV_NVRAM` 边界结构、板载 SMBIOS/DMI (`DAF4BF89 @ 0xA724B0`)、开机 Logo (`7BB28B99`) 及温控/网卡/声卡/USB/NVMe 驱动。
-   - 在 `AMITSE.efi` (`B1DA0ADF`) 原位修补硬编码顶/底栏、对齐 `DataDirectory[2].Size` 并重算 PE CheckSum（`0x00063357`），同时注入 `SnowModBrandDxe`（`5A90D301`，版本 `SnowMod-EV3-V123-v5.2`）在 `ReadyToBoot` 同步 SMBIOS Type 0/1/2 Str 3/11（完整保留底包 Type 2 厂商 `HUANANZHI` 与型号 `X99-TF`）。
+   - 在 `AMITSE.efi` (`B1DA0ADF`) 原位修补硬编码顶/底栏、对齐 `DataDirectory[2].Size` 并重算 PE CheckSum（`0x00063357`），同时注入 `SnowModBrandDxe`（`5A90D301`，版本 `SnowMod-EV3-V123-v5.3`）在 `ReadyToBoot` 同步 SMBIOS Type 0/1/2 Str 3/11（完整保留底包 Type 2 厂商 `HUANANZHI` 与型号 `X99-TF`）。
 2. **中英对照与批注菜单 + SimSun 16px 点阵字库**
    - 完整汉化 `AMITSE` (`B1DA0ADF`, 135 条)、`Setup` (`899407D7`, 左栏 538 条 / 帮助 117 条) 与 `Platform` (`ABBCE13D`, 左栏 4,308 条 / 帮助 858 条)，保留 `[Original English Name]` 英文原名对照与 `[本固件]` 实效说明。
    - 在 `AMITSE` 中从零构建嵌入 **SimSun 16px 1bpp `SimpleFontPkg`**（`narrow=103`, `wide=798`，共 `901` 个字形），经独立校验覆盖全固件全部字符，**0 缺失字形**、**0 机翻黑名单词**。
@@ -92,15 +93,16 @@
    - 对原厂 `PpmInitialize` (`3FFCAE95 @0x8C3C18`) 应用三点防覆写补丁（跳过 `MSR 0xCE[29]==1` 时对 `MSR 0x610` 与 PCU CSR `0x0A0040E8/EC` 的 `1.0x/1.2x` 覆写，并跳过 `ExitPmAuth` 阶段 `CAPID4[28]==0` 时对 `0x0A0040EC[31]` 的锁死），与 `A134C001` 配合解除 BIOS/PPM 侧功耗墙覆写。
 4. **精准微码清理与兼容性保留**
    - 从 `FV_BB` 微码区 (`17088572 @ 0xE791F8`) 与 `FIT @ 0xD70000` 移除 Haswell-EP `0x000306F2 rev 0x3D` 微码，前移对齐剩余 4 组微码并**完整保留末尾 `MPDT` 结构** (`0xE97210`) 及 `0x000406F1 rev 0x0B00002E`（Broadwell-EP E5 v4）、`0x000406F0`、`0x000306F0`、`0x000306F1` 微码；同时确认 `FV_MAIN` 内 `17088572 @ 0xA72888` 为空占位表（仅含 `0xFF` + `MPDT`）并保持原位不动。
-5. **保留原厂 `PciBus` + 注入 `ReBarDxe`（`v5.2` 兼容方案）**
+5. **保留原厂 `PciBus` + 注入 `ReBarDxe`（`v5.2` 引入、`v5.3` 延续的兼容方案）**
    - 经诊断确认 `ZX-99EV3 V1.23` 早期硬件基座无法兼容跨代移植自 `X99-TF-V6.0` 的 `PciBus`（会导致上电极早期卡 POST `02`），故 `v5.2` 还原原厂 `PciBus` (`3C1DE39F @ 0xB40A58`, `32,764 B`) 并在 `FV_MAIN` 注入 `ReBarDxe` (`A8EE1777`, `2,802 B`)；
    - 默认启用 `Above 4G Decoding` 并默认禁用 `CSM Support`，配合 `ReBarState.exe`（设 `32`）即可稳定启用 Resizable BAR。
-6. **隐藏超频菜单全部解锁（`v5.2` 修复 `IntelRCSetup` 解析中断）**
+6. **隐藏超频与电源管理菜单全部解锁（`v5.2` 修复 `IntelRCSetup` 解析中断，`v5.3` 扩展解锁）**
    - 解锁 `OverClocking Feature` (`0x03F0`)、`Page Policy` (`0x007D`)、`Memory Training` (`0x007E`) 与 `XE Ratio Limit` (`0x0381`) 隐藏子菜单（修复 `v5.1` 中 `Platform` FormPkg 开头 `0x163..0x168` 被误覆写为 `0xFF` 及 `0x007D`/`0x0381` 表达式栈异常导致 `IntelRCSetup` 选项卡整体消失的 Bug，已用 `ifrextractor` 全量通过校验）；原厂已开放 `Memory Configuration → Memory Timings & Voltage Override` (`0x0081`)，无需插入额外 `EFI_IFR_REF` 或平移 `$SPF` 指针。
+   - `v5.3` 原位解锁 `Platform` IFR 内 9 处 `SuppressIf` 常量条件（零 IFR 长度变化，`$SPF` 指针保持有效）：`XE 倍频限制` 2–24 核、`CPU - 高级电源管理调优`（`PowerCTL_MSR` / `PP0_CURT_CFG_CTRL_MSR` 等 6 个子菜单，其中 `电流限制 (TDC)` 输入 `2048` 即不限制 ICC）、`CPU C 状态控制` / `CPU T 状态控制`、`CPU C 状态` 开关、`增强停机状态 (C1E)`、`CPU 温控管理`、`CPU 电源管理调优`、`Filter Pll` / `Adjust Pll` / `Change PllTrim` / `TJ-Max offset` / `SfrTrim` 以及 `Uncore (SA 电压)` / `SVID/FIVR`。
 7. **四重默认存储全同步（含副 `Setup` 隔离与显式 `0x5B` 同步）**
-   - 同步更新 `FV_NVRAM StdDefaults`（`FV[0]` + `FV[1]` 镜像，精确跳过 6 字节副 `Setup` 以零污染 `IntelSetup`）、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR（含 `CSM` / `Boot option filter` / `Storage` / `Video` 显式 `EFI_IFR_DEFAULT (0x5B)`）：
-     - 甜点默认版：`Above 4G Decoding = Enabled`、`CSM Support = Disabled`、`Boot option filter = UEFI only`、`Storage / Video / Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`（反向逻辑 raw=`1`）、`CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C3/C6 report = Disable`、`PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disable`、`Command Timing = Auto`。
-     - 原版默认版（`EV3V123ZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（开启 CSM、关闭 Above 4G/ReBAR 等，`FV[0..1]` 与原厂底包逐字节一致），完整保留上述全部魔改功能。
+   - 同步更新 `FV_NVRAM StdDefaults`（`FV[0]` + `FV[1]` 镜像，精确跳过 6 字节副 `Setup` 以零污染 `IntelSetup`，并同步活跃 `FV[1] IntelSetup` 尾节点）、`9221315B`、`FE612B72 ($SPF)` 与 `Setup`/`Platform` IFR（含 `CSM` / `Boot option filter` / `Storage` / `Video` 显式 `EFI_IFR_DEFAULT (0x5B)`）：
+     - 甜点默认版：`Above 4G Decoding = Enabled`、`CSM Support = Disabled`、`Boot option filter = UEFI only`、`Storage / Video / Other PCI OpROM = UEFI`、`ACPI Sleep State = Suspend Disabled`、`OverClocking Feature = Enabled`、`Overclocking Lock = Disable`（反向逻辑 raw=`1`）、`CPU C State = Enable`、`Package C State limit = C2 state`、`CPU C3/C6 report = Disable`、`PCH DMI ASPM = Disabled`、`PCIe Root Port 1~8 L1 Substates = Disabled`、`MemTest = Disable`、`Command Timing = Auto`、`电源技术 (Power Technology) = 自定义 (Custom, raw=2)`（`v5.3`，四重默认存储同步：Platform IFR `OneOfOption Value=2 Default`、`FV[0]/FV[1] StdDefaults` 与活跃 `IntelSetup` 尾节点、`9221315B`、`$SPF` 默认值 `DefaultId=0`）。
+     - 原版默认版（`EV3V123ZH_DEF_*`）：四重默认存储全量恢复为原厂默认设置（开启 CSM、关闭 Above 4G/ReBAR、`电源技术 = 节能 (raw=1)` 等，`FV[0..1]` 的 `StdDefaults` 与原厂底包一致），完整保留上述全部魔改功能。
 
 </details>
 
@@ -127,9 +129,9 @@ Koenao-X99-EV3-V1.23/
 | 文件 | 大小 | 说明 | MD5 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) | `16,777,216` 字节 (`16MB`) | 实机备份 16MB 底包（实际为 `HUANANZHI X99-TF` / `$FID: GHX99014`，`2019-10-28`，非科脑原厂底包） | `b394548826538050b18e185216d9962c` | `0339f4ff092b4fb4d90615061c5cf9bd69cc2261bc7bb0a62c2f346312c46e9c` |
-| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.2`，前 8MB IFD/ME 与原厂逐字节一致） | `54ab148a04f2da58974d9721ae9cfc52` | `4a03b644e259fb5e9507deb5f35ee01c92fa8faee5d64682b99d6f5630779f09` |
-| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.2`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `bdf4d57b1d50a0de9a7625d1fd5a2367` | `9b19a7a09e2ac69a971f522050447b9c0e0571ed62c48418c268ac7ad8ca8ee9` |
-| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.2`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `44a652dc5c2647a2e70c42f17b0517ab` | `284d336cc4b958acefdd5b9fe04f4dc4c2798ae51f0afefc5cf9b62f0d91a4ff` |
-| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.2`，保持原厂默认设置，老显卡/无 GOP 兼容） | `bad08597f1ad0c37fe518681b9c4ed91` | `7f5adf46ada197ee2b2592468da5ace484430b95c72e11001b422ab98b2699ea` |
+| `EV3V123ZH.ROM` | `16,777,216` 字节 (`16MB`) | 魔改 16MB 完整镜像（`v5.3`，前 8MB IFD/ME 与原厂逐字节一致） | `ad02838dc09b7efcf0b830d1f5574ee6` | `e2dbacc880a1bfeb7a2046dc5fc54a5286ebf52cce1d400f60ceafba931d471a` |
+| `EV3V123ZH_DEF.ROM` | `16,777,216` 字节 (`16MB`) | 原版默认版 16MB 完整镜像（`v5.3`，前 8MB 原厂 IFD/ME，保持原厂默认设置，老显卡兼容） | `38a1b1fdbc697bedf1e491f10db11d47` | `650a50e7f8c96625472ef8b5a39646173ad86acb7781fbc815727c0eeecef669` |
+| `EV3V123ZH_8M.bin` | `8,388,608` 字节 (`8MB`) | 魔改 8MB 纯 BIOS 区（`v5.3`，`0x800000..0xFFFFFF`，Windows 下 FPT `-bios` 推荐） | `fb10ffd105d681829f2c883385a4d397` | `477d1328895af2e8a00e3e7fddf07d08e408d9814b834d28a6ca2a1271fd6e89` |
+| `EV3V123ZH_DEF_8M.bin` | `8,388,608` 字节 (`8MB`) | 原版默认版 8MB 纯 BIOS 区（`v5.3`，保持原厂默认设置，老显卡/无 GOP 兼容） | `221f05c9bd7eb12f4b6e04afca5366a4` | `42d77db515464ccdbe12bbf1e64872ceb9eb9ec41d29f3a2f675fd98d2b6c34c` |
 
 </details>

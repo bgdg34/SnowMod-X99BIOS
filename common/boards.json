@@ -6550,11 +6550,11 @@
       },
       "brand": {
         "brand_vendor": "SnowMod-X99BIOS (AMI)",
-        "brand_tag": "SnowMod-EV3-V123-v5.2",
-        "brand_bios_date": "12/14/2026",
+        "brand_tag": "SnowMod-EV3-V123-v5.3",
+        "brand_bios_date": "12/15/2026",
         "brand_sys_product": "ZX-99EV3 V1.23 (SnowMod-X99BIOS)",
-        "brand_bb_version": "V1.23 / SnowMod-EV3-V123-v5.2",
-        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V123-v5.2 | https://github.com/snow930/SnowMod-X99BIOS"
+        "brand_bb_version": "V1.23 / SnowMod-EV3-V123-v5.3",
+        "brand_oem_string": "SnowMod-X99BIOS | Build: SnowMod-EV3-V123-v5.3 | https://github.com/snow930/SnowMod-X99BIOS"
       },
       "flash_precheck": {
         "fid": "GHX99014",
