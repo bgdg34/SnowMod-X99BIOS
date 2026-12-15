@@ -884,7 +884,7 @@
 - 亮点：中英对照与批注菜单 + SimSun 16px 点阵字库（910 字形）+ `A134C001` v5（`IntelSetup=0x17CB`，IA/CLR/SA 三路 `[-]` 负压 + PCU CSR `0x0A0040E8/EC`，保留原厂 `PpmInitialize`）+ `Platform` IFR 注入超频菜单与 `$SPF` 全表偏移重算（+15B，2,110 项）+ 四重默认同步（含 `_DEF` 伴随版）+ SnowMod 三层品牌印记
 
 **Angxun-X99-P3** — [`Angxun-X99-P3/`](Angxun-X99-P3/README.md)，镜像 `AXP3ZH.ROM` / `AXP3ZH_8M.bin`
-- 主板：昂迅 ANGXUN X99-P3 V5.23（DDR4，`X99P3005`，2025-11-05）
+- 主板：昂迅 ANGXUN X99-P3 V5.23（DDR3，`X99P3005`，2025-11-05）
 - 下载：[8MB 镜像][AXP3-8M] · [16MB 镜像][AXP3-16M] · [完整刷写套件（一键刷写）][AXP3-KIT]（⚠️ 暂未实机测试）
 - 基底：官网包 `X99-P3V5.23_X99_005_2025-11-5.rar` 内 `X99P3005.bin`（SMBIOS `INTEL / X99-P3 / V5.23`）；移除 `0x306F2` 并维护 `FIT`/`MPDT`
 - ReBAR：原厂原生 `PciBus`（`Above 4G` + `Re-Size BAR` 开箱默认启用，免 `ReBarState.exe`）

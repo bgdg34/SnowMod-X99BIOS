@@ -1,6 +1,6 @@
 # 昂迅 ANGXUN X99-P3 V5.23（定制版 BIOS）
 
-> **适用主板**：昂迅 ANGXUN X99-P3 V5.23（LGA2011-3 DDR4，16MB SPI 芯片，`$FID = X99P3005`）｜**验证状态**：⚠️ 暂未实机测试  
+> **适用主板**：昂迅 ANGXUN X99-P3 V5.23（LGA2011-3 DDR3，16MB SPI 芯片，`$FID = X99P3005`）｜**验证状态**：⚠️ 暂未实机测试  
 > **快速入口**：[📦 下载一键刷写套件](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/X99-P3-V5.23-flash-kit.zip)
 
 基于昂迅官网 `X99-P3 (V5.23)` 官方包 `X99-P3V5.23_X99_005_2025-11-5.rar` 内 `X99P3005.bin`（`$FID = X99P3005`，SMBIOS `INTEL / X99-P3 / V5.23 / MB-202511052025`，2025-11-05）深度定制，完整保留原厂 IFD/ME、硬件驱动与原厂板卡型号。追求**免外挂工具、开箱即用**：刷入后即可在 BIOS 的中英对照与批注菜单中直接调节 IA/CLR/SA 三路负压与全核鸡血，并原生支持 Resizable BAR。

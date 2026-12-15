@@ -1,6 +1,6 @@
 # Angxun ANGXUN X99-P3 V5.23 (Custom BIOS)
 
-> **Supported Board**: Angxun ANGXUN X99-P3 V5.23 (LGA2011-3 DDR4, 16MB SPI chip, `$FID = X99P3005`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
+> **Supported Board**: Angxun ANGXUN X99-P3 V5.23 (LGA2011-3 DDR3, 16MB SPI chip, `$FID = X99P3005`) ｜ **Verification Status**: ⚠️ Not yet hardware-tested  
 > **Quick Entry**: [📦 Download One-Click Flash Kit](https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-P3-V5.23/X99-P3-V5.23-flash-kit.zip) ｜ [中文说明](README.md)
 
 Deeply customized from `X99P3005.bin` inside Angxun's official `X99-P3 (V5.23)` package `X99-P3V5.23_X99_005_2025-11-5.rar` (`$FID = X99P3005`, SMBIOS `INTEL / X99-P3 / V5.23 / MB-202511052025`, 2025-11-05), completely preserving the factory IFD/ME, hardware drivers, and factory board model strings. Built for **external-tool-free, out-of-the-box** operation: once flashed, you can directly tune IA/CLR/SA 3-rail negative voltage offsets and all-core turbo unlock inside the BIOS Chinese–English reference & annotation menus, with native Resizable BAR support enabled out of the box.

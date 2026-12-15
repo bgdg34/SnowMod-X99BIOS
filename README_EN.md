@@ -884,7 +884,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (910 glyphs) + `A134C001` v5 (`IntelSetup=0x17CB`, 3-rail IA/CLR/SA `[-]` undervolt + PCU CSR `0x0A0040E8/EC`, stock `PpmInitialize` untouched) + `Platform` IFR OC menu injection & `$SPF` offset shift (+15B, 2,110 entries) + 4-store defaults synced (incl. `_DEF` variant) + 3-layer SnowMod branding
 
 **Angxun-X99-P3** — [`Angxun-X99-P3/`](Angxun-X99-P3/README_EN.md), images `AXP3ZH.ROM` / `AXP3ZH_8M.bin`
-- Board: ANGXUN X99-P3 V5.23 (DDR4, `X99P3005`, 2025-11-05)
+- Board: ANGXUN X99-P3 V5.23 (DDR3, `X99P3005`, 2025-11-05)
 - Download: [8MB image][AXP3-8M] · [16MB image][AXP3-16M] · [Flash Kit][AXP3-KIT] (⚠️ untested on real hardware)
 - Base: official `X99-P3V5.23_X99_005_2025-11-5.rar` (`X99P3005.bin`, SMBIOS `INTEL / X99-P3 / V5.23`); `0x306F2` removed with `FIT`/`MPDT` preserved
 - ReBAR: stock native `PciBus` (`Above 4G` + `Re-Size BAR` enabled out-of-the-box, no `ReBarState.exe`)
