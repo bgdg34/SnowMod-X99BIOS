@@ -65,11 +65,12 @@
 
 ---
 
-### 🚀 3-Step Quick Start
+### 🚀 Complete 4-Step Setup Workflow
 
-1. **Verify your board**: Click your motherboard model in the table below to check hardware revision notes (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**).
-2. **Download the kit**: Click **[Flash Kit]** for your board to download `*-flash-kit.zip` (includes 8MB/16MB images, FPT tools, and the Win11 microcode toggle).
-3. **One-click flash**: Extract the archive, **run `*_BIOS_ONLY.bat` as Administrator** (flashes only the 8MB BIOS region — safest, preserves ME/MAC), reboot into BIOS, and load Optimized Defaults.
+1. **[Step 1 | Flash BIOS & Clear CMOS](#step-1-flash)**: Verify your board revision & `$FID` below (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**), download `*-flash-kit.zip`, and run **`*_BIOS_ONLY.bat` as Administrator** (`[1]` Sweet-Spot for modern UEFI GPUs, or `[2]` `_DEF` for non-GOP/legacy/MBR setups), then clear CMOS or load Optimized Defaults.
+2. **[Step 2 | BIOS Undervolt, Power Limits & SVID](#step-2-bios-tuning)**: Enter **`Intel 平台设置`** (`[IntelRCSetup]`) to set IA/CLR/SA negative offsets (**verify Prefix is `[-]`**), and optionally raise `PL1/PL2`, `Long Dur Time Window`, or disable `SVID` per your VRM capability (note: stock `v5.1` disables power spoofing by default, so initial FPU clocks run lower than community S3-mod packs — see details below).
+3. **[Step 3 | Windows Microcode Bypass (E5 v3 Required)](#step-3-windows-microcode)**: Run **`WIN11_MCUPDATE_TOGGLE.bat` as Administrator**, press `Y` to enable the Microsoft-signed bypass, and reboot (**NEVER manually delete the DLL**; skip for E5 v4).
+4. **[Step 4 | Verify & Stress-Test (Full Load + Idle)](#step-4-stress-test)**: Confirm microcode bypass, all-core turbo, undervolt, and ReBAR via `SNOWMOD_DIAG.bat` / HWiNFO / GPU-Z, then validate stability under **Cinebench / AIDA64 FPU load AND daily idle/transient/S3 sleep switching**.
 
 > ✅ **Player Verification & Feedback**: Flashed successfully or hit an issue? Share your hardware setup, boot status, and test results to help upgrade `⚠️ Untested` boards to `✅ Community-tested`!
 > - **No-Login Check-in (Recommended for Beginners)**: Run the bundled [`SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat) in Windows (read-only anonymized hardware/microcode/ReBAR/`*Dig` telemetry, auto-copied to clipboard), then click **Check-in** in the table below to paste into the board's login-free check-in section on the portal, or browse the [Untested Board Check-in Wall](https://snow930.github.io/community/#untested-boards-title)
@@ -910,7 +911,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 **Jingsha-X99-D8I-PLUS** — [`Jingsha-X99-D8I-PLUS/`](Jingsha-X99-D8I-PLUS/README_EN.md), images `D8IZH.ROM` / `D8IZH_8M.bin`
 - Board: JINGSHA X99-D8I+ / X99-D8I (`X99-D007`, `Ver: X99-D8I 007` / `2020-10-17` — shared stock base with identical IFD/ME/drivers; no separate X99-D8I request needed)
-- Download: [8MB image][D8I-8M] · [16MB image][D8I-16M] · [Flash Kit][D8I-KIT] (✅ community-tested, `SnowMod-JSD8I-v5.3`)
+- Download: [8MB image][D8I-8M] · [16MB image][D8I-16M] · [Flash Kit][D8I-KIT] (🧪 v5.4 pending feedback; v5.3 community-tested)
 - Base: stock `Jingsha_X99-D8I-PLUS_orig.rom` (2020-10-17); two `0x306F2` microcodes removed with `FIT`/`MPDT` preserved, E5 v4 `0x406F1 rev 0x0B000021` preserved
 - ReBAR: native `PciBus` transplanted from `Koenao-X99D4M4` and bound directly to `Above 4G Decoding` (Enabled by default with CSM Disabled; no `ReBarState.exe`)
 - Highlights: full Chinese–English reference & annotation UI + SimSun 16px bitmap font (906 glyphs) + `A134C001` v5 (`IntelSetup=0x17A4`, PCU CSR + 3 `PpmInitialize` patches) + `0x0081` memory timings unlocked (`$SPF` 2,028 pointers shifted `+15`)
@@ -1221,6 +1222,92 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 [YJD3M-8M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH_8M.bin
 [YJD3M-16M]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/YJD3MZH.ROM
 [YJD3M-KIT]: https://github.com/snow930/SnowMod-X99BIOS/releases/download/Yingjie-ZX-X99D3M-V2.1/Yingjie-ZX-X99D3M-V2.1-flash-kit.zip
+
+---
+
+## 🧭 Complete Setup & Tuning Workflow (Flash BIOS → Undervolt/OC → Microcode Bypass → Stability Test)
+
+<a id="step-1-flash"></a>
+
+### Step 1 | Verify Board, Flash BIOS & Clear CMOS
+
+1. **Verify hardware & revision**: Click your motherboard model in the table above to confirm **PCB silk-screen revision, memory type (DDR3/DDR4), single/dual-socket layout, and `$FID`**. Never cross-flash blindly by listing name.
+2. **Pick the right variant**:
+   - **`[1]` Sweet-Spot Primary Build** (default for most users): Ships with pure UEFI (CSM disabled), native ReBAR, and C2 stability defaults — ideal for modern UEFI-GOP GPUs with GPT UEFI OS installs.
+   - **`[2]` Stock-Defaults Companion Build (`*_DEF`)**: Retains 100% of modded features (dynamic turbo, 3-domain undervolt, native ReBAR engine) while keeping factory BIOS defaults (CSM enabled, Above 4G/ReBAR disabled) for **non-GOP legacy/mining GPUs or Legacy MBR OS drives**.
+3. **Flash as Administrator**: Extract `*-flash-kit.zip` to a **short ASCII path** (e.g. `D:\X99_BIOS\`), **right-click `*_BIOS_ONLY.bat` → Run as Administrator** (flashes only the 8 MB BIOS region with auto-backup and SHA-256 read-back verification, preserving stock IFD/ME/MAC; use `*_FULL.bat` only when a full 16 MB flash is required).
+4. **Clear CMOS / Load Defaults**: After flashing, power off and clear CMOS (battery removal or jumper), or boot into BIOS and execute **`Load Optimized Defaults`** → Save & Exit to purge stale NVRAM entries.
+
+<a id="step-2-bios-tuning"></a>
+
+### Step 2 | BIOS Undervolting, Power Limits, Time Window & SVID
+
+> [!IMPORTANT]
+> **Why does stock SnowMod v5.1 clock lower in FPU stress tests than community "S3 Mod / S3TurboTool" BIOSes?**
+> - **Community "S3 Mod / One-Click" packs enable power spoofing by default**: Those packs hardcode fixed undervolts (e.g. `-50/-70 mV`) AND enable **SVID/FIVR power spoofing (`PowerCut`)** out of the box, blinding the CPU's PCU to real current draw so FPU loads bypass factory fused TDP immediately (at the cost of bogus software wattage readings, zero protection for weak/aging VRMs, and unrecoverable boot/OS crashes on tight-silicon CPUs).
+> - **SnowMod v5.1 ships with zero-risk safe defaults**: **`0 mV` offset + `PL1/PL2 = 0` (Auto, factory fused TDP `1.0x / 1.2x`) + `PL1 Tau = 1s` + `SVID = Enabled` (no power spoofing)** so all 66 heterogeneous X99 boards POST safely with accurate HWiNFO wattage readings. Hitting the fused TDP wall in FPU right after flashing is expected safe behavior, not a broken turbo unlock.
+> - **How to match or exceed S3-mod sustained clocks**: Choose your tier below — **(1) Daily Sweet-Spot**: Undervolt only (lower real temps & higher real clocks with accurate telemetry); **(2) Soft-Limit Unlock**: Undervolt + manual `PL1/PL2` + `Long Dur Time Window = 56s`; **(3) Enthusiast Fused-Wall Bypass** (strong VRM & airflow only): Set `SVID Support` to **`禁用` (Disabled)** to issue the exact same `PowerCut` via `A134C001` — toggleable anytime and cleared by CMOS reset.
+> - **Note on `A134S3Pei`**: SnowMod's built-in `A134S3Pei` is a 32-bit PEI **S3 Sleep Resume restorer** (restoring clocks, undervolt, and power limits on wake), NOT `S3TurboTool`.
+
+All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel 平台设置`** with **`[Original English Name]`** pinned on the first line of the right-hand Help pane. **Inside `Intel 平台设置`, the overclocking submenu entry itself is labeled `超频功能总开关` (`[OverClocking Feature]`), which opens `超频设置` whose first toggle is also `超频功能总开关`.** Tune in this order: **"Undervolt first → Raise power limits & Tau per VRM capability → Decide on SVID last"**:
+
+| Exact Menu Path (`Intel 平台设置 → ...`) | Default | Recommended Start / Range | Purpose & Safety Notes |
+| :--- | :--- | :--- | :--- |
+| `超频功能总开关（超频设置） → 超频功能总开关`<br>`[OverClocking Feature]` | **`启用` (Enabled)** | Keep `启用` | Master gate for dynamic all-core turbo & 3-domain undervolt; set `禁用` to revert to stock scheduling for troubleshooting |
+| `超频设置 → 处理器核心 (Core) → 核心最大超频倍频`<br>`[Core Max OC Ratio]` | `0` (Auto Max) | `0` or manual cap (e.g. `36`) | `0` unlocks full all-core turbo; enter a lower multiplier anytime for quieter/cooler operation |
+| `超频设置 → 处理器核心 (Core) → 核心电压偏移 / 偏移符号`<br>`[Core Voltage Offset]` | `0` (Prefix defaults to **`[+]`** on some boards — **must check!**) | Start **`50` – `65`** / **`[-]`**<br>(`5–110 mV`, `5 mV` steps recommended) | **Highest priority.** Directly cuts real power and heat; **Prefix MUST be `[-]`** (`[+]` is safely skipped by `A134C001`) |
+| `超频设置 → 环形总线 (CLR/Ring) → 环形总线最大倍频`<br>`[CLR Max OC Ratio]` | `0` (Auto Max) | `0` or `28` / `29` | Stepping down 1–2 bins improves stability with large quad-channel RAM (or `27–28` if bandwidth drops after microcode bypass) |
+| `超频设置 → 环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号`<br>`[CLR Voltage Offset]` | `0` (Prefix defaults to **`[+]`** on some boards — **must check!**) | Start **`35` – `45`** / **`[-]`**<br>(`5–110 mV`, `5 mV` steps recommended) | Cache/ring controller tolerates less undervolt than cores; keep `10–20 mV` more conservative than Core |
+| `超频设置 → 非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移`<br>`[Uncore Voltage Offset]` | `0` (Prefix defaults to **`[+]`** on some boards — **must check!**) | `0` or **`20` – `30`** / **`[-]`** | Optional; safely skipped if retail stepping locks SA domain; reset to `0` first if high-speed/quad-channel RAM is unstable |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | **`0`** (Auto, fused TDP `1.0x / 1.2x`) | Keep `0` or set target watts<br>(clamped at **`300W / 350W`**) | Verify **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) & **`短期功耗限制启用`** (`[Short Dur Pwr Limit En]`) stay **`启用`** (already default across all 66 boards), then replace `0` with target watts (`160–200W` for modest air cooling) |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`<br>`[Long Dur Time Window]` | **`1`** (`1s`) | **`1–56`** seconds<br>(`56` for sustained full load) | **Raising PL1/PL2 without raising Tau still throttles quickly** (requires `Long Pwr Limit Ovrd = Enabled`); `56s` boosts FPU/AVX2 clocks sharply and heats up fast |
+| `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持`<br>`[SVID Support]` | **`启用` (Enabled)** | Daily **`启用`**<br>Bypass fused wall: **`禁用`** | Setting **`禁用`** makes `A134C001` issue PowerCut (`0x8000079A`), masking SVID IMON telemetry to bypass E5 v3 fused TDP (software power readings become inaccurate) |
+| `高级电源管理配置 → CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告`<br>`[CPU C State Control]` | `C2` (or `C0/C1`) / `Disabled` / `Disabled` | Keep sweet-spot defaults | Prevents voltage-droop freezes during sudden heavy-to-idle load transitions under deep undervolt |
+
+> [!NOTE]
+> **Vendor / Base Firmware Differences Across Boards**
+> - **Power Management & RAPL Location**: On most HUANANZHI, JGINYUE, KOENAO, and JINGSHA boards, `高级电源管理配置` sits directly under **`Intel 平台设置`**; a few early bases (e.g., early ANGXUN `X99-XD3`) nest it under `处理器配置` (`[Processor Configuration]`) or name it `电源管理配置`. Use **`[Advanced Power Management Configuration]` / `[SOCKET RAPL Config]`** in the Help pane to locate it.
+> - **ReBAR Toggle Variants (`高级 → PCI 子系统设置`)**:
+>   - **Dual-switch native bases** (HUANANZHI TF V3R / TF V6.0 / T8 V6.0 / AD3 V3.0, JGINYUE TI D3 PLUS / X99M-PLUS D4 V5.X, ANGXUN XD3 / P3 / A3 V1.2, KOENAO ZX-X99D3 V2.0 / EV3 V2.0, etc.): Expose both `大于 4G 地址解码` (`[Above 4G Decoding]`) and `显存智取支持 (ReBAR)` (`[Re-Size BAR Support]`).
+>   - **Single-switch bound native bases** (HUANANZHI AD3 10-phase / QD4 / F8 V5.0 / T8 V2.0, JGINYUE X99M-PLUS D3 V4.0 & V4.1 / D4 V4.1, ANGXUN DD41, KOENAO EV3 V1.51, JINGSHA 8D3 / D8I+, etc.): No separate ReBAR item exists; native ReBAR is bound directly to **`大于 4G 地址解码`**.
+>   - **External `ReBarDxe` exceptions**: Only **`KOENAO X99-EV3 V1.23`** and **`HSGM X99-PF7` (non-NATIVE build)** use `ReBarDxe + ReBarState.exe` (re-run the tool in OS after clearing CMOS; `PF7ZH_NATIVE` uses single-switch native ReBAR).
+> - **C-States & S3 Resume Defaults**: Most sweet-spot builds default `Package C State limit = C2` (with C3/C6 reports disabled), while a few bases like ANGXUN `X99-XD3` retain stock `C0/C1`. S3-capable boards default `ACPI 睡眠状态` (`高级 → ACPI 电源设置` / `[ACPI Settings]` → `[ACPI Sleep State]`) to `S3 (挂起到内存)`, with `A134S3Pei` restoring turbo, undervolt, and power limits on wake.
+> - **Dual-Socket Sync Scope**: Dual-socket boards (HUANANZHI F8D series / T8D V2.4, JGINYUE 8D3, ANGXUN DD31 / DD41, JINGSHA 8D3 / X99 V1.0) share the same BIOS menu — **configure once in BIOS** and `*MpAll` syncs **all-core turbo, Dynamic Uncore, IA/CLR/SA undervolts, and PL1/PL2/Tau** to both sockets. **Disabling SVID is not recommended on dual-socket boards** (`*MpAll` does not mirror SVID PowerCut, and `A134S3Pei` executes on Socket 0 only).
+> - **Boards Retaining Stock `PpmInitialize`**: HUANANZHI `X99-QD4`, KOENAO `X99D4M4`, and ANGXUN `X99M-DM3 V3.2` retain stock `PpmInitialize` to avoid `1.2 GHz` clock-lock bugs on those bases; verify effective power behavior in HWiNFO inside Windows.
+
+> [!CAUTION]
+> **VRM Safety & Zero-Risk Recovery Rules**
+> - **Never max out weak VRMs**: On boards with modest VRM phase counts, no direct VRM airflow, or aging MOSFETs, **keep `Long Dur Time Window = 1` and `SVID = Enabled`** (or manually cap `PL1 / PL2` wattage). Never combine `56s` Tau + `SVID = Disabled` for sustained stress loads — doing so risks burning out motherboard VRMs.
+> - **Instant recovery from aggressive settings**: All undervolt, ratio, power, and SVID settings are read from NVRAM at boot; if aggressive values fail to POST, **power off and clear CMOS (battery or jumper) to recover immediately** without reflashing or using a programmer.
+
+<a id="step-3-windows-microcode"></a>
+
+### Step 3 | Windows Microcode Bypass (Required for E5 v3)
+
+> [!WARNING]
+> Even after removing `0x306F2` from BIOS, Windows dynamically loads newer Haswell-EP microcode on boot via `System32\mcupdate_GenuineIntel.dll`, disabling E5 v3 all-core turbo and OC Mailbox undervolting inside the OS. **E5 v4 (Broadwell-EP) users should skip this step.**
+
+1. In Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** in your board folder → **Run as Administrator**.
+2. Press **`Y`** when prompted. The script safely overlays `mcupdate_GenuineIntel.dll` in-place with Microsoft WHQL-signed `mcupdate_AuthenticAMD.dll`, creates dual backups, and preserves `TrustedInstaller` ownership (press **`R`** anytime to restore losslessly).
+3. **Reboot Windows** for the bypass to take effect. **NEVER manually delete or rename `mcupdate_GenuineIntel.dll`** — doing so triggers a BSOD boot-repair loop on Win11 24H2 / 25H2.
+
+<a id="step-4-stress-test"></a>
+
+### Step 4 | Verification & Full-Load / Idle Stability Testing
+
+1. **Verify all 4 baseline checks in Windows**:
+   - Run [`SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat) as Administrator (or inspect via CPU-Z / HWiNFO64 / GPU-Z) to confirm:
+     1. **Microcode bypass active**: `mcupdate` bypass enabled and CPU microcode revision remains `0x0` (not overwritten by OS);
+     2. **All-core turbo active**: HWiNFO / CPU-Z reports expected multi-core turbo multipliers under load;
+     3. **Undervolt applied**: `*A134D` / `*Dig` diagnostic flags look clean and HWiNFO shows `IA / Ring / SA Voltage Offset`;
+     4. **ReBAR status**: GPU-Z shows `Resizable BAR: Enabled` (expected `Disabled` on `_DEF` builds or non-ReBAR GPUs).
+2. **Full-load stress testing (thermals, VRM & sustained clocks)**:
+   - Run **Cinebench R23 Multi-Core** (10 min), followed by **AIDA64 Stress FPU** (15–30 min).
+   - Monitor **CPU package temps, motherboard VRM heatsink temperature/airflow, and sustained all-core frequencies**; if VRMs run too hot or throttle, lower `PL1/PL2`, shorten `Long Dur Time Window`, or re-enable `SVID Support`.
+3. **Idle / transient / S3 sleep testing (most common X99 undervolt failure point)**:
+   - **X99 undervolts often pass FPU stress tests yet freeze or reboot during idle, browser launches, or sudden load drops.** Use the PC normally for several hours across idle, light browsing, heavy switching, and S3 sleep/wake cycles (on S3-enabled boards), verifying **`Windows Hardware Errors (WHEA)` stays `0`** in HWiNFO.
+   - If you hit a freeze, BSOD, or WHEA error, return to BIOS and **back off Core / CLR undervolt by `5–10 mV`** (e.g. `-65 mV → -55 mV`) and re-test.
+4. **Submit a check-in**: Once verified stable, copy the anonymized summary from `SNOWMOD_DIAG.bat` and click **Check-in** in the table above to share your results.
 
 ---
 
