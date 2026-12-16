@@ -26,11 +26,20 @@
    - 第 1 列（`主板型号与说明`）内容较长时允许自然双行显示。
 4. **HTML 写法约束**：`<td>` 内统一使用标准 HTML 标签（`<strong>`、`<code>`、`<a href="...">`），URL 中的 `&` 转义为 `&amp;`，避免残留未解析的 Markdown 语法或 `[...][...]` 引用式链接。
 
-# X99 魔改任务分工与 `dsh` 调用约束
+# X99 魔改任务分工与 `dsh` 协作模式（方案 C）
 
-1. **禁止主动 / 自动调用 `dsh`**：**仅当用户明确提出需要调用 `dsh` 时才调用 `dsh`**；未收到用户明确指令时，包括阶段 1–5.5（底层二进制改造）及阶段 6（词条翻译/校对）在内的所有任务，均直接在主会话中完成，**不要**主动或自动外包给 `dsh`（`cospan`）。
-2. **阶段 1–5.5（底层二进制改造）主会话直出**：微码清理与 `FIT`/`MPDT` 维护、`A134C001` v5 + `PpmInitialize` 防覆写、`PciBus` 原生 ReBAR 反汇编重定位、IFR 菜单解锁与 `$SPF`/四重默认值同步、`SnowModBrandDxe` 与 `AMITSE` 顶底栏等结构性改造，直接在主会话中按成熟套路写脚本一次跑完（通常 10–15 分钟）。
-3. **`dsh` 模型与推理档位约束**：仅在用户明确要求调用 `dsh` 时触发，且统一使用 **DeepSeek v4.1 + `--effort high`**，**禁止使用 `--effort max`**。
+后续单板及批量 X99 BIOS 魔改统一采用 **方案 C（主会话控高风险串行主干 + `dsh` 并行处理零变砖外围任务）**：
+
+1. **`dsh` 模型与推理档位硬约束**：调用 `dsh` 统一使用 **DeepSeek v4.1 + `--effort high`**，**禁止使用 `--effort max`**；严禁将底层二进制改造或仓库级收口外包给 `dsh`。
+2. **主会话负责（高风险、强耦合）**：
+   - **阶段 0 批量建档**：脚本化批量下载目标底包、解压、执行 `probe`、哈希去重，产出总体检矩阵；
+   - **阶段 1–5.5 底层二进制改造**：微码清理与 `FIT`/`MPDT` 维护、`A134C001` v5.1 + `PpmInitialize` 防覆写 + `A134S3Pei` S3 恢复、双路 `X99MpAll`、`PciBus` 原生 ReBAR 反汇编重定位、IFR/`$SPF` 解锁同步、四重默认存储 + `*_DEF` 原版默认伴随版、品牌印记（`SnowModBrandDxe`/`AMITSE` 顶底栏）与 Logo 注入；
+   - **阶段 6 构建机审**：接回 `dsh` 产出的 `board_overrides.json`，直跑 `x99_bios_localize.py build` + `verify` 与整包 `x99_rom_inspect.py verify`；
+   - **阶段 7 仓库级收口**：`board_pipeline.py`、`common/boards.json`、根 `README.md`/`README_EN.md`、`docs/CONVERGENCE_MATRIX.md`、`CHANGELOG.md`/`CHANGELOG_EN.md`、CI 清单、Git 提交推送与 Discussions 回复草稿。
+3. **`dsh` 并行负责（零变砖风险、每板独立输入输出）**：
+   - **词条精译**：每板导出 `untranslated.json` 后，多路并发调用 `dsh` 按 `terminology_rules.md` 生成各板 `board_overrides.json`（由主会话跑 `x99_bios_localize.py build` + `verify` 机审）；
+   - **单板文档起草**：根据每板 `probe` JSON 与哈希清单，多路并发起草各板 `README.md` / `README_EN.md`；
+   - **独立只读终审（`--readonly`）**：每批完成后调用 `dsh --readonly` 交叉复核是否存在他板 `$FID`/型号残留、哈希是否四端对齐、是否遗漏 Discussion 诉求。
 
 # Issue 故障排查与回复规范
 
