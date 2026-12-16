@@ -33,6 +33,7 @@ GUID_A134 = "A134C001-0001-4C34-9A00-000000000001"
 GUID_A134S3 = "A134C001-0002-4C34-9A00-000000000001"
 GUID_MPALL = "425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E"
 GUID_BRAND = "5A90D301-99B1-4C53-A100-536E6F774D6F"
+GUID_GOPLOGO = "5A90D302-99B1-4C53-A100-536E6F77474F"
 GUID_PPM = "3FFCAE95-23CF-4967-94F5-16352F68E43B"
 GUID_PCIBUS = "3C1DE39F-D207-408A-AACC-731CFB7F1DD7"
 GUID_SPF = "FE612B72-203C-47B1-8560-A66D946EB371"
@@ -604,6 +605,7 @@ def find_primary_8m(bdir: pathlib.Path) -> pathlib.Path:
         and "_DEF_" not in p.name
         and "_V5_" not in p.name
         and "_NATIVE" not in p.name
+        and not p.name.endswith("EN_8M.bin")
     ]
     if not cands:
         cands = [
@@ -612,6 +614,7 @@ def find_primary_8m(bdir: pathlib.Path) -> pathlib.Path:
             if not p.name.upper().startswith("BACKUP_")
             and "_DEF_" not in p.name
             and "_V5_" not in p.name
+            and not p.name.endswith("EN_8M.bin")
         ]
     return cands[0]
 

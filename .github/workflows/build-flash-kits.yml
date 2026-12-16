@@ -125,3 +125,6 @@ jobs:
           package_and_upload "TFV10" "Huananzhi-X99-TF-V1.0" "Huananzhi-X99-TF-V1.0-flash-kit.zip"
           package_and_upload "F8DPV12" "Huananzhi-X99-F8D-PLUS-V1.2" "Huananzhi-X99-F8D-PLUS-V1.2-flash-kit.zip"
           package_and_upload "T8DV24" "Huananzhi-X99-T8D-V2.4" "Huananzhi-X99-T8D-V2.4-flash-kit.zip"
+          package_and_upload "JXV9S" "Juxieshi-X99-V9S" "Juxieshi-X99-V9S-flash-kit.zip"
+          package_and_upload "JY8D4" "Jingyue-X99-8D4-2.5G-V1.41" "Jingyue-X99-8D4-2.5G-V1.41-flash-kit.zip"
+          package_and_upload "T8V70" "Huananzhi-X99-T8-V7.0" "Huananzhi-X99-T8-V7.0-flash-kit.zip"

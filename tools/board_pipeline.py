@@ -313,6 +313,33 @@ CURATED_BOARD_META: dict[str, dict] = {
         "danger_bios_date": "",
         "pcb_check_note": "请核对主板为 华南金牌 X99-T8D V2.4 双路（DDR3，$FID=X9T8D003，2022-07-12，C612 SPS 3.1.3.72）；严禁与单路 X99-T8 V2.0/V6.0 或 DDR4 版 X99-F8D 系列混刷！",
     },
+    "Juxieshi-X99-V9S": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99|G796K",
+        "danger_product_regex": r"X99-K9|F-X9D|X99-TF|X99-F8|X99-T8",
+        "danger_version_regex": r"X9XK9008|X9XK9007|G3X99916|HN368",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对主板 PCB 丝印与底包为 巨械师 MACHINIST X99-V9S (G796K-V1.0，DDR4，$FID=G796K010，2025-09-05，非 C612 8 系桥 PCHSTRP0=0x0020D483，16MB SPI)；严禁与 X99-K9 / K9-D3 或其他品牌 X99 混刷！",
+    },
+    "Jingyue-X99-8D4-2.5G-V1.41": {
+        "expected_memory": "DDR4",
+        "expected_sockets": 2,
+        "expected_product_regex": r"X99-8D4",
+        "danger_product_regex": r"X99-8D3|X99-F8D|X99-T8D|X99M|TITANIUM",
+        "danger_version_regex": r"8D3|X9F8P|X9T8D|X9MP2",
+        "danger_bios_date": "",
+        "pcb_check_note": "请核对主板 PCB 丝印为 精粤 X99-8D4/2.5G 双路大板 V1.41（DDR4 8 槽，正统 C612 服务器南桥，$FID=J9984402，2024-09-19，16MB SPI，NCT5532D）；严禁与 DDR3 版 X99-8D3/2.5G 混刷！",
+    },
+    "Huananzhi-X99-T8-V7.0": {
+        "expected_memory": "DDR3",
+        "expected_sockets": 1,
+        "expected_product_regex": r"X99-T8|HN368",
+        "danger_product_regex": r"X99-TF|X99-F8|X99-T8D|X99-QD4",
+        "danger_version_regex": r"G3X99916|HN368001|X9T8D003|T8V20",
+        "danger_bios_date": "2022-10-29",
+        "pcb_check_note": "请务必肉眼核对主板 PCB 丝印为 华南金牌 X99-T8 V7.0（DDR3，$FID=HN368206，2026-09-11，非 C612 8 系桥 PCHSTRP0=0x0020D483，NCT6796D，16MB SPI）；严禁与 X99-T8 V2.0 (G3X99916)、X99-T8 V6.0 (HN368001)、X99-TF 或双路 X99-T8D 混刷！",
+    },
 }
 
 STRICT_MEMORY_BOARDS: dict[str, str] = {
@@ -370,6 +397,9 @@ STRICT_MEMORY_BOARDS: dict[str, str] = {
     "Koenao-ZX-X99D3-V1.2": "DDR3",
     "Huananzhi-X99-F8D-PLUS-V1.2": "DDR4",
     "Huananzhi-X99-T8D-V2.4": "DDR3",
+    "Juxieshi-X99-V9S": "DDR4",
+    "Jingyue-X99-8D4-2.5G-V1.41": "DDR4",
+    "Huananzhi-X99-T8-V7.0": "DDR3",
 }
 
 DUAL_SOCKET_BOARDS = {
@@ -381,6 +411,7 @@ DUAL_SOCKET_BOARDS = {
     "Huananzhi-X99-T8D-V2.4",
     "Jingsha-X99-8D3",
     "Jingyue-X99-8D3-2.5G",
+    "Jingyue-X99-8D4-2.5G-V1.41",
 }
 
 # Boards where base product regex shouldn't warn on generic OEM/rebadged SMBIOS
@@ -409,6 +440,7 @@ OEM_GENERIC_PRODUCT_OK = {
     "Yingjie-ZX-X99D3M-V2.1",
     "Huananzhi-X99-4MT-PLUS-V1.0",
     "Jingyue-X99M-PLUS-D3-V5.1",
+    "Juxieshi-X99-V9S",
 }
 
 

@@ -30,7 +30,7 @@
 ### ✨ Key Features
 
 * 🌐 **Player-Focused Chinese–English Reference & Annotation UI**: concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the first line with `[本固件]` practical notes. Newer and flagship builds (AD3, 2D3, DD31, JGINYUE, KOENAO, etc.) embed a SimSun 16px bitmap font with zero missing glyphs.
-* ⚡ **Dynamic Turbo Unlock + 3-Rail IA/CLR/SA Undervolt + S3 Resume Persistence (`v5.1`)**: All **66 boards** (including the 7 previously Classic-primary community-verified boards `X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, and `X99-QD4`, with redundant `*_V5` variants removed) are now unified on **`SnowMod v5.1`** (`A134C001` v5.1 + 32-bit XIP `A134S3Pei` S3 resume restorer in `FV[2]` + unified 3-site `PpmInitialize` patch, except `X99-QD4`, `X99D4M4`, and `X99M-DM3 V3.2` which retain stock `PpmInitialize` for hardware compatibility; dual-socket companions `F8dp12MpAll` / `F8dpMpAll` / `F8dv2MpAll` / `T8d24MpAll` / `Dd41MpAll` / `Dd31MpAll` / `J8d3MpAll` / `Js8d3MpAll` also mirror Socket-1 PCU CSR `Tau`), enabling direct BIOS-level **IA (Core)**, **CLR (Ring/Cache)**, and **Uncore (SA)** `[-]` negative voltage offsets (`5–110 mV`), IFR PL1/PL2 (default **`Auto`** matching stock behavior, running at CPU factory fused TDP `1.0x / 1.2x` from `MSR 0x614`, with `300W / 350W` clamp when manually set), **PL1 `Tau` time window (`1–56 s`)**, and direct **`SVID Support`** control, with `ACPI Sleep State = S3` enabled out-of-the-box on S3-capable boards. See [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md) for the full 66-board convergence matrix.
+* ⚡ **Dynamic Turbo Unlock + 3-Rail IA/CLR/SA Undervolt + S3 Resume Persistence (`v5.1`)**: All **69 boards** (including the 7 previously Classic-primary community-verified boards `X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, and `X99-QD4`, with redundant `*_V5` variants removed) are now unified on **`SnowMod v5.1`** (`A134C001` v5.1 + 32-bit XIP `A134S3Pei` S3 resume restorer in `FV[2]` + unified 3-site `PpmInitialize` patch, except `X99-QD4`, `X99D4M4`, and `X99M-DM3 V3.2` which retain stock `PpmInitialize` for hardware compatibility; dual-socket companions `F8dp12MpAll` / `F8dpMpAll` / `F8dv2MpAll` / `T8d24MpAll` / `Jy8d4MpAll` / `Dd41MpAll` / `Dd31MpAll` / `J8d3MpAll` / `Js8d3MpAll` also mirror Socket-1 PCU CSR `Tau`), enabling direct BIOS-level **IA (Core)**, **CLR (Ring/Cache)**, and **Uncore (SA)** `[-]` negative voltage offsets (`5–110 mV`), IFR PL1/PL2 (default **`Auto`** matching stock behavior, running at CPU factory fused TDP `1.0x / 1.2x` from `MSR 0x614`, with `300W / 350W` clamp when manually set), **PL1 `Tau` time window (`1–56 s`)**, and direct **`SVID Support`** control, with `ACPI Sleep State = S3` enabled out-of-the-box on S3-capable boards. See [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md) for the full 69-board convergence matrix.
 * 🔓 **Hidden OC & Memory Menus Unlocked**: Exposes `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`, with PCIe ASPM/L1 and memory stability defaults tuned on supported boards.
 * 🚀 **Native ReBAR First**: Most builds keep or transplant the native `PciBus` engine linked to `Above 4G Decoding` (no `ReBarState.exe` needed, survives CMOS clear); legacy bases (`X99-TF V3.0` initial build, `X99-PF7`) use `ReBarDxe + ReBarState.exe`.
 * 🛠️ **Microcode Cleanup & One-Click Flash Kits**: Newer builds clean redundant Haswell-EP (`0x306F2`) microcode and update the FIT table (preserving Broadwell-EP V4 microcode). Every board directory bundles both 16MB `.ROM` and 8MB `*_8M.bin` images, FPT tools, `*_BIOS_ONLY.bat` / `*_FULL.bat`, `WIN11_MCUPDATE_TOGGLE.bat`, and a `bak/` folder with the stock/base image.
@@ -39,6 +39,7 @@
 
 ### 📢 Recent Updates
 
+* **2026-12-16 (Batch Added 3 Motherboards: Issues #42 / #55 / #57)**: Added [HUANANZHI X99-T8 V7.0](Huananzhi-X99-T8-V7.0/README_EN.md) (Issue #42, `$FID = HN368206`, `2026-09-11` DDR3, non-C612 `ME 9.1.40.1000` family, `NCT6796D`, **includes both bilingual `T8V70ZH*` and pure-English `T8V70EN*` companion builds**), [JGINYUE X99-8D4/2.5G Dual-Socket V1.41](Jingyue-X99-8D4-2.5G-V1.41/README_EN.md) (Issue #55, `$FID = J9984402`, `2024-09-19` DDR4 8-slot dual-socket, C612 `SPS`, `Jy8d4MpAll` dual-socket sync, cleanly rebuilt from official "mass-production BIOS", stock `Setup` lacks S3), and [JUXIESHI MACHINIST X99-V9S](Juxieshi-X99-V9S/README_EN.md) (Issue #57, `$FID = G796K010`, `2025-09-05` DDR4, non-C612 `ME 9.1.40.1000` family, S3 preserved); all 3 include stock native `PciBus` ReBAR (no `ReBarState.exe`), `A134C001 v5.1`, 3-site `PpmInitialize` patch, `A134S3Pei`, hidden menu unlocks, 4-way default sync, `SimSun 16px` 0-missing-glyph bilingual UI (`T8V70EN*` retains stock pure-English UI & font), and `_DEF` stock-defaults variants, bringing the repository to **11 brands / 69 boards**.
 * **2026-12-15 (2 Dual-Socket C612 Motherboards Adapted)**: Added [HUANANZHI X99-F8D PLUS V1.2 Dual-Socket](Huananzhi-X99-F8D-PLUS-V1.2/README_EN.md) (`$FID = X9F8P003`, `2022-12-10` DDR4, C612 `SPS 3.1.3.72`, dual Realtek GbE, `F8dp12MpAll`) and [HUANANZHI X99-T8D V2.4 Dual-Socket](Huananzhi-X99-T8D-V2.4/README_EN.md) (`$FID = X9T8D003`, `2022-07-12` DDR3, C612 `SPS 3.1.3.72`, expanded `Platform` `.rsrc` slack for `Form 0x0081`, S3 enabled on Sweet-Spot, `T8d24MpAll`); both port `X99-F8D V2.0`'s native `PciBus` ReBAR (`Setup=0x7D`, direct single-toggle binding via `Above 4G`, no `ReBarState.exe`), `A134C001 v5.1` + `*MpAll` dual-socket sync + 3-site `PpmInitialize` patch + `A134S3Pei`, `0x306F2` cleanup preserving `FIT`/`MPDT` & WOL, `921`-glyph `SimSun 16px` 0-missing-glyph bilingual UI, and `_DEF` variants, bringing the repository to **11 brands / 66 boards**.
 * **2026-12-15 (4 Additional Native-ReBAR Single-Socket Boards via Ported `PciBus`)**: Added [HSGM X99-S680](HSGM-X99-S680/README_EN.md) (`$FID = FLX99011`, DDR3), [KOENAO ZX-X99D3T V1.01](Koenao-ZX-X99D3T-V1.01/README_EN.md) (`$FID = X993T001`, DDR3, no stock S3), [KOENAO ZX-X99D3 V1.2](Koenao-ZX-X99D3-V1.2/README_EN.md) (`$FID = KLX99109`, 8MB pure BIOS Region, expanded `Platform` `.rsrc` slack for `Form 0x0081`), and [HUANANZHI X99-TF V1.0](Huananzhi-X99-TF-V1.0/README_EN.md) (`$FID = G3X99016`, `tfjix30.bin`, stripped `XFMod` & repaired broken 2021 `FIT`); all 4 feature relocated native ReBAR `PciBus` ported from `X99-TF V3R` (no `ReBarState.exe`), `A134C001 v5.1`, 3-site `PpmInitialize` patch, `A134S3Pei`, dirty NVRAM cleanup (first 3), Koenao `800×600` alignment, hidden OC/memory menu unlocks, `SimSun 16px` 0-missing-glyph Chinese–English UI, and `_DEF` variants, bringing the repository to **11 brands / 64 boards**.
 * **2026-12-15 (6 New Native-ReBAR Single-Socket Boards Adapted)**: Added [JGINYUE X99M-PLUS D3 V5.1](Jingyue-X99M-PLUS-D3-V5.1/README_EN.md) (`$FID = X9MP2014`, independent DDR3 package without stock S3), [ANGXUN X99-DS4 V1.6](Angxun-X99-DS4-V1.6/README_EN.md) (`X9DS4006`), [ANGXUN X99-DS3 V4.0](Angxun-X99-DS3-V4.0/README_EN.md) (`X9DS3009`, clean S3 baseline), [JGINYUE X99M-PLUS V1.0](Jingyue-X99M-PLUS-V1.0/README_EN.md) (`X9MPS002`, C612), [MACHINIST X99-K9-D3 V1.0](Juxieshi-X99-K9-D3/README_EN.md) (`X9XK9007`, C612), and [HUANANZHI X99-4MT PLUS V1.0](Huananzhi-X99-4MT-PLUS-V1.0/README_EN.md) (`X94TP001`, C612); all include `0x306F2` microcode cleanup with `MPDT`/`FIT` preserved, `A134C001 v5.1`, 3-site `PpmInitialize` patch, `A134S3Pei` (on the 5 S3-capable boards), stock native `PciBus` ReBAR, hidden OC/memory menu unlocks, 4-store Sweet-Spot & `_DEF` sync, and SimSun 16px Chinese–English UI with 0 missing glyphs, expanding the repository to **11 brands / 60 boards**.
@@ -86,7 +87,7 @@
 All version labels in this repository (`V3.0` / `V3R` / …) refer to **this repository's modded builds**, not factory vendor revisions:
 
 * **Firmware images**: `<BoardCode>ZH[_Ver].ROM` (full 16MB) and `<BoardCode>ZH[_Ver]_8M.bin` (8MB BIOS region only, recommended), e.g., `TFZH_V3R.ROM` / `TFZH_V3R_8M.bin`.
-  * **Stock-Defaults Variant (`*_DEF.ROM` / `*_DEF_8M.bin`)**: All 66 boards also ship a companion **`_DEF`** variant — preserving 100% of modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001`/dual-socket undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.) for **legacy GPUs without UEFI GOP** that fail to display when CSM is disabled. Both Windows and DOS flash scripts provide interactive variant selection.
+  * **Stock-Defaults Variant (`*_DEF.ROM` / `*_DEF_8M.bin`)**: All 69 boards also ship a companion **`_DEF`** variant — preserving 100% of modded features (Chinese–English reference & annotation UI + SimSun 16px font, `A134C001`/dual-socket undervolt, `0x306F2` microcode cleanup, native ReBAR, hidden menu unlocks) while **restoring all 4 default storages to stock defaults** (CSM Enabled, Above 4G/ReBAR Disabled, etc.) for **legacy GPUs without UEFI GOP** that fail to display when CSM is disabled. Both Windows and DOS flash scripts provide interactive variant selection.
 * **Flash kits**: `X99-<Model>-flash-kit.zip` (`*_BIOS_ONLY.bat` flashes the 8MB BIOS region; `*_FULL.bat` / `FLASH_WINDOWS.bat` flashes full 16MB).
 * **ReBAR modes**:
   * **Native (no tool)**: Native `PciBus` engine, automatically active when `Above 4G Decoding` is enabled.
@@ -95,9 +96,9 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 
 ---
 
-### 📋 Supported Motherboards (11 Brands / 66 Models)
+### 📋 Supported Motherboards (11 Brands / 69 Models)
 
-#### HUANANZHI (18)
+#### HUANANZHI (19)
 
 <table>
   <thead>
@@ -236,10 +237,17 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8DV24/Huananzhi-X99-T8D-V2.4-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/huananzhi-x99-t8d-v2-4/#checkin">Check-in</a></td>
     </tr>
+    <tr>
+      <td><a href="Huananzhi-X99-T8-V7.0/README_EN.md"><strong>X99-T8 V7.0</strong> (<code>HN368206</code> · DDR3 · incl. English <code>T8V70EN</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/T8V70/Huananzhi-X99-T8-V7.0-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/huananzhi-x99-t8-v7-0/#checkin">Check-in</a></td>
+    </tr>
   </tbody>
 </table>
 
-#### JGINYUE (12)
+#### JGINYUE (13)
 
 <table>
   <thead>
@@ -335,6 +343,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JYMPV10/Jingyue-X99M-PLUS-V1.0-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/jingyue-x99m-plus-v1-0/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Jingyue-X99-8D4-2.5G-V1.41/README_EN.md"><strong>X99-8D4/2.5G Dual-Socket V1.41</strong> (<code>J9984402</code> · Dual DDR4 · <code>Jy8d4MpAll</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JY8D4/Jingyue-X99-8D4-2.5G-V1.41-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/jingyue-x99-8d4-2-5g-v1-41/#checkin">Check-in</a></td>
     </tr>
   </tbody>
 </table>
@@ -645,7 +660,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
   </tbody>
 </table>
 
-#### MACHINIST (3)
+#### MACHINIST (4)
 
 <table>
   <thead>
@@ -678,6 +693,13 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
       <td>⚠️ Untested</td>
       <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXK9D3/Juxieshi-X99-K9-D3-flash-kit.zip">Flash Kit</a></td>
       <td><a href="https://snow930.github.io/boards/juxieshi-x99-k9-d3/#checkin">Check-in</a></td>
+    </tr>
+    <tr>
+      <td><a href="Juxieshi-X99-V9S/README_EN.md"><strong>X99-V9S</strong> (<code>G796K010</code> · DDR4 · <code>2025-09-05</code>)</a></td>
+      <td>Native (no tool)</td>
+      <td>⚠️ Untested</td>
+      <td><a href="https://github.com/snow930/SnowMod-X99BIOS/releases/download/JXV9S/Juxieshi-X99-V9S-flash-kit.zip">Flash Kit</a></td>
+      <td><a href="https://snow930.github.io/boards/juxieshi-x99-v9s/#checkin">Check-in</a></td>
     </tr>
   </tbody>
 </table>
@@ -1245,7 +1267,7 @@ All version labels in this repository (`V3.0` / `V3R` / …) refer to **this rep
 > [!IMPORTANT]
 > **Why does stock SnowMod v5.1 clock lower in FPU stress tests than community "S3 Mod / S3TurboTool" BIOSes?**
 > - **Community "S3 Mod / One-Click" packs enable power spoofing by default**: Those packs hardcode fixed undervolts (e.g. `-50/-70 mV`) AND enable **SVID/FIVR power spoofing (`PowerCut`)** out of the box, blinding the CPU's PCU to real current draw so FPU loads bypass factory fused TDP immediately (at the cost of bogus software wattage readings, zero protection for weak/aging VRMs, and unrecoverable boot/OS crashes on tight-silicon CPUs).
-> - **SnowMod v5.1 ships with zero-risk safe defaults**: **`0 mV` offset + `PL1/PL2 = 0` (Auto, factory fused TDP `1.0x / 1.2x`) + `PL1 Tau = 1s` + `SVID = Enabled` (no power spoofing)** so all 66 heterogeneous X99 boards POST safely with accurate HWiNFO wattage readings. Hitting the fused TDP wall in FPU right after flashing is expected safe behavior, not a broken turbo unlock.
+> - **SnowMod v5.1 ships with zero-risk safe defaults**: **`0 mV` offset + `PL1/PL2 = 0` (Auto, factory fused TDP `1.0x / 1.2x`) + `PL1 Tau = 1s` + `SVID = Enabled` (no power spoofing)** so all 69 heterogeneous X99 boards POST safely with accurate HWiNFO wattage readings. Hitting the fused TDP wall in FPU right after flashing is expected safe behavior, not a broken turbo unlock.
 > - **How to match or exceed S3-mod sustained clocks**: Choose your tier below — **(1) Daily Sweet-Spot**: Undervolt only (lower real temps & higher real clocks with accurate telemetry); **(2) Soft-Limit Unlock**: Undervolt + manual `PL1/PL2` + `Long Dur Time Window = 56s`; **(3) Enthusiast Fused-Wall Bypass** (strong VRM & airflow only): Set `SVID Support` to **`禁用` (Disabled)** to issue the exact same `PowerCut` via `A134C001` — toggleable anytime and cleared by CMOS reset.
 > - **Note on `A134S3Pei`**: SnowMod's built-in `A134S3Pei` is a 32-bit PEI **S3 Sleep Resume restorer** (restoring clocks, undervolt, and power limits on wake), NOT `S3TurboTool`.
 
@@ -1259,7 +1281,7 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 | `超频设置 → 环形总线 (CLR/Ring) → 环形总线最大倍频`<br>`[CLR Max OC Ratio]` | `0` (Auto Max) | `0` or `28` / `29` | Stepping down 1–2 bins improves stability with large quad-channel RAM (or `27–28` if bandwidth drops after microcode bypass) |
 | `超频设置 → 环形总线 (CLR/Ring) → 环形总线电压偏移 / 偏移符号`<br>`[CLR Voltage Offset]` | `0` (Prefix defaults to **`[+]`** on some boards — **must check!**) | Start **`35` – `45`** / **`[-]`**<br>(`5–110 mV`, `5 mV` steps recommended) | Cache/ring controller tolerates less undervolt than cores; keep `10–20 mV` more conservative than Core |
 | `超频设置 → 非核心/系统代理 (Uncore) → 非核心 (SA) 电压偏移`<br>`[Uncore Voltage Offset]` | `0` (Prefix defaults to **`[+]`** on some boards — **must check!**) | `0` or **`20` – `30`** / **`[-]`** | Optional; safely skipped if retail stepping locks SA domain; reset to `0` first if high-speed/quad-channel RAM is unstable |
-| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | **`0`** (Auto, fused TDP `1.0x / 1.2x`) | Keep `0` or set target watts<br>(clamped at **`300W / 350W`**) | Verify **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) & **`短期功耗限制启用`** (`[Short Dur Pwr Limit En]`) stay **`启用`** (already default across all 66 boards), then replace `0` with target watts (`160–200W` for modest air cooling) |
+| `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗限制 (PL1) / 短期功耗限制 (PL2)`<br>`[SOCKET RAPL Config]` | **`0`** (Auto, fused TDP `1.0x / 1.2x`) | Keep `0` or set target watts<br>(clamped at **`300W / 350W`**) | Verify **`长期功耗限制手动指定`** (`[Long Pwr Limit Ovrd]`) & **`短期功耗限制启用`** (`[Short Dur Pwr Limit En]`) stay **`启用`** (already default across all 69 boards), then replace `0` with target watts (`160–200W` for modest air cooling) |
 | `高级电源管理配置 → CPU 封装 RAPL 配置 → 长期功耗时间窗口`<br>`[Long Dur Time Window]` | **`1`** (`1s`) | **`1–56`** seconds<br>(`56` for sustained full load) | **Raising PL1/PL2 without raising Tau still throttles quickly** (requires `Long Pwr Limit Ovrd = Enabled`); `56s` boosts FPU/AVX2 clocks sharply and heats up fast |
 | `超频设置 → SVID / FIVR 供电 → SVID 调压通信支持`<br>`[SVID Support]` | **`启用` (Enabled)** | Daily **`启用`**<br>Bypass fused wall: **`禁用`** | Setting **`禁用`** makes `A134C001` issue PowerCut (`0x8000079A`), masking SVID IMON telemetry to bypass E5 v3 fused TDP (software power readings become inaccurate) |
 | `高级电源管理配置 → CPU C 状态控制 → 封装 C 状态限制 / C3 / C6 报告`<br>`[CPU C State Control]` | `C2` (or `C0/C1`) / `Disabled` / `Disabled` | Keep sweet-spot defaults | Prevents voltage-droop freezes during sudden heavy-to-idle load transitions under deep undervolt |

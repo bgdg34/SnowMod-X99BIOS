@@ -6,7 +6,20 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 
 ---
 
+## 2026-12-16
+
+### 🆕 Batch Added 3 Motherboards (Issues #42 / #55 / #57, 69 Boards Total)
+
+* **New boards (all built on `SnowMod v5.1`, `A134C001 v5.1`, 3-site `PpmInitialize` patch, `A134S3Pei`, stock native `PciBus` ReBAR, hidden menu unlocks, 4-way default sync, `SimSun 16px` 0-missing-glyph bilingual UI while `T8V70EN*` keeps stock pure-English UI & font, and `_DEF` stock-defaults variants)**:
+  * **[HUANANZHI X99-T8 V7.0](Huananzhi-X99-T8-V7.0/README_EN.md)** (Issue #42, `$FID = HN368206`, `2026-09-11` DDR3, non-C612 `ME 9.1.40.1000` family, `NCT6796D`, `FV[0]`/`FV[1]` dirty NVAR cleanup, S3 + `Other PCI devices = UEFI` enabled on Sweet-Spot, **plus bundled pure-English companion images `T8V70EN*` with interactive `[1/2/3/4]` flasher menu**);
+  * **[JGINYUE X99-8D4/2.5G Dual-Socket V1.41](Jingyue-X99-8D4-2.5G-V1.41/README_EN.md)** (Issue #55, `$FID = J9984402`, `2024-09-19` DDR4 8-slot dual-socket, genuine C612 `SPS`, `NCT5532D`, cleanly rebuilt on official "mass-production BIOS", `0x306F2` cleanup preserving `FIT`/`MPDT`, `Jy8d4MpAll` dual-socket sync, stock `Setup` lacks S3);
+  * **[JUXIESHI MACHINIST X99-V9S](Juxieshi-X99-V9S/README_EN.md)** (Issue #57, `$FID = G796K010`, `2025-09-05` DDR4, non-C612 `ME 9.1.40.1000` family, `FV[0]`/`FV[1]` dirty NVAR cleanup, `0x306F2` cleanup preserving `FIT`/`MPDT`, S3 resume preserved).
+
 ## 2026-12-15
+
+### 🐛 JINGSHA `Jingsha-X99-D8I-PLUS` `v5.4`: Complete FV1 NVRAM default tail sync
+
+* **JINGSHA `Jingsha-X99-D8I-PLUS` `v5.4`** ([README](Jingsha-X99-D8I-PLUS/README_EN.md)): Fixes the v5.3 NVRAM default sync gap — the `FV[1]` `Setup` (5 B) / `IntelSetup` (25 B) tails were still stock values (`CSM=Enabled`, `Above4G=Disabled`, `Video=Legacy`) while `FV[0]` and both `StdDefaults` were sweet-spot values, causing boot options to reappear after Restore Defaults but vanish after saving a setting. `v5.4` syncs both FV1 tails to their respective `StdDefaults` (`_DEF` = stock defaults) and bumps the version string to `SnowMod-JSD8I-v5.4` / date `12/15/2026`; all 4 images (16MB+8MB) rebuilt. **v5.3 users should re-flash v5.4 and clear CMOS.** (pending feedback)
 
 ### 🆕 Batch Added 2 Dual-Socket C612 Motherboards (66 Boards Total)
 

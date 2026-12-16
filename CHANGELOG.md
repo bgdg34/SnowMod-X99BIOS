@@ -6,7 +6,20 @@
 
 ---
 
+## 2026-12-16
+
+### 🆕 批量新增 3 款主板适配（Issue #42 / #55 / #57，全仓扩至 69 款）
+
+* **新增主板（均为 `SnowMod v5.1`、`A134C001 v5.1`、`PpmInitialize` 3 点补丁、`A134S3Pei`、原厂原生 `PciBus` ReBAR、隐藏菜单解锁、4 重默认同步、`SimSun 16px` 0 缺字汉化（`T8V70EN*` 保留原厂纯英文界面与字库）与 `_DEF` 原版默认伴随版）**：
+  * **[华南金牌 X99-T8 V7.0](Huananzhi-X99-T8-V7.0/README.md)**（Issue #42，`$FID = HN368206` · `2026-09-11` DDR3 · 非 C612 8 系桥 `ME 9.1.40.1000` 家族 · `NCT6796D` · 清理 `FV[0]`/`FV[1]` 脏 NVAR · 甜点版启用 `S3` 与 `Other PCI devices = UEFI` · **同包额外提供纯英文界面伴随版 `T8V70EN*` / `[1/2/3/4]` 交互四选一**）；
+  * **[精粤 X99-8D4/2.5G 双路大板 V1.41](Jingyue-X99-8D4-2.5G-V1.41/README.md)**（Issue #55，`$FID = J9984402` · `2024-09-19` DDR4 8 槽双路 · 正统 C612 服务器南桥 `SPS` · `NCT5532D` · 基于官方“量产BIOS”清洁重构 · `0x306F2` 精简 + `MPDT`/`FIT` 维护 · `Jy8d4MpAll` 双路同步 · 原厂 `Setup` 无 S3 选项）；
+  * **[巨械师 X99-V9S](Juxieshi-X99-V9S/README.md)**（Issue #57，`$FID = G796K010` · `2025-09-05` DDR4 · 非 C612 8 系桥 `ME 9.1.40.1000` 家族 · 清理 `FV[0]`/`FV[1]` 脏 NVAR · `0x306F2` 精简 + `MPDT`/`FIT` 维护 · S3 保活）。
+
 ## 2026-12-15
+
+### 🐛 劲鲨 `Jingsha-X99-D8I-PLUS` `v5.4`：补全 FV1 NVRAM 默认值链尾同步
+
+* **劲鲨 `Jingsha-X99-D8I-PLUS` `v5.4`**（[说明](Jingsha-X99-D8I-PLUS/README.md)）：修复 v5.3 的 NVRAM 默认值同步缺口——`FV[1]` 的 `Setup`（5 B）/ `IntelSetup`（25 B）链尾仍是原厂值（`CSM=Enabled`、`Above4G=Disabled`、`Video=Legacy`），而 `FV[0]` 与两份 `StdDefaults` 已是甜点值，导致「恢复默认能出启动项、改设置保存重启后又消失」；`v5.4` 已把 `FV[1]` 两个链尾同步为各自 `StdDefaults`（`_DEF` 版为原厂默认）并同步 `SnowMod-JSD8I-v5.4` 版本串 / 日期 `12/15/2026`，16MB+8MB 共 4 个镜像重建。**旧 v5.3 用户建议重刷 v5.4 并清 CMOS。**（待实机反馈）
 
 ### 🆕 批量新增 2 款华南双路 C612 主板适配（全仓扩至 66 款）
 

@@ -35,6 +35,7 @@ TARGET_DXE_GUIDS = {
     ac.GUID_A134: "A134C001",
     ac.GUID_MPALL: "MpAll",
     ac.GUID_BRAND: "SnowModBrandDxe",
+    ac.GUID_GOPLOGO: "SnowModGopLogoDxe",
 }
 
 
