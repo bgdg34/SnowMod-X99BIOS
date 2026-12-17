@@ -13,7 +13,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 * **E5 v3 All-Core Turbo Unlock + 3-Rail Independent Undervolting**: No external driver required — built-in `A134C001` v5 engine lets you directly adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`) and multipliers in BIOS, starting safely at `0 mV`; E5 v4 CPUs also work drop-in with dynamic voltage tuning supported.
 * **Built-In Native ReBAR (No Tool Needed)**: Transplanted native `PciBus` from the homologous `TF V3R` and linked it to `大于 4G 地址解码` (`Above 4G Decoding`) — works out of the box after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Out-of-the-Box Stability Tuning + SnowMod Branding**: Pre-tuned C-State defaults (C2 Package limit, C3/C6 disabled), PCIe ASPM/L1 power-saving disabled, and fast boot with MemTest disabled, plus a replacement `1200×900` linear-grayscale boot Logo.
-* **Win11 Anti-BSOD Microcode Toggle Included**: Bundles a Microsoft-signed microcode bypass script, fully compatible with Win11 24H2 / 25H2.
+* **Win10/11 Anti-BSOD Microcode Toggle Included**: Bundles a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
 
 ---
 
@@ -57,9 +57,9 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
-1. Once in Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (to restore the official microcode later, run it again and press **`R`**).
-   > **NEVER manually delete** `System32\mcupdate_GenuineIntel.dll` — Win11 24H2/25H2 will enter an automatic repair BSOD loop!
+### Step 3: Enable Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
+1. Once in Windows, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (to restore the official microcode later, run it again and press **`R`**).
+   > **NEVER manually delete** `System32\mcupdate_GenuineIntel.dll` — Win10/11 will enter an automatic repair BSOD loop!
 2. **Reboot your PC** and open **GPU-Z / CPU-Z / HWiNFO** to verify all-core turbo, 3-rail undervolting, and Resizable BAR are active (**no need to run `ReBarState.exe`**).
 
 ---
@@ -75,7 +75,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8 V5.0** 16MB firmware [`b
 * **Q: How do I roll back to my pre-flash BIOS or the official stock BIOS?**
   * **Method 1 (Recommended — restore your pre-flash state)**: Open an elevated command prompt in the flash directory and run `fptw64.exe -f BACKUP_BIOS_PRE_F8V50.BIN -bios` (the 8MB backup auto-created before flashing).
   * **Method 2 (Restore stock HUANANZHI factory BIOS)**: Place the archived stock image [`99F8V50.bin`](bak/99F8V50.bin) in the flash directory and run `fptw64.exe -f 99F8V50.bin` as Administrator for a full-chip restore.
-  * **Restore official Win11 microcode**: Run `WIN11_MCUPDATE_TOGGLE.bat` again and press **`R`** to restore losslessly.
+  * **Restore official Win10/11 microcode**: Run `WIN10_11_MCUPDATE_TOGGLE.bat` again and press **`R`** to restore losslessly.
 
 ---
 
@@ -120,7 +120,7 @@ Huananzhi-X99-F8-V5.0/
 ├─ FLASH_WINDOWS_F8V50_BIOS_ONLY.bat    # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
 ├─ FLASH_WINDOWS_F8V50_FULL.bat         # Windows alternative: UAC elevation + backup + full 16MB flash
 ├─ X_F8V50.bat / X_F8V50_NOBACKUP.bat   # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
 └─ bak/

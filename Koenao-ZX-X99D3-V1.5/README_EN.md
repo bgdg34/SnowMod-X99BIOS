@@ -55,8 +55,8 @@ Deeply customized from the KOENAO `ZX-X99D3 V1.5` stock 8 MB pure BIOS Region im
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win11 Microcode Safe Bypass
-- Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`Y`** to enable the Microsoft-signed microcode bypass (press `R` anytime to restore; **never directly delete `System32\mcupdate_GenuineIntel.dll`**).
+### Step 3: Enable Win10/11 Microcode Safe Bypass
+- Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`Y`** to enable the Microsoft-signed microcode bypass (press `R` anytime to restore; **never directly delete `System32\mcupdate_GenuineIntel.dll`**).
 
 ---
 
@@ -90,7 +90,7 @@ Koenao-ZX-X99D3-V1.5/
 ├─ ZXD3V15ZH_DEF_8M.bin                  # Stock-defaults 8MB BIOS-only region (legacy GPU compatible)
 ├─ FLASH_WINDOWS_ZXD3V15_BIOS_ONLY.bat   # Windows preferred: elevation + backup + 8MB verify + -bios flash + read-back verify
 ├─ X_ZXD3V15_BIOS_ONLY.bat               # DOS: backup + fpt -f ZXD3V15ZH_8M.bin -bios
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Win11 microcode bypass toggle
+├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Win10/11 microcode bypass toggle
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md
 └─ bak/

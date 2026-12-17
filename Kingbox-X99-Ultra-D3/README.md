@@ -54,9 +54,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Win11 微码安全旁路
+### 第三步：开启 Win10/11 微码安全旁路
 
-1. 进入 Windows 后，双击（或右键以管理员身份运行） **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（防止 Win11 24H2/25H2 系统自动更新微码导致鸡血失效；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+1. 进入 Windows 后，双击（或右键以管理员身份运行） **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（防止 Win10/11 系统自动更新微码导致鸡血失效；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 2. 本版使用原厂原生 `PciBus` ReBAR 引擎，**无需运行 `ReBarState.exe`**。
 3. **重启电脑**，打开 HWiNFO / CPU-Z / GPU-Z 即可查看全核睿频、三路负压与 ReBAR 状态。
 
@@ -73,7 +73,7 @@
    `fptw64.exe -f BACKUP_BIOS_PRE_KBD3.BIN -bios`
 2. **方式二（刷回原厂 8 MB 底包）**：使用 [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom)（可将其复制到当前目录，或直接指定路径），**务必带上 `-bios` 参数**：
    `fptw64.exe -f X9UD3001_8M.rom -bios`
-3. **还原 Win11 原版微码**：运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+3. **还原 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
 
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
@@ -111,7 +111,7 @@ Kingbox-X99-Ultra-D3/
 ├─ KBD3ZH_DEF_8M.bin                    # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ FLASH_WINDOWS_KBD3_BIOS_ONLY.bat     # Windows 首选：提权 + 备份 + 8MB 校验 + -bios 刷写 + 回读校验
 ├─ X_KBD3_BIOS_ONLY.bat                 # DOS：备份 + fpt -f KBD3ZH_8M.bin -bios
-├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
 └─ bak/

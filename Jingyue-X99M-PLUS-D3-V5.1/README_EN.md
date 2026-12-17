@@ -13,7 +13,7 @@ Deeply customized based on the GitHub Discussion #54 upload package `X99M-PLUS.D
 * **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting (`SnowMod v5.1`)**: No external EFI driver required — built-in `A134C001` v5.1 engine (paired with the 3-site `PpmInitialize` anti-overwrite patch) lets you directly tune Core (IA), Ring/Cache (CLR), and Uncore/System Agent (SA) negative voltage offsets (`5–110 mV`) and power limits/multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in; this board has no stock S3 sleep module, so `ACPI Sleep State` stays disabled and S3 resume is not enabled.
 * **Stock Native ReBAR Out of the Box (No Tool Needed)**: Retains the stock native `PciBus` ReBAR engine (disassembly-verified to read `Setup[0x47]` / `Setup[0x48]`), with `Above 4G Decoding` and `Re-Size BAR Support` enabled and `CSM` disabled by default on the Sweet-Spot build — works immediately after clearing CMOS, with **no need to run `ReBarState.exe`**.
 * **Hidden Menus Unlocked + Out-of-the-Box Stability Tuning**: Unlocks `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`), and tunes C-State (C2 Package limit, C3/C6 disabled), PCIe ASPM/L1 power-saving disabled, and fast boot with MemTest disabled.
-* **Win11 Anti-BSOD Microcode Toggle Included**: Includes a Microsoft-signed microcode bypass script, fully compatible with Win11 24H2 / 25H2.
+* **Win10/11 Anti-BSOD Microcode Toggle Included**: Includes a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
 
 ---
 
@@ -59,9 +59,9 @@ Deeply customized based on the GitHub Discussion #54 upload package `X99M-PLUS.D
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win11 Microcode Safe Bypass & Verify
+### Step 3: Enable Win10/11 Microcode Safe Bypass & Verify
 
-1. Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win11 24H2/25H2 will enter an automatic repair BSOD boot loop).
+1. Once in Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win10/11 will enter an automatic repair BSOD boot loop).
 2. This build uses the native `PciBus` ReBAR engine, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z (or run `SNOWMOD_DIAG.bat` to generate a read-only check-in diagnostic report).
 
 ---
@@ -81,7 +81,7 @@ A: Check the following in order:
 A:
 * **Restore pre-flash backup** (recommended): From an elevated terminal in an ASCII-only folder, run `fptw64.exe -f BACKUP_BIOS_PRE_JYMPD3V5.BIN -bios`.
 * **Restore stock 16MB image**: Copy [`bak/X9MP2014_D3.bin`](bak/X9MP2014_D3.bin) to the current directory and run `fptw64.exe -f X9MP2014_D3.bin` in an elevated terminal (or write via SPI programmer).
-* **Restore original Win11 microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -129,7 +129,7 @@ Jingyue-X99M-PLUS-D3-V5.1/
 ├─ FLASH_WINDOWS_JYMPD3V5_BIOS_ONLY.bat    # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
 ├─ FLASH_WINDOWS_JYMPD3V5_FULL.bat         # Windows alternative: UAC elevation + backup + full 16MB flash
 ├─ X_JYMPD3V5.bat / X_JYMPD3V5_NOBACKUP.bat # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat               # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat               # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md                # Chinese & English documentation
 └─ bak/

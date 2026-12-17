@@ -13,7 +13,7 @@ Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BI
 - **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & S3 Resume**: Integrates `A134C001` v5.1, `F8dpMpAll` dual-socket sync driver, and `A134S3Pei` S3 resume driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, clamped at `300W/350W`) work from the BIOS menu; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
 - **Stock Native Resizable BAR (No Tool Required)**: Uses the stock `PciBus` (`69,312 B`) native ReBAR engine (PCIe ExtCap `0x15` enumeration); the Sweet-Spot variant enables `Above 4G Decoding`, `Re-Size BAR Support`, and `UEFI OpROM` with `CSM` disabled by default.
 - **Microcode Cleanup & Hidden Menu Unlocks**: Removes `0x306F2` from `FV[2]` microcode (`17088572`) while preserving E5 v4 `0x0406F1`, `MPDT`, and `FIT`; unlocks `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`.
-- **Win11 24H2/25H2 Microcode Safe Bypass**: Bundles `WIN11_MCUPDATE_TOGGLE.bat` using a Microsoft WHQL-signed placeholder.
+- **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat` using a Microsoft WHQL-signed placeholder.
 
 ---
 
@@ -33,7 +33,7 @@ Deeply customized based on the official HUANANZHI **X99-F8D PLUS V1.3** stock BI
 
 1. Extract to a **short ASCII-only path** (e.g., `D:\F8DP\`), right-click **`FLASH_WINDOWS_F8DP_BIOS_ONLY.bat`** → **Run as administrator**, select **`1`** (or **`2`**), and confirm with **`Y`**. (Full 16 MB: `FLASH_WINDOWS_F8DP_FULL.bat`; DOS: `X_F8DP.bat`.)
 2. Power off and clear CMOS (or press `F3` → `F4` in BIOS), then tune **`Intel 平台设置 → 超频设置`** (`F8dpMpAll` automatically syncs to both CPUs). **`偏移符号` (`Offset Prefix`) MUST be `[-]`**.
-3. Windows 11 users running E5 v3 turbo unlock should run **`WIN11_MCUPDATE_TOGGLE.bat`** as Administrator and press **`Y`**.
+3. Windows 10/11 users running E5 v3 turbo unlock should run **`WIN10_11_MCUPDATE_TOGGLE.bat`** as Administrator and press **`Y`**.
 
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning**: `v5.1` defaults `PL1 / PL2` to **`Auto`** (CPU factory fused TDP) and **`PL1 Tau` to `1 s`**. Raising PL1/PL2 wattage and extending `PL1 Tau` (e.g., `56 s`) increases heat rapidly — never stress weak or poorly cooled VRMs blindly.

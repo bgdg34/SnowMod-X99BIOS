@@ -13,7 +13,7 @@ Deeply customized based on the JINGSHA `X99 V1.0` stock 2023 new-revision base i
 * **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolt**: No external EFI driver needed—built-in `A134C001` v5 engine + `Js8d3MpAll` (`425CA10D`, `7,794 B`, supporting single-socket skip and dual-socket Socket 1 sync) paired with the 3-site `PpmInitialize` safety patch (preventing power limit and ratio lockouts). Tune Core (IA), Cache/Ring (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`, `5 mV` steps) and power limits/ratios directly in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs also work drop-in.
 * **Built-In Native ReBAR (Single-Toggle Linked, Tool-Free)**: Integrates the sibling `KLX99017` (`Jingsha-X99-8D3`, `Setup=0x70`, `Above 4G = Setup[0x39]`), linked to **`大于 4G 地址解码` (`Above 4G Decoding`)**, active out of the box after clearing CMOS—**no need to run `ReBarState.exe`** (having no standalone ReBAR option in the BIOS menu is by design).
 * **Hidden Menus Unlocked + Out-of-the-Box Stability Tuning**: Unlocks `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), `XE 倍频限制` (`XE Ratio Limit`), and `内存时序与电压手动调节` (`Memory Timings & Voltage Override`); tunes C-States by default (Package C2 limit, C3/C6 disabled), disables PCIe ASPM/L1 power saving, and disables MemTest for fast boot, reducing undervolt idle freezes and GPU drop-outs.
-* **Win11 Anti-BSOD Microcode Toggle Included**: Bundled with a Microsoft-signed microcode bypass script, fully compatible with Windows 11 24H2 / 25H2.
+* **Win10/11 Anti-BSOD Microcode Toggle Included**: Bundled with a Microsoft-signed microcode bypass script, fully compatible with Windows 10/11.
 
 ---
 
@@ -59,9 +59,9 @@ Deeply customized based on the JINGSHA `X99 V1.0` stock 2023 new-revision base i
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win11 Microcode Bypass & Verify
+### Step 3: Enable Win10/11 Microcode Bypass & Verify
 
-1. After booting into Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as Administrator, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Windows 11 24H2/25H2 will enter an Automatic Repair BSOD loop).
+1. After booting into Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → Run as Administrator, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Windows 10/11 will enter an Automatic Repair BSOD loop).
 2. This build includes native `PciBus` ReBAR—**no need to run `ReBarState.exe`**. After rebooting, check CPU-Z / HWiNFO / GPU-Z to confirm all-core turbo unlock, undervolt, and `Resizable BAR = Enabled`.
 
 ---
@@ -84,7 +84,7 @@ A: Check the following in order:
 A:
 * **Restore pre-flash backup** (recommended): In an Administrator terminal inside a short ASCII-only directory, run `fptw64.exe -f BACKUP_BIOS_PRE_JSV10.BIN -bios`.
 * **Restore stock 16MB base image**: Copy [`bak/jingsha_x99_orig.bin`](bak/jingsha_x99_orig.bin) to the current directory and run `fptw64.exe -f jingsha_x99_orig.bin` as Administrator.
-* **Restore Win11 stock microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`R`** for one-click restoration.
+* **Restore Win10/11 stock microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** for one-click restoration.
 
 ---
 
@@ -132,7 +132,7 @@ Jingsha-X99-V1.0/
 ├─ FLASH_WINDOWS_JSV10_BIOS_ONLY.bat    # Windows primary: elevate + backup + flash 8MB BIOS region only + read-back verify
 ├─ FLASH_WINDOWS_JSV10_FULL.bat         # Windows fallback: elevate + backup + full 16MB flash
 ├─ X_JSV10.bat / X_JSV10_NOBACKUP.bat   # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
 └─ bak/

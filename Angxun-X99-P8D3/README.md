@@ -13,7 +13,7 @@
 - **E5 v3 全核鸡血 + IA/CLR/SA 三路负压 + 功耗墙解耦**：内置 `A134C001` v5 全动态引擎，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并同步 PCU CSR 与 `PpmInitialize` 解耦（默认兜底 `205W/230W`，上限 `300W/350W`）；插 E5 v4 自动保留调压并跳过倍频解锁。
 - **原厂原生 Resizable BAR**：原厂 `PciBus` 已原生支持 ReBAR 并完成重定位适配，默认启用 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`，无需运行 `ReBarState.exe` 与 `ReBarDxe`。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频菜单（原厂已开放内存时序）；另附原版默认版镜像兼容无 GOP 老显卡。
-- **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
 
@@ -59,11 +59,11 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
+### 第 3 步：开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
 > 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
 
-1. 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+1. 进入 Windows 后，右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 2. 重启电脑，打开 **HWiNFO / CPU-Z / GPU-Z** 确认全核睿频、三路负压与 Resizable BAR 均已生效（无需运行 `ReBarState.exe`）。
 
 ---
@@ -80,7 +80,7 @@
 - **Q：怎么回退到刷机前或官方原厂底包？**
   - **回退到刷机前备份（推荐）**：以管理员身份打开命令行进入套件目录，使用自动生成的备份文件执行 `fptw64.exe -f BACKUP_BIOS_PRE_P8D3.BIN -bios`。
   - **回退到官方原厂底包**：将 [`bak/XP8D3005.bin`](bak/XP8D3005.bin) 复制到套件根目录并执行 `fptw64.exe -f XP8D3005.bin`。
-  - **还原 Win11 原版 Intel 微码**：再次运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+  - **还原 Win10/11 原版 Intel 微码**：再次运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
 
 ---
 
@@ -127,7 +127,7 @@ Angxun-X99-P8D3/
 ├─ FLASH_WINDOWS_P8D3_BIOS_ONLY.bat     # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_P8D3_FULL.bat          # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_P8D3.bat / X_P8D3_NOBACKUP.bat     # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档
 └─ bak/

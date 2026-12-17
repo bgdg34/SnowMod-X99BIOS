@@ -13,7 +13,7 @@ Deeply customized based on the official "mass-production BIOS" [`bak/J9984402_st
 - **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.1 main engine (`IntelSetup = 0x17C5`, diagnostic variable `Jy8d4A134Dig`) and the synchronous dual-socket companion `Jy8d4MpAll`, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, manual cap `300W/350W`) work from the BIOS menu; **configure once in BIOS and it applies synchronously to both CPUs**; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
 - **Stock Native Resizable BAR Out of the Box (No Tool Required)**: Leaves the **stock `PciBus` untouched** (native ReBAR), bound directly to **`Above 4G Decoding @ Setup[0x0034]`** and **`Re-Size BAR Support @ Setup[0x0035]`**; the Sweet-Spot variant enables both by default with `CSM Support @ Setup[0x0060]` disabled, and **no `ReBarState.exe` is needed**.
 - **Hidden Menus Unlocked + Stock Defaults Preserved**: Unlocks `0x03F0` (`OverClocking Feature`), `0x007D` (`Page Policy`), `0x007E` (`Memory Training`), and `0x0381` (`XE Ratio Limit`); stock `Form 0x0081` (`Memory Timings & Voltage Override`) is already open; the Sweet-Spot variant syncs `Overclocking Lock = Disable`, `Storage/Video = UEFI`, Package `C2`, disables `C3`/`C6`/`DMI ASPM`, and sets `Offset Prefix = [-]` (`L1 Substates`/`MemTest` are already disabled in stock defaults), while `_DEF` keeps stock CSM enabled and other stock defaults; stock `ACPI Sleep State = Suspend Disabled` (`Setup[0x0022]=0`) is fully preserved (stock `Setup` has no S3 sleep option).
-- **Win11 24H2/25H2 Microcode Safe Bypass**: Bundles `WIN11_MCUPDATE_TOGGLE.bat` using a Microsoft WHQL-signed placeholder, avoiding the boot-repair loop caused by directly deleting files.
+- **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat` using a Microsoft WHQL-signed placeholder, avoiding the boot-repair loop caused by directly deleting files.
 
 ---
 
@@ -61,9 +61,9 @@ Deeply customized based on the official "mass-production BIOS" [`bak/J9984402_st
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage, manual cap `300W / 350W` on this build) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Win11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
+### Step 3: Win10/11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
 
-1. Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win11 24H2/25H2 will enter an automatic repair BSOD boot loop). E5 v4 CPUs or Linux / ESXi hosts can skip this step.
+1. Once in Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win10/11 will enter an automatic repair BSOD boot loop). E5 v4 CPUs or Linux / ESXi hosts can skip this step.
 2. This build uses the stock native `PciBus` ReBAR engine, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -91,7 +91,7 @@ A: This board exposes `Wake on LAN` (`IntelSetup[0xE4]`, stock default `Disabled
 A:
 * **Restore pre-flash backup** (recommended): From an elevated terminal in an ASCII-only folder, run `fptw64.exe -f BACKUP_BIOS_PRE_JY8D4.BIN -bios` (if you used the full 16 MB script, the backup file is `BACKUP_PRE_JY8D4.BIN`; run `fptw64.exe -f BACKUP_PRE_JY8D4.BIN`).
 * **Restore stock 16 MB image**: Copy [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) to the current directory and run `fptw64.exe -f J9984402_stock.bin` in an elevated terminal (or write via SPI programmer).
-* **Restore original Win11 microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -140,7 +140,7 @@ Jingyue-X99-8D4-2.5G-V1.41/
 ├─ FLASH_WINDOWS_JY8D4_BIOS_ONLY.bat     # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
 ├─ FLASH_WINDOWS_JY8D4_FULL.bat          # Windows alternative: UAC elevation + backup + full 16MB flash
 ├─ X_JY8D4.bat / X_JY8D4_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat             # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # Chinese & English documentation
 └─ bak/

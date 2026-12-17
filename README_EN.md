@@ -33,7 +33,7 @@
 * ⚡ **Dynamic Turbo Unlock + 3-Rail IA/CLR/SA Undervolt + S3 Resume Persistence (`v5.1`)**: All **69 boards** (including the 7 previously Classic-primary community-verified boards `X99-AD3`, `X99M-PLUS D3 V4.1`, `X99-TI D3/D4 PLUS`, `X99-XD3`, `X99-DD31 V1.1`, `X99-PF7`, and `X99-QD4`, with redundant `*_V5` variants removed) are now unified on **`SnowMod v5.1`** (`A134C001` v5.1 + 32-bit XIP `A134S3Pei` S3 resume restorer in `FV[2]` + unified 3-site `PpmInitialize` patch, except `X99-QD4`, `X99D4M4`, and `X99M-DM3 V3.2` which retain stock `PpmInitialize` for hardware compatibility; dual-socket companions `F8dp12MpAll` / `F8dpMpAll` / `F8dv2MpAll` / `T8d24MpAll` / `Jy8d4MpAll` / `Dd41MpAll` / `Dd31MpAll` / `J8d3MpAll` / `Js8d3MpAll` also mirror Socket-1 PCU CSR `Tau`), enabling direct BIOS-level **IA (Core)**, **CLR (Ring/Cache)**, and **Uncore (SA)** `[-]` negative voltage offsets (`5–110 mV`), IFR PL1/PL2 (default **`Auto`** matching stock behavior, running at CPU factory fused TDP `1.0x / 1.2x` from `MSR 0x614`, with `300W / 350W` clamp when manually set), **PL1 `Tau` time window (`1–56 s`)**, and direct **`SVID Support`** control, with `ACPI Sleep State = S3` enabled out-of-the-box on S3-capable boards. See [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md) for the full 69-board convergence matrix.
 * 🔓 **Hidden OC & Memory Menus Unlocked**: Exposes `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and `Memory Timings & Voltage Override`, with PCIe ASPM/L1 and memory stability defaults tuned on supported boards.
 * 🚀 **Native ReBAR First**: Most builds keep or transplant the native `PciBus` engine linked to `Above 4G Decoding` (no `ReBarState.exe` needed, survives CMOS clear); legacy bases (`X99-TF V3.0` initial build, `X99-PF7`) use `ReBarDxe + ReBarState.exe`.
-* 🛠️ **Microcode Cleanup & One-Click Flash Kits**: Newer builds clean redundant Haswell-EP (`0x306F2`) microcode and update the FIT table (preserving Broadwell-EP V4 microcode). Every board directory bundles both 16MB `.ROM` and 8MB `*_8M.bin` images, FPT tools, `*_BIOS_ONLY.bat` / `*_FULL.bat`, `WIN11_MCUPDATE_TOGGLE.bat`, and a `bak/` folder with the stock/base image.
+* 🛠️ **Microcode Cleanup & One-Click Flash Kits**: Newer builds clean redundant Haswell-EP (`0x306F2`) microcode and update the FIT table (preserving Broadwell-EP V4 microcode). Every board directory bundles both 16MB `.ROM` and 8MB `*_8M.bin` images, FPT tools, `*_BIOS_ONLY.bat` / `*_FULL.bat`, `WIN10_11_MCUPDATE_TOGGLE.bat`, and a `bak/` folder with the stock/base image.
 
 ---
 
@@ -41,7 +41,7 @@
 
 1. **[Step 1 | Flash BIOS & Clear CMOS](#step-1-flash)**: Verify your board revision & `$FID` below (**HUANANZHI X99-TF V1/V2/V3 must NEVER cross-flash with V6.0**), download `*-flash-kit.zip`, and run **`*_BIOS_ONLY.bat` as Administrator** (`[1]` Sweet-Spot for modern UEFI GPUs, or `[2]` `_DEF` for non-GOP/legacy/MBR setups), then clear CMOS or load Optimized Defaults.
 2. **[Step 2 | BIOS Undervolt, Power Limits & SVID](#step-2-bios-tuning)**: Enter **`Intel 平台设置`** (`[IntelRCSetup]`) to set IA/CLR/SA negative offsets (**verify Prefix is `[-]`**), and optionally raise `PL1/PL2`, `Long Dur Time Window`, or disable `SVID` per your VRM capability (note: stock `v5.1` disables power spoofing by default, so initial FPU clocks run lower than community S3-mod packs — see details below).
-3. **[Step 3 | Windows Microcode Bypass (E5 v3 Required)](#step-3-windows-microcode)**: Run **`WIN11_MCUPDATE_TOGGLE.bat` as Administrator**, press `Y` to enable the Microsoft-signed bypass, and reboot (**NEVER manually delete the DLL**; skip for E5 v4).
+3. **[Step 3 | Windows Microcode Bypass (E5 v3 Required)](#step-3-windows-microcode)**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat` as Administrator**, press `Y` to enable the Microsoft-signed bypass, and reboot (**NEVER manually delete the DLL**; skip for E5 v4).
 4. **[Step 4 | Verify & Stress-Test (Full Load + Idle)](#step-4-stress-test)**: Confirm microcode bypass, all-core turbo, undervolt, and ReBAR via `SNOWMOD_DIAG.bat` / HWiNFO / GPU-Z, then validate stability under **Cinebench / AIDA64 FPU load AND daily idle/transient/S3 sleep switching**.
 
 > ✅ **Player Verification & Feedback**: Flashed successfully or hit an issue? Share your hardware setup, boot status, and test results to help upgrade `⚠️ Untested` boards to `✅ Community-tested`!
@@ -1311,9 +1311,9 @@ All SnowMod firmware standardizes the top-level `IntelRCSetup` tab as **`Intel �
 > [!WARNING]
 > Even after removing `0x306F2` from BIOS, Windows dynamically loads newer Haswell-EP microcode on boot via `System32\mcupdate_GenuineIntel.dll`, disabling E5 v3 all-core turbo and OC Mailbox undervolting inside the OS. **E5 v4 (Broadwell-EP) users should skip this step.**
 
-1. In Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** in your board folder → **Run as Administrator**.
+1. In Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** in your board folder → **Run as Administrator**.
 2. Press **`Y`** when prompted. The script safely overlays `mcupdate_GenuineIntel.dll` in-place with Microsoft WHQL-signed `mcupdate_AuthenticAMD.dll`, creates dual backups, and preserves `TrustedInstaller` ownership (press **`R`** anytime to restore losslessly).
-3. **Reboot Windows** for the bypass to take effect. **NEVER manually delete or rename `mcupdate_GenuineIntel.dll`** — doing so triggers a BSOD boot-repair loop on Win11 24H2 / 25H2.
+3. **Reboot Windows** for the bypass to take effect. **NEVER manually delete or rename `mcupdate_GenuineIntel.dll`** — doing so triggers a BSOD boot-repair loop on Win10/11.
 
 <a id="step-4-stress-test"></a>
 

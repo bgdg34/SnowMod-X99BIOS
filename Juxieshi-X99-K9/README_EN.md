@@ -13,7 +13,7 @@ Deeply customized based on the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin`
 * **E5 v3 All-Core Turbo Unlock + Independent IA/CLR/SA Undervolting**: No external EFI drivers required—built-in `A134C001` v5 engine (paired with the 3-site `PpmInitialize` safety patch to prevent locking power limits and multipliers) lets you directly adjust Core (IA), Ring/Cache (CLR), and Uncore (SA) negative voltage offsets (`5–110 mV`, `5 mV` steps) plus power limits and multipliers in BIOS, starting safely at `0 mV` by default; E5 v4 CPUs are also plug-and-play.
 * **Stock Native ReBAR Out of the Box (No External Tool Needed)**: Keeps the stock native `PciBus` ReBAR engine, enables `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) and disables `CSM` by default, taking effect immediately after clearing CMOS—**no need to run `ReBarState.exe`**.
 * **Hidden Menu Unlocks + Out-of-the-Box Stability Tuning**: Unlocks `超频设置` (`OverClocking Feature`), `页面策略` (`Page Policy`), `内存训练` (`Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) (as well as `内存时序与电压手动调节` / `Memory Timings & Voltage Override`), with default C-State tuning (Package C2 limit, C3/C6 disabled), PCIe ASPM/L1 power saving disabled, and MemTest disabled for faster boot—reducing idle freeze and GPU-drop risks under undervolting.
-* **Companion Win11 Anti-BSOD Microcode Toggle**: Includes a Microsoft-signed microcode bypass script, fully compatible with Win11 24H2 / 25H2.
+* **Companion Win10/11 Anti-BSOD Microcode Toggle**: Includes a Microsoft-signed microcode bypass script, fully compatible with Win10/11.
 
 ---
 
@@ -59,9 +59,9 @@ Deeply customized based on the MACHINIST `X99-K9 D4` stock image `X99K9D450.bin`
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win11 Microcode Safe Bypass & Verify
+### Step 3: Enable Win10/11 Microcode Safe Bypass & Verify
 
-1. In Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as administrator, and press **`Y`** to enable the Microsoft-signed microcode bypass (**never directly delete `System32\mcupdate_GenuineIntel.dll`**, or Win11 24H2/25H2 will enter a Startup Repair BSOD loop).
+1. In Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → Run as administrator, and press **`Y`** to enable the Microsoft-signed microcode bypass (**never directly delete `System32\mcupdate_GenuineIntel.dll`**, or Win10/11 will enter a Startup Repair BSOD loop).
 2. This build includes native `PciBus` ReBAR—**no need to run `ReBarState.exe`**. After rebooting, confirm all-core turbo unlock, voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -81,7 +81,7 @@ A: Check in order:
 A:
 * **Restore pre-flash backup** (most recommended): In an ASCII-only directory, run `fptw64.exe -f BACKUP_BIOS_PRE_K9D4.BIN -bios` in an Administrator terminal.
 * **Restore stock 16MB image**: Copy [`bak/X99K9D450.bin`](bak/X99K9D450.bin) to the current directory and run `fptw64.exe -f X99K9D450.bin` in an Administrator terminal.
-* **Restore stock Win11 microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`R`** to revert cleanly in one click.
+* **Restore stock Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to revert cleanly in one click.
 
 ---
 
@@ -128,7 +128,7 @@ Juxieshi-X99-K9/
 ├─ FLASH_WINDOWS_K9D4_BIOS_ONLY.bat    # Windows preferred: elevation + backup + 8MB BIOS-only flash + read-back verify
 ├─ FLASH_WINDOWS_K9D4_FULL.bat         # Windows fallback: elevation + backup + full 16MB flash
 ├─ X_K9D4.bat / X_K9D4_NOBACKUP.bat   # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
 └─ bak/

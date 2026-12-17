@@ -17,7 +17,7 @@
 - 🚀 **原生 ReBAR 开箱即用（免外挂工具）**：移植自 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 的原生 ReBAR `PciBus` 驱动，已重定位至本板 `Setup=0x4F` 并绑定 `Above 4G Decoding = Setup[0x17]`；甜点版默认开启 `Above 4G` 与 `ReBAR` 并关闭 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频与内存菜单**：解锁隐藏超频/页面策略/内存训练/XE 倍频限制等菜单，扩容 `Platform` `.rsrc` 空间并平移 `.reloc`，补齐 `Form 0x0081`（内存时序与电压手动调节）并同步 `$SPF` 指针与 `CONTROL_INFO`。
 - 🛡️ **开箱甜点调优 + 双版选择**：清理原机脏 NVRAM 为纯净单 `StdDefaults`；将 `GraphicsConsole` 与 `CsmVideo` Mode 0 从 `640×480` 修正为 `800×600`；`Overclocking Lock` 反向修正（`RAW=1`，即解锁状态）、OpROM 统一为 UEFI、启用 `C2` 并禁用 `C3/C6` 与 ASPM。原厂 IFR `ACPI Sleep State` 仅提供 `Suspend Disabled`（`has_s3_option=false`），甜点版保持原厂默认；另提供 **`ZXD3V12ZH_DEF_8M.bin`** 原版默认伴随版，兼容 **老显卡 / 无 GOP 显卡**。
-- 🛡️ **配套 Win11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN11_MCUPDATE_TOGGLE.bat`，兼容 Win11 24H2 / 25H2。
+- 🛡️ **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`，兼容 Win10/11。
 
 ---
 
@@ -63,9 +63,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Win11 微码安全旁路与验证
+### 第三步：开启 Win10/11 微码安全旁路与验证
 
-1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
+1. 进 Windows 后右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。
 2. 本版已内置移植的原生 ReBAR `PciBus`，**无需运行 `ReBarState.exe`**。重启电脑后在 CPU-Z / HWiNFO / GPU-Z 中确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -85,7 +85,7 @@ A：请依次检查：
 A：
 * **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f <脚本生成的原机备份文件> -bios`。
 * **退回原厂 8MB 底包**：将 [`bak/ZX_X99D3V1.2.rom`](bak/ZX_X99D3V1.2.rom) 复制到当前目录后，管理员终端执行 `fptw64.exe -f ZX_X99D3V1.2.rom -bios`。
-* **恢复 Win11 原版微码**：运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -124,7 +124,7 @@ Koenao-ZX-X99D3-V1.2/
 ├─ ZXD3V12ZH_DEF_8M.bin                   # 原版默认版 8MB 纯 BIOS Region（老显卡/矿卡兼容）
 ├─ FLASH_WINDOWS_ZXD3V12_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 校验 + -bios 刷写 + 回读校验
 ├─ X_ZXD3V12_BIOS_ONLY.bat                # DOS：备份 + fpt -f ... -bios 刷写
-├─ WIN11_MCUPDATE_TOGGLE.bat              # Win11 24H2/25H2 微软签名微码旁路开关
+├─ WIN10_11_MCUPDATE_TOGGLE.bat              # Win10/11 微软签名微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # 中英文说明文档
 └─ bak/

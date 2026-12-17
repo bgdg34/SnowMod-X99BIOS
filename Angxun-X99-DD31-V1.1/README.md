@@ -13,7 +13,7 @@
 - **双路全动态 E5 v3 鸡血 + IA/CLR 独立负压**：内置 `A134C001` 主引擎与 `Dd31MpAll` 双路伴随驱动，插双颗 CPU 时自动同步两路核心睿频、功耗墙与 IA/CLR 独立负压（`20–110 mV`）；单路自动跳过远端同步，插 E5 v4 自动保留调压并跳过倍频解锁。
 - **官方原生 Resizable BAR**：原厂 `PciBus` 已原生支持 ReBAR，固件内默认启用 `Above 4G` 与 `Resizable BAR` 并关闭 `CSM`，无需运行 `ReBarState.exe`，清 CMOS 后依然有效。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6` 防止低负载掉压冻屏，同时解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
-- **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
 
@@ -58,11 +58,11 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
+### 第 3 步：开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
 > 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
 
-1. 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+1. 进入 Windows 后，右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 2. 重启电脑，打开 **HWiNFO / CPU-Z / GPU-Z** 确认双路全核睿频、IA/CLR 负压与 Resizable BAR 均已生效（无需运行 `ReBarState.exe`）。
 
 ---
@@ -79,7 +79,7 @@
 - **Q：怎么回退到刷机前或官方原厂底包？**
   - **回退到刷机前备份（推荐）**：以管理员身份打开命令行进入套件目录，使用自动生成的备份文件执行 `fptw64.exe -f BACKUP_BIOS_PRE_DD31.BIN -bios`。
   - **回退到官方原厂底包**：将 [`bak/X9D31005.bin`](bak/X9D31005.bin) 复制到套件根目录并执行 `fptw64.exe -f X9D31005.bin`。
-  - **还原 Win11 原版 Intel 微码**：再次运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+  - **还原 Win10/11 原版 Intel 微码**：再次运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
 
 ---
 
@@ -119,7 +119,7 @@
    - `ACPI Sleep State (S3) = Disabled`（`0x002A = 0`）
 8. **原版默认版（`DD31ZH_DEF_8M.bin` / `DD31ZH_DEF.ROM`）**：
    - 完整保留全部魔改功能（中英对照与批注界面 + SimSun 16px 字库、`A134C001`/双路调压、微码精简、原生 ReBAR、隐藏菜单解锁与品牌印记），同时将四重默认存储**全量恢复为原厂默认设置**（默认开启 CSM、关闭 Above 4G/ReBAR 等），专为**关闭 CSM 后无法显示的老显卡 / 无 GOP 显卡**提供开箱兼容。
-9. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
+9. **Windows 10/11 微软签名级微码安全旁路 (`WIN10_11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
 
 ### 社区实机验证案例
@@ -150,7 +150,7 @@ Angxun-X99-DD31-V1.1/
 ├─ FLASH_WINDOWS_DD31_BIOS_ONLY.bat    # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_DD31_FULL.bat         # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_DD31.bat / X_DD31_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
 └─ bak/

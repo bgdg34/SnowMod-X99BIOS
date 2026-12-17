@@ -12,7 +12,7 @@
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 907 字形 `SimSun 16px` 点阵字库，全部字符 0 缺字、0 术语黑名单命中，保留原厂 `SOYO / X99E-D3` 型号标识与 SnowMod 品牌印记。
 - 🚀 **原厂原生 ReBAR 开箱即用**：保留原厂原生 `PciBus` ReBAR 引擎并默认开启，清 CMOS 后自动生效，**无需运行 `ReBarState.exe`**。
 - 🔓 **解锁隐藏超频菜单**：开放 `超频设置`、`页面策略`、`内存训练`、`XE 倍频限制`、`SOCKET RAPL Config` 与 `CPU C State` 隐藏限制（原厂已开放内存时序与电压调节）。
-- 🛡️ **开箱甜点调优 + Win11 微码安全旁路**：默认关闭 CSM、优化 C2 状态与 PCIe L1/ASPM 稳定性，关掉 S3 睡眠防止唤醒丢设置；配套 `WIN11_MCUPDATE_TOGGLE.bat` 一键安全旁路 Win11 24H2/25H2 系统微码。
+- 🛡️ **开箱甜点调优 + Win10/11 微码安全旁路**：默认关闭 CSM、优化 C2 状态与 PCIe L1/ASPM 稳定性，关掉 S3 睡眠防止唤醒丢设置；配套 `WIN10_11_MCUPDATE_TOGGLE.bat` 一键安全旁路 Win10/11 系统微码。
 
 ## ⚠️ 刷前必看
 
@@ -54,9 +54,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Win11 微码安全旁路
+### 第三步：开启 Win10/11 微码安全旁路
 
-1. 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（避免 Win11 24H2/25H2 自动加载微码导致鸡血失效；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+1. 进入 Windows 后，右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（避免 Win10/11 自动加载微码导致鸡血失效；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 2. 本版使用原厂原生 `PciBus` ReBAR 引擎，**无需运行 `ReBarState.exe`**。
 3. **重启电脑**，打开 HWiNFO / CPU-Z / GPU-Z 即可确认全核睿频、三路负压与 ReBAR 全部生效。
 
@@ -73,7 +73,7 @@
    `fptw64.exe -f BACKUP_BIOS_PRE_X99ED3.BIN -bios`
 2. **方式二（刷回原厂 16 MB 底包）**：将 [`bak/x9p31003-soyo.bin`](bak/x9p31003-soyo.bin) 复制到当前纯英文目录，用管理员终端执行：
    `fptw64.exe -f x9p31003-soyo.bin`
-3. **还原 Win11 原版微码**：运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+3. **还原 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
 
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
@@ -119,7 +119,7 @@ Soyo-X99E-D3/
 ├─ FLASH_WINDOWS_X99ED3_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_X99ED3_FULL.bat         # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_X99ED3.bat / X_X99ED3_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat             # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                             # 本说明文档
 └─ bak/

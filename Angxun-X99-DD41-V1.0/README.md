@@ -13,7 +13,7 @@
 - **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5 主引擎与 `Dd41MpAll` 双路同步驱动，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认兜底 `205W/230W`，上限 `300W/350W`）可按菜单生效；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **单开关原生 Resizable BAR**：移植同源 `X99-DD31` 原生 `PciBus` ReBAR 引擎并绑定至 `Above 4G Decoding`（菜单内无单独 ReBAR 项属正常设计），开箱默认开启并关闭 `CSM`，无需运行 `ReBarState.exe`。
 - **开箱即用稳定性调优**：默认开启超频总开关、默认负压 `0 mV` 零风险起步，封装 C 状态默认设为 `C2` 并关闭 `C3/C6`、关闭 ASPM/L1/MemTest 并解锁隐藏超频与内存菜单；另附原版默认版镜像兼容无 GOP 老显卡。
-- **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
 
@@ -61,11 +61,11 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第 3 步：开启 Win11 微码开关（仅 E5 v3 鸡血需要）
+### 第 3 步：开启 Win10/11 微码开关（仅 E5 v3 鸡血需要）
 
 > 若你使用的是 **E5 v4 处理器**，无需运行微码旁路脚本，可跳过此步直接进系统验证。
 
-1. 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+1. 进入 Windows 后，右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 2. 重启电脑，打开 **HWiNFO / CPU-Z / GPU-Z** 确认双路全核睿频、三路负压与 Resizable BAR 均已生效（无需运行 `ReBarState.exe`）。
 
 ---
@@ -82,7 +82,7 @@
 - **Q：怎么回退到刷机前或官方原厂底包？**
   - **回退到刷机前备份（推荐）**：以管理员身份打开命令行进入套件目录，使用自动生成的备份文件执行 `fptw64.exe -f BACKUP_BIOS_PRE_DD41.BIN -bios`。
   - **回退到官方原厂底包**：将 [`bak/X9D41005.bin`](bak/X9D41005.bin) 复制到套件根目录并执行 `fptw64.exe -f X9D41005.bin`。
-  - **还原 Win11 原版 Intel 微码**：再次运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
+  - **还原 Win10/11 原版 Intel 微码**：再次运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复。
 
 ---
 
@@ -138,8 +138,8 @@
    - **Setup 界面**：`AMITSE.efi` PE `.text` 内两段硬编码 UTF-16LE 常量串原位覆写为 `SnowMod-X99BIOS | Aptio Setup Utility (C) %04x AMI` / `SnowMod-X99BIOS | Aptio V %x.%02x.%04x (C) %04x AMI`（保留 `%04x`、`%x.%02x.%04x` 占位符，尾部 `0x00` 补齐），并重算 PE CheckSum；`AMITSE #23` 开机提示改为 `SnowMod-X99BIOS | 按 <DEL> 进入 BIOS，按 <F7> 进入启动菜单`；`Setup Main` 的 `BIOS Version` 运行期由 SMBIOS Type 0 显示 `SnowMod-DD41-V1.0`；
    - **系统内 SMBIOS**：注入 `SnowModBrandDxe`（`5A90D301-99B1-4C53-A100-536E6F774D6F`，DEPEX 依赖 `EFI_SMBIOS_PROTOCOL`），在 `ReadyToBoot` 通过 `GetNext + UpdateString` 更新 Type 0 Str 1/2/3、Type 1 Str 2/3、**Type 2 仅 Str 3**（保留原厂 `INTEL / X99-DD41` 厂商与型号）与首条 Type 11；`DAF4BF89` 静态表逐字节未改动；
    - **开机 Splash Logo**（`7BB28B99`）：原厂为 `568×151`、`4bpp` BMP（`43,002` 字节）；经与 `Angxun-X99-P8D3` 对比确认其原厂 Logo 与本板**完全一致**（MD5 `72dfdd793d0eed3ca1aeb5fd42dae2f6`），故直接复用 `P8D3ZH.ROM` 中同分辨率/同调色板的 SnowMod 品牌 Logo（MD5 `7f8ba5f632b3c1f0a262b213ae31eea5`）原位替换，像素格式零风险，LZMA 重封装后 FFS `3,536 → 3,856` 字节。
-10. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
-   - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名触发 Win11 签名自检开机修复循环。
+10. **Windows 10/11 微软签名级微码安全旁路 (`WIN10_11_MCUPDATE_TOGGLE.bat`)**：
+   - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名触发 Win10/11 签名自检开机修复循环。
 
 ### 二、实测 `IntelSetup` 偏移（`DataSize = 0x17EC`）
 
@@ -206,7 +206,7 @@ Angxun-X99-DD41-V1.0/
 ├─ FLASH_WINDOWS_DD41_BIOS_ONLY.bat    # Windows 首选：UAC 提权 + 硬件预检 + 备份 + 8MB 硬拦截 + 仅刷 BIOS 区 + fc /b 回读校验
 ├─ FLASH_WINDOWS_DD41_FULL.bat         # Windows 备用：UAC 提权 + 16MB 整片备份与刷写
 ├─ X_DD41.bat / X_DD41_NOBACKUP.bat    # DOS/FreeDOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
 ├─ src/                                # A134C001 / Dd41MpAll / SnowModBrandDxe 源码与 .efi

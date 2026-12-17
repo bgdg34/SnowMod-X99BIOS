@@ -14,7 +14,7 @@
 - **三路独立负压调节（SnowMod v5）**：支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）三路独立负压降压（`5–110 mV`，`5 mV` 步进），默认 `0 mV` 零风险起步且**`偏移符号` 已默认设为 `[-]`**；同时解锁隐藏超频菜单（原厂已开放内存时序调节）。
 - **原厂原生 Resizable BAR 开箱启用（免工具）**：保留原厂原生 `PciBus` ReBAR 引擎，默认开启 `Above 4G` 与 `Re-Size BAR`、关闭 CSM，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，全固件 0 缺字，并保留原厂 SMBIOS 机型识别。
-- **Win11 微码安全旁路**：附带 `WIN11_MCUPDATE_TOGGLE.bat`，微软官方签名替换方案规避 Win11 24H2/25H2 删微码蓝屏修复循环。
+- **Win10/11 微码安全旁路**：附带 `WIN10_11_MCUPDATE_TOGGLE.bat`，微软官方签名替换方案规避 Win10/11 删微码蓝屏修复循环。
 
 ---
 
@@ -60,9 +60,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Win11 微码安全旁路
+### 第三步：开启 Win10/11 微码安全旁路
 
-1. 进入 Windows 后，右键以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 并按 `Y` 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会陷入开机蓝屏修复循环）。
+1. 进入 Windows 后，右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `Y` 启用微软签名微码旁路（**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会陷入开机蓝屏修复循环）。
 2. 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，重启系统后用 GPU-Z 与 HWiNFO 验证即可。
 
 ---
@@ -88,7 +88,7 @@ A：
   ```bat
   fptw64.exe -f X9BD3011.bin
   ```
-- **还原 Windows 原版微码**：运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可一键无损恢复。
+- **还原 Windows 原版微码**：运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可一键无损恢复。
 
 ---
 
@@ -133,7 +133,7 @@ Huananzhi-X99-BD3/
 ├─ FLASH_WINDOWS_BD3_BIOS_ONLY.bat     # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_BD3_FULL.bat          # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_BD3.bat / X_BD3_NOBACKUP.bat      # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
 └─ bak/

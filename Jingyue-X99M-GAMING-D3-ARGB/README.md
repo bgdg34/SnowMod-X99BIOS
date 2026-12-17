@@ -16,7 +16,7 @@
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库（0 缺字、0 空白点阵）。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生内置 Resizable BAR 引擎，本版默认启用 `Above 4G Decoding` 与 `Re-Size BAR Support` 并禁用 `CSM`，清 CMOS 后直接生效，**无需运行 `ReBarState.exe`**。
 - **解锁隐藏超频菜单 + 稳定性默认调优**：解除 `超频功能总开关` 与 `至尊版 (XE) 倍频限制` 的隐藏限制（并保留原厂已开放的内存时序调节菜单）；默认启用 `C2` 封装状态、禁用 `C3/C6` 与多余 PCIe 节能，减少大幅降压轻载掉压冻屏问题。
-- **保留原厂底层 + Win11 微码安全旁路**：前 8 MB（IFD/ME）与官方底包逐字节一致，完整保留原厂 NVRAM、SmartFan 温控与板载网卡 / ARGB / 音频驱动；随附 `WIN11_MCUPDATE_TOGGLE.bat` 一键旁路系统微码热更新。
+- **保留原厂底层 + Win10/11 微码安全旁路**：前 8 MB（IFD/ME）与官方底包逐字节一致，完整保留原厂 NVRAM、SmartFan 温控与板载网卡 / ARGB / 音频驱动；随附 `WIN10_11_MCUPDATE_TOGGLE.bat` 一键旁路系统微码热更新。
 
 ---
 
@@ -58,8 +58,8 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Windows 11 微码安全旁路与验证 ReBAR
-- 进入 Windows 后，右键以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+### 第三步：开启 Windows 10/11 微码安全旁路与验证 ReBAR
+- 进入 Windows 后，右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 `Y` 启用微软签名微码旁路（再次运行可查看状态或按 `R` 无损还原；**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - 本版采用官方原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，直接在 Windows 下使用 GPU-Z 查看 `Resizable BAR` 显示 `Enabled` 即可。
 
 ---
@@ -81,7 +81,7 @@
 - **Q：怎么回退到刷机前或官方原厂底包？**
   - **退回刷机前备份**：使用刷机时自动生成的 `BACKUP_BIOS_PRE_MGD3.BIN`，在管理员命令行中执行 `fptw64.exe -f BACKUP_BIOS_PRE_MGD3.BIN -bios`。
   - **退回官方原厂底包**：将 [`bak/X9MPS007.bin`](bak/X9MPS007.bin) 复制到目录并执行 `fptw64.exe -f X9MPS007.bin`（或使用编程器烧录该 16 MB 原厂底包）。
-  - **恢复 Win11 原版微码**：再次运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 按 `R` 即可无损还原。
+  - **恢复 Win10/11 原版微码**：再次运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 按 `R` 即可无损还原。
 
 ---
 
@@ -131,7 +131,7 @@ Jingyue-X99M-GAMING-D3-ARGB/
 ├─ FLASH_WINDOWS_MGD3_BIOS_ONLY.bat    # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_MGD3_FULL.bat         # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_MGD3.bat / X_MGD3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # 本说明文档
 └─ bak/

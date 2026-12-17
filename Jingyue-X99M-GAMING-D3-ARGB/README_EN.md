@@ -16,7 +16,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 - **Player-Focused Chinese–English Reference & Annotation Menu**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right pane, and `[本固件]` practical effect notes on key items; embeds a `SimSun 16px` bitmap font (0 missing glyphs, 0 blank glyphs).
 - **Native Resizable BAR Out of the Box (Tool-Free)**: The stock `PciBus` natively includes a Resizable BAR engine. This build enables `Above 4G Decoding` and `Re-Size BAR Support` and disables `CSM` by default—active directly after clearing CMOS, **no need to run `ReBarState.exe`**.
 - **Hidden OC Menus Unlocked + Stability Defaults Tuned**: Unlocks hidden `超频功能总开关` (`OverClocking Feature`) and `至尊版 (XE) 倍频限制` (`XE Ratio Limit`) menus (while keeping the stock already-exposed memory timings menu); enables Package `C2` state and disables `C3/C6` and redundant PCIe power saving by default to reduce light-load voltage-droop freezes under heavy undervolting.
-- **Stock Low-Level Base Preserved + Win11 Microcode Bypass**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official base image, preserving stock NVRAM, SmartFan control, and onboard LAN / ARGB / audio drivers; includes `WIN11_MCUPDATE_TOGGLE.bat` for one-click OS microcode hot-update bypass.
+- **Stock Low-Level Base Preserved + Win10/11 Microcode Bypass**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official base image, preserving stock NVRAM, SmartFan control, and onboard LAN / ARGB / audio drivers; includes `WIN10_11_MCUPDATE_TOGGLE.bat` for one-click OS microcode hot-update bypass.
 
 ---
 
@@ -58,8 +58,8 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Windows 11 Microcode Bypass & Verify ReBAR
-- Boot into Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (run again to check status or press `R` for lossless restore; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
+### Step 3: Enable Windows 10/11 Microcode Bypass & Verify ReBAR
+- Boot into Windows, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (run again to check status or press `R` for lossless restore; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
 - This build uses official native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**. Confirm `Resizable BAR` shows `Enabled` in GPU-Z under Windows.
 
 ---
@@ -81,7 +81,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
   - **Restore pre-flash backup**: Use the `BACKUP_BIOS_PRE_MGD3.BIN` auto-generated during flashing and run `fptw64.exe -f BACKUP_BIOS_PRE_MGD3.BIN -bios` in an Administrator command prompt.
   - **Restore official stock base image**: Copy [`bak/X9MPS007.bin`](bak/X9MPS007.bin) to the directory and run `fptw64.exe -f X9MPS007.bin` (or flash this 16 MB stock base image with an SPI programmer).
-  - **Restore Win11 stock microcode**: Run [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) again and press `R` for lossless restoration.
+  - **Restore Win10/11 stock microcode**: Run [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) again and press `R` for lossless restoration.
 
 ---
 
@@ -131,7 +131,7 @@ Jingyue-X99M-GAMING-D3-ARGB/
 ├─ FLASH_WINDOWS_MGD3_BIOS_ONLY.bat    # Windows primary: elevate + backup + flash 8MB BIOS region only + read-back verify
 ├─ FLASH_WINDOWS_MGD3_FULL.bat         # Windows fallback: elevate + backup + full 16MB flash
 ├─ X_MGD3.bat / X_MGD3_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
 └─ bak/

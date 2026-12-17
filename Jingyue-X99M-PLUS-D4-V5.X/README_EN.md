@@ -16,7 +16,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 - **Player-Focused Chinese–English Reference & Annotation Menu**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right pane, and `[本固件]` practical effect notes on key items; preserves the `F3 / F4` hotkey scheme and embeds a `SimSun 16px` bitmap font (0 missing glyphs across the entire firmware).
 - **Native Resizable BAR Out of the Box (Tool-Free)**: The stock `PciBus` natively includes a Resizable BAR engine. This build enables `大于 4G 地址解码` (`Above 4G Decoding`) and `Resizable BAR 支持` (`Re-Size BAR Support`) and disables `CSM 兼容支持` (`CSM Support`) by default—active directly after clearing CMOS, **no need to run `ReBarState.exe`**.
 - **Hidden Menus Unlocked + Stability Defaults Tuned**: Unlocks hidden `超频设置` (`OverClocking Feature`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus; enables Package `C2` state and disables `C3/C6`, S3 sleep, and redundant PCIe ASPM/L1 power saving by default to reduce light-load idle freezes and voltage-droop risks under heavy undervolting.
-- **Stock Low-Level Base Preserved + Win11 Anti-BSOD Script**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official release, preserving SmartFan control, the NVMe/TPM stack, and stock drivers; includes `WIN11_MCUPDATE_TOGGLE.bat` for safe one-click OS microcode update bypass.
+- **Stock Low-Level Base Preserved + Win10/11 Anti-BSOD Script**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official release, preserving SmartFan control, the NVMe/TPM stack, and stock drivers; includes `WIN10_11_MCUPDATE_TOGGLE.bat` for safe one-click OS microcode update bypass.
 
 ---
 
@@ -58,8 +58,8 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Windows 11 Microcode Bypass & Verify ReBAR
-- Boot into Windows, right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (run again to check status or press `R` for lossless restore; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
+### Step 3: Enable Windows 10/11 Microcode Bypass & Verify ReBAR
+- Boot into Windows, right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (run again to check status or press `R` for lossless restore; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
 - This build uses official native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**. After rebooting, confirm all-core turbo unlock, independent IA/CLR/SA undervolt, and Resizable BAR are all active in HWiNFO / CPU-Z / GPU-Z.
 
 ---
@@ -77,7 +77,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
   - **Restore pre-flash backup**: Use the `BACKUP_BIOS_PRE_X99M.BIN` auto-generated before flashing and run `fptw64.exe -f BACKUP_BIOS_PRE_X99M.BIN -bios` in an Administrator command prompt.
   - **Restore official stock base image**: Copy [`bak/JGINYUE_X99M.bin`](bak/JGINYUE_X99M.bin) to the current directory and run `fptw64.exe -f JGINYUE_X99M.bin` (or flash this 16 MB stock base image with an SPI programmer).
-  - **Restore Win11 stock microcode**: Run [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) again and press `R` for one-click restoration.
+  - **Restore Win10/11 stock microcode**: Run [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) again and press `R` for one-click restoration.
 
 ---
 
@@ -113,7 +113,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
    - `Above 4G Decoding = Enabled` (`0x0047 = 1`), `Re-Size BAR Support = Enabled` (`0x0048 = 1`), `CSM Support = Disabled` (`0x0074 = 0`)
    - `PCH DMI ASPM = Disabled` (`0x01B5 = 0`), `PCIe Root Port 1~8 L1 Substates = Disabled` (`0x0281–0x0288 = 0`)
    - `ACPI Sleep State (S3) = Disabled` (`0x002A = 0`), `MemTest = Disabled` (`0x11EF = 0`), `Command Timing = Auto` (`0x1245 = 0`)
-8. **Windows 11 24H2 / 25H2 Microsoft-Signed Microcode Safe Bypass (`WIN11_MCUPDATE_TOGGLE.bat`)**
+8. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**
    - Uses Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` in-place to replace `mcupdate_GenuineIntel.dll` (with automatic dual backups and `TrustedInstaller` permission restoration), avoiding boot-repair loops caused by direct deletion or renaming.
 
 </details>
@@ -130,7 +130,7 @@ Jingyue-X99M-PLUS-D4-V5.X/
 ├─ FLASH_WINDOWS_X99M_BIOS_ONLY.bat    # Windows primary: elevate + backup + flash 8MB BIOS region only + read-back verify
 ├─ FLASH_WINDOWS_X99M_FULL.bat         # Windows fallback: elevate + backup + full 16MB flash
 ├─ X_X99M.bat / X_X99M_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
 └─ bak/

@@ -13,7 +13,7 @@ Deeply customized based on the stock base image [`bak/F8DPV12.bin`](bak/F8DPV12.
 - **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.1 main engine (`IntelSetup = 0x17CB`, diagnostic variable `Sm17CBA134D`) and the synchronous dual-socket companion `F8dp12MpAll`, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` so PL1/PL2 (default `Auto` fused TDP, manual cap `300W/350W`) work from the BIOS menu; **configure once in BIOS and it applies synchronously to both CPUs**; automatically skips multiplier unlock on E5 v4 while retaining voltage tuning.
 - **Ported Homologue Native Resizable BAR Out of the Box (No Tool Required)**: Ports the native `PciBus` (`69,376 B`) from `Huananzhi-X99-F8D-V2.0` (`F8DV2ZH_8M.bin`) — same `Setup = 0x7D`, exact zero-relocation match — bound directly to **`Above 4G Decoding @ Setup[0x48]`** (no standalone `Re-Size BAR Support` option needed); the Sweet-Spot variant enables `Above 4G Decoding` with `CSM` disabled by default, and **no `ReBarState.exe` is needed**.
 - **Hidden Menus Unlocked + S3 / WOL Preserved**: Unlocks `0x03F0` (`OverClocking Feature`), `0x007D` (`Page Policy`), `0x007E` (`Memory Training`), and `0x0381` (`XE Ratio Limit`), inserts **`Form 0x0081`** (15B `EFI_IFR_REF`, `Memory Timings & Voltage Override`) and fully syncs `$SPF`; preserves stock **`Lan Wake up Control = Enabled`** (`Setup[0x73]=0`) and `Other PCI OpROM = UEFI` (`Setup[0x7C]=1`); the stock base already has `ACPI Sleep State = S3` enabled (`Setup[0x2A]=2`), and the Sweet-Spot variant also tunes Package `C2` and disables `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest`.
-- **Win11 24H2/25H2 Microcode Safe Bypass**: Bundles `WIN11_MCUPDATE_TOGGLE.bat` using a Microsoft WHQL-signed placeholder, avoiding the boot-repair loop caused by directly deleting files.
+- **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat` using a Microsoft WHQL-signed placeholder, avoiding the boot-repair loop caused by directly deleting files.
 
 ---
 
@@ -61,9 +61,9 @@ Deeply customized based on the stock base image [`bak/F8DPV12.bin`](bak/F8DPV12.
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Win11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
+### Step 3: Win10/11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
 
-1. Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win11 24H2/25H2 will enter an automatic repair BSOD boot loop). E5 v4 CPUs or Linux / ESXi hosts can skip this step.
+1. Once in Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win10/11 will enter an automatic repair BSOD boot loop). E5 v4 CPUs or Linux / ESXi hosts can skip this step.
 2. This build includes the ported native `PciBus` ReBAR engine, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -88,7 +88,7 @@ A: Both the Sweet-Spot and `_DEF` variants preserve the stock **`Lan Wake up Con
 A:
 * **Restore pre-flash backup** (recommended): From an elevated terminal in an ASCII-only folder, run `fptw64.exe -f BACKUP_BIOS_PRE_F8DPV12.BIN -bios`.
 * **Restore stock 16MB image**: Copy [`bak/F8DPV12.bin`](bak/F8DPV12.bin) to the current directory and run `fptw64.exe -f F8DPV12.bin` in an elevated terminal (or write via SPI programmer).
-* **Restore original Win11 microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -138,7 +138,7 @@ Huananzhi-X99-F8D-PLUS-V1.2/
 ├─ FLASH_WINDOWS_F8DPV12_BIOS_ONLY.bat    # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
 ├─ FLASH_WINDOWS_F8DPV12_FULL.bat         # Windows alternative: UAC elevation + backup + full 16MB flash
 ├─ X_F8DPV12.bat / X_F8DPV12_NOBACKUP.bat # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat              # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat              # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # Chinese & English documentation
 └─ bak/

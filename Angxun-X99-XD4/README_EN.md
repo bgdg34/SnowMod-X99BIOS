@@ -30,7 +30,7 @@ Deeply customized from the official ANGXUN **X99-XD4 V2.0** stock BIOS [`bak/X9X
 
 1. Extract to a **short ASCII path** (`D:\XD4\`), run **`FLASH_WINDOWS_XD4_BIOS_ONLY.bat`** as Administrator, choose **`1`** (or **`2`**), confirm with **`Y`**. (Full 16 MB: `FLASH_WINDOWS_XD4_FULL.bat`; DOS: `X_XD4.bat`.)
 2. Clear CMOS (or `F3` → `F4` in BIOS) and tune **`Intel 平台设置 → 超频设置`** (`偏移符号` MUST be `[-]`).
-3. Windows 11 E5 v3 users: run **`WIN11_MCUPDATE_TOGGLE.bat`** as Administrator and press **`Y`**.
+3. Windows 10/11 E5 v3 users: run **`WIN10_11_MCUPDATE_TOGGLE.bat`** as Administrator and press **`Y`**.
 
 ---
 

@@ -13,7 +13,7 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 - **Dual-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5 main engine and `F8dv2MpAll` dual-socket sync driver, supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), and decouples `PpmInitialize` overwrites so PL1/PL2 (default fallback `205W/230W`, clamped at `300W/350W`) take effect from the BIOS menu; automatically skips turbo multiplier unlock on E5 v4 while preserving voltage tuning.
 - **Native Resizable BAR from Homologous `F8DV311`**: Transplanted native ReBAR `PciBus` (with PCIe ExtCap `0x15` enumeration) from HUANANZHI's newer homologous `F8DV311` (`$FID = X9F8D012`) and instruction-level relocated `GetPolicy` to match `F8DV27`'s actual `Setup` (`0x7D` bytes), bound to **`大于 4G 地址解码` (`Above 4G Decoding`)** — enabled out of the box with `CSM` disabled, no need to run `ReBarState.exe`.
 - **Preserves Stock Super I/O / WOL / ACPI Stack & Unlocks Hidden Menus**: Retains `F8DV27`'s stock `GenericSio`, `SioDxeInit`, onboard Realtek dual-NIC (`RTLG`/`RTLA`) `_PRW`, and **`Lan Wake up Control = Enabled`** default; defaults OC On, Package `C2`, `C3`/`C6`/`DMI ASPM`/`PCIe RP L1 Substates`/`MemTest` Disabled, and unlocks `OverClocking Feature`, `Page Policy`, `Memory Training`, `XE Ratio Limit`, and the stock-omitted `Memory Timings & Voltage Override` (`Form 0x81`).
-- **Win11 24H2/25H2 Microcode Safe Bypass**: Bundles `WIN11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder file to prevent the automatic repair boot loop caused by deleting the file directly.
+- **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder file to prevent the automatic repair boot loop caused by deleting the file directly.
 
 ---
 
@@ -62,9 +62,9 @@ Deeply customized based on the stock HUANANZHI **X99-F8D V2.0** base image [`bak
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Win11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
+### Step 3: Win10/11 Microcode Toggle (Required Only for E5 v3 Turbo Unlock)
 
-- Skip this step on **E5 v4** CPUs or **ESXi / Linux** hosts; Windows 11 (including 24H2/25H2) users should run **`WIN11_MCUPDATE_TOGGLE.bat`** as Administrator and press **`Y`** to enable the Microsoft-signed bypass.
+- Skip this step on **E5 v4** CPUs or **ESXi / Linux** hosts; Windows 10/11 (including 24H2/25H2) users should run **`WIN10_11_MCUPDATE_TOGGLE.bat`** as Administrator and press **`Y`** to enable the Microsoft-signed bypass.
 
 ---
 

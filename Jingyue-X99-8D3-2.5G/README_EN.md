@@ -16,7 +16,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 - **Player-Focused Chinese–English Reference & Annotation Menu**: Concise professional Chinese in the left pane, `[Original English Name]` pinned on the first line of the right pane, and `[本固件]` practical effect notes on key items; embeds a `SimSun 16px` bitmap font while preserving JGINYUE dual-socket fan control, dual 2.5G NICs, and wake-on-power options with 0 missing glyphs.
 - **Native Resizable BAR Out of the Box (Tool-Free)**: The stock `PciBus` natively supports Resizable BAR. This build enables `Above 4G` and `Re-Size BAR Support` and disables `CSM` by default, taking effect automatically after clearing CMOS—**no need to run `ReBarState.exe`**.
 - **Hidden Menus Unlocked + Undervolt Freeze-Prevention Tuning**: Unlocks hidden OverClocking Feature, Memory Page Policy/Training, and XE Ratio Limit menus; defaults Package C-State to `C2` and disables `C3/C6` to reduce the risk of light-load idle voltage-droop reboots or freezes under deep undervolting.
-- **Stock Low-Level Base Preserved + Win11 Anti-BSOD Script**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official stock image, fully preserving onboard dual 2.5G LAN, audio, and SmartFan control; includes `WIN11_MCUPDATE_TOGGLE.bat` for safe one-click bypass of OS runtime microcode updates.
+- **Stock Low-Level Base Preserved + Win10/11 Anti-BSOD Script**: Lower 8 MB (IFD/ME) is byte-for-byte identical to the official stock image, fully preserving onboard dual 2.5G LAN, audio, and SmartFan control; includes `WIN10_11_MCUPDATE_TOGGLE.bat` for safe one-click bypass of OS runtime microcode updates.
 
 ---
 
@@ -59,8 +59,8 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Windows 11 Microcode Bypass & Verify
-- **Windows 11 Users**: Right-click [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (prevents Windows Update from hot-loading Haswell-EP `0x306F2` microcode and disabling turbo unlock; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
+### Step 3: Enable Windows 10/11 Microcode Bypass & Verify
+- **Windows 10/11 Users**: Right-click [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) → Run as Administrator, and press `Y` to enable the Microsoft-signed microcode bypass (prevents Windows Update from hot-loading Haswell-EP `0x306F2` microcode and disabling turbo unlock; **NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
 - **ReBAR Note**: This build uses native `PciBus` Resizable BAR—**no need to run `ReBarState.exe`**. Verify `Resizable BAR` shows `Enabled` in GPU-Z inside Windows.
 
 ---
@@ -81,7 +81,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 - **Q: How do I roll back to my pre-flash backup or the official stock base BIOS?**
   - **Restore pre-flash backup**: Run `fptw64.exe -f BACKUP_BIOS_PRE_8D3.BIN -bios` in an Administrator terminal to restore the 8 MB BIOS region saved before flashing.
   - **Restore official stock base image**: Copy [`bak/J9984301.bin`](bak/J9984301.bin) to the current directory and run `fptw64.exe -f J9984301.bin` (or flash the upper 8 MB with `-bios`), or run `fpt.exe -f bak\J9984301.bin` under DOS for a full-chip restore; if unable to POST, flash the 16 MB [`bak/J9984301.bin`](bak/J9984301.bin) via a CH341A or similar SPI programmer.
-  - **Restore Win11 stock microcode**: Run [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) as Administrator again and press `R`.
+  - **Restore Win10/11 stock microcode**: Run [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) as Administrator again and press `R`.
 
 ---
 
@@ -93,7 +93,7 @@ A dynamic all-core turbo unlock BIOS deeply customized from the official JGINYUE
 1. **Dual-Socket All-Core Turbo Unlock + Independent 3-Rail Undervolt (`A134C001` v5 + `J8d3MpAll` v5)**
    - Ported and recompiled `A134C001` v5 and dual-socket Socket 1 sync companion driver [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi) with offsets matched to `J9984301` (`IntelSetup` length `0x17C5`, `OverClocking Feature` offset `0x1619`, `PL1/PL2` offsets `0x13B0/0x13B7`, Core offsets `0x163F`/`0x1641`, CLR offsets `0x167A`/`0x167C`, SA offsets `0x167F`/`0x1681`; see [`src/README.md`](src/README.md), keeping stock `PpmInitialize` untouched).
    - Synchronizes Socket 0 / Socket 1 MSR `0x610` (PL1/PL2), dual-socket PCU CSR `0x0A0040E8/EC`, `0x1AD..0x1AF` (ratio limits), `0x620` (Ring ratio), `0x194`, and Core/CLR/SA OC Mailbox negative offsets (`5` to `110 mV`, Domain 3 probed via `0x80000310` first) over the firmware's `EFI_MP_SERVICES_PROTOCOL` GUID `{3FDDA605-A76E-4F46-AD29-12F4531B3D08}` (with fallback to `…3C08`).
-   - **Removed `0x000306F2` (Haswell-EP) microcode and updated the FIT table** (preserving `0x406F1 rev 0x0B00002E`, `0x406F0`, `0x306F1`, `0x306F0`); Windows 11 users can pair with [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) to block OS runtime microcode loading.
+   - **Removed `0x000306F2` (Haswell-EP) microcode and updated the FIT table** (preserving `0x406F1 rev 0x0B00002E`, `0x406F0`, `0x306F1`, `0x306F0`); Windows 10/11 users can pair with [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) to block OS runtime microcode loading.
    - Diagnostic EFI variables: `J8d3Dig` / `J8d3Log` (GUID `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`).
 2. **Native Resizable BAR + Pure UEFI Out of the Box (Tool-Free)**
    - Disassembly confirmed that stock `PciBus` (`3C1DE39F`) natively includes PCIe Ext Cap `0x15` (reading `Setup+0x34` Above 4G and `Setup+0x35` Re-Size BAR Support), requiring no extra `ReBarDxe` injection or OS-side tools.
@@ -121,7 +121,7 @@ Jingyue-X99-8D3-2.5G/
 ├─ FLASH_WINDOWS_8D3_BIOS_ONLY.bat    # Windows Admin recommended: backup + flash 8MB BIOS region only
 ├─ FLASH_WINDOWS_8D3_FULL.bat         # Windows fallback: full 16MB flash
 ├─ X_8D3.bat / X_8D3_NOBACKUP.bat     # DOS / FreeDOS full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat          # Windows 11 one-click disable/restore for OS-level mcupdate_GenuineIntel.dll
+├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 one-click disable/restore for OS-level mcupdate_GenuineIntel.dll
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                          # Chinese documentation
 ├─ src/                               # Dual-socket companion driver source and build/pack scripts
@@ -144,6 +144,6 @@ Jingyue-X99-8D3-2.5G/
 - [`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat): **Windows Admin recommended** (backs up stock BIOS to `BACKUP_BIOS_PRE_8D3.BIN`, then flashes `8D3ZH_8M.bin` or `8D3ZH_DEF_8M.bin` only via `fptw64.exe -bios`, without touching ME/IFD).
 - [`FLASH_WINDOWS_8D3_FULL.bat`](FLASH_WINDOWS_8D3_FULL.bat): Flashes the full 16 MB `8D3ZH.ROM` / `8D3ZH_DEF.ROM` under Windows (only applicable when ME/IFD is unlocked; prefer `_BIOS_ONLY` in general).
 - [`X_8D3.bat`](X_8D3.bat) / [`X_8D3_NOBACKUP.bat`](X_8D3_NOBACKUP.bat): Flashes the 16 MB image under DOS / FreeDOS using JGINYUE's bundled `fpt.exe` + `fparts.txt`.
-- [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat): One-click disable/restore for Windows 11 system-level `mcupdate_GenuineIntel.dll` (for `0x306F2` Haswell-EP turbo unlock use).
+- [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat): One-click disable/restore for Windows 10/11 system-level `mcupdate_GenuineIntel.dll` (for `0x306F2` Haswell-EP turbo unlock use).
 
 </details>

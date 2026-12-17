@@ -54,9 +54,9 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win11 Microcode Safe Bypass
+### Step 3: Enable Win10/11 Microcode Safe Bypass
 
-1. In Windows, double-click (or right-click → Run as administrator) **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`Y`** to enable the Microsoft-signed microcode bypass (prevents Win11 24H2/25H2 from auto-updating microcode and breaking turbo unlock; **never manually delete `System32\mcupdate_GenuineIntel.dll`**).
+1. In Windows, double-click (or right-click → Run as administrator) **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`Y`** to enable the Microsoft-signed microcode bypass (prevents Win10/11 from auto-updating microcode and breaking turbo unlock; **never manually delete `System32\mcupdate_GenuineIntel.dll`**).
 2. This build uses the stock native `PciBus` ReBAR engine—**no need to run `ReBarState.exe`**.
 3. **Reboot**, then open HWiNFO / CPU-Z / GPU-Z to verify all-core turbo, 3-rail undervolting, and ReBAR status.
 
@@ -73,7 +73,7 @@ Deeply customized from the KINGBOX X99Ultra-D3 stock 8 MB BIOS-only Region image
    `fptw64.exe -f BACKUP_BIOS_PRE_KBD3.BIN -bios`
 2. **Method 2 (Flash back stock 8 MB base image)**: Use [`bak/X9UD3001_8M.rom`](bak/X9UD3001_8M.rom) (copy it to the current directory or specify its path), **making sure to include `-bios`**:
    `fptw64.exe -f X9UD3001_8M.rom -bios`
-3. **Restore stock Win11 microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`R`** for a one-click lossless restore.
+3. **Restore stock Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** for a one-click lossless restore.
 
 ## 🔧 Technical Details, File Manifest & Checksums (Advanced Reference)
 
@@ -111,7 +111,7 @@ Kingbox-X99-Ultra-D3/
 ├─ KBD3ZH_DEF_8M.bin                    # Stock-defaults 8MB BIOS region (keeps stock defaults, legacy GPU compatible)
 ├─ FLASH_WINDOWS_KBD3_BIOS_ONLY.bat     # Windows preferred: elevation + backup + 8MB verify + -bios flash + read-back verify
 ├─ X_KBD3_BIOS_ONLY.bat                 # DOS: backup + fpt -f KBD3ZH_8M.bin -bios
-├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation
 └─ bak/

@@ -15,7 +15,7 @@
 - 🧹 **基底净化与 FIT 修复**：将原机第三方 `XFMod`（`98171327`）干净清除并回填 `PAD`，修复 `2021` 年残缺的 `FIT[3]` / `FIT[4]`（`0xFFE8ADB0`，`FIT[4]` 清零 `0xFF`）；解锁隐藏超频/页面策略/内存训练/XE 倍频菜单，补齐 `Form 0x0081`（内存时序与电压手动调节）并同步 `$SPF` 的 `IfrInfo` / `CONTROL_INFO` / `PageParentID`。
 - 🛡️ **开箱甜点调优 + 双版选择**：甜点版同步 `CPU C2` 封装限制、禁用 `C3/C6` 与 PCIe ASPM/L1、关闭快速开机自检中的内存测试项目；另提供 **`TFV10ZH_DEF_8M.bin` / `TFV10ZH_DEF.ROM`** 原版默认伴随版（保留原厂默认设置与 CSM 开启），兼容 **老显卡 / 无 GOP 显卡**。
 - 🧬 **微码策略**：原厂 `tfjix30.bin` 中已移除 `0x0306F2`，本版完整保留 `0x0306F1`、`0x0406F0` 与 E5 v4 `0x0406F1`，兼顾 E5 v3 鸡血与 E5 v4 直插。
-- 🛡️ **配套 Win11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN11_MCUPDATE_TOGGLE.bat`，兼容 Win11 24H2 / 25H2。
+- 🛡️ **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`，兼容 Win10/11。
 
 ---
 
@@ -61,9 +61,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Win11 微码安全旁路与验证
+### 第三步：开启 Win10/11 微码安全旁路与验证
 
-1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
+1. 进 Windows 后右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。
 2. 本版已内置移植的原生 ReBAR `PciBus`，**无需运行 `ReBarState.exe`**。重启电脑后在 CPU-Z / HWiNFO / GPU-Z 中确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -83,7 +83,7 @@ A：请依次检查：
 A：
 * **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f <脚本生成的原机备份文件> -bios`。
 * **退回原厂 16MB 底包**：将 [`bak/tfjix30.bin`](bak/tfjix30.bin) 复制到当前目录后，管理员终端执行 `fptw64.exe -f tfjix30.bin`（或编程器整片写入）。
-* **恢复 Win11 原版微码**：运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -125,7 +125,7 @@ Huananzhi-X99-TF-V1.0/
 ├─ FLASH_WINDOWS_TFV10_BIOS_ONLY.bat      # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_TFV10_FULL.bat           # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_TFV10.bat / X_TFV10_NOBACKUP.bat     # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat              # Win11 24H2/25H2 微软签名微码旁路开关
+├─ WIN10_11_MCUPDATE_TOGGLE.bat              # Win10/11 微软签名微码旁路开关
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md               # 中英文说明文档
 └─ bak/

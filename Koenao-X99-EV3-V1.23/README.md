@@ -56,8 +56,8 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Windows 11 微码安全旁路与启用 ReBAR
-- Windows 11/10 用户如因系统自带 `mcupdate_GenuineIntel.dll` 自动加载 `306F2` 微码导致鸡血失效，请右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用安全旁路（再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+### 第三步：开启 Windows 10/11 微码安全旁路与启用 ReBAR
+- Windows 10/11 用户如因系统自带 `mcupdate_GenuineIntel.dll` 自动加载 `306F2` 微码导致鸡血失效，请右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`Y`** 启用安全旁路（再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - **启用 Resizable BAR**：确认 BIOS 中 **`大于 4G 地址解码` = `启用`** 且 **`CSM 兼容支持` = `禁用`** 后，在 Windows 下右键以管理员身份运行同目录的 **`ReBarState.exe`**，输入 **`32`** 回车写入设置并重启，随后在 GPU-Z 中查看 `Resizable BAR` 显示 `Enabled` 即可（若后续清过 CMOS，需重新运行一次 `ReBarState.exe`；若使用 `_DEF` 原版默认版且显卡支持 UEFI GOP，请先在 BIOS 内将 `Video` 设为 `UEFI` 重启并禁用 `CSM`、开启 `Above 4G` 后再运行 `ReBarState.exe`）。
 
 ---
@@ -73,7 +73,7 @@
 - **Q：怎么回退到刷机前或本次实机备份底包？**
   - **回退到刷机前备份**：以管理员身份在当前目录执行 `fptw64.exe -f BACKUP_BIOS_PRE_EV3_V123.BIN -bios` 即可还原 8 MB BIOS 区（若此前使用 `FULL` 脚本则备份为 `BACKUP_PRE_EV3_V123.BIN`）。
   - **回退到本次实机备份底包（`X99-TF / GHX99014`）**：将 [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) 复制到同级目录并执行 `fptw64.exe -f ZX-99EV3_V1.23.bin`（或配合 CH341A / XGecu 等编程器写入）。
-  - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 并按 **`R`** 即可无损还原。
+  - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 并按 **`R`** 即可无损还原。
 
 ---
 
@@ -118,7 +118,7 @@ Koenao-X99-EV3-V1.23/
 ├─ FLASH_WINDOWS_EV3_V123_BIOS_ONLY.bat # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_EV3_V123_FULL.bat      # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_EV3_V123.bat / X_EV3_V123_NOBACKUP.bat # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ ReBarState.exe                       # ReBarDxe 显存 BAR 大小配置工具（管理员运行输入 32）
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # 本说明文档

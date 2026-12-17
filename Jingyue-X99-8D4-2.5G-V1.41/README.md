@@ -13,7 +13,7 @@
 - **双路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.1 主引擎（`IntelSetup = 0x17C5`，诊断变量 `Jy8d4A134Dig`）与双路同步伴生驱动 `Jy8d4MpAll`，支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**在 BIOS 中配置一次即可同步作用于两颗 CPU**；插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：**未改动原厂 `PciBus`**（原厂原生 ReBAR），直接绑定至 **`大于 4G 地址解码`（`Above 4G Decoding @ Setup[0x0034]`）** 与 **`Resizable BAR 支持`（`Re-Size BAR Support @ Setup[0x0035]`）**；甜点版默认同时启用 `Above 4G Decoding` 与 `Re-Size BAR Support` 并禁用 `CSM Support @ Setup[0x0060]`，**不需要运行 `ReBarState.exe`**。
 - **隐藏菜单解锁 + 原厂默认值保留**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`（`Page Policy`）、`0x007E`（`Memory Training`）与 `0x0381`（`XE Ratio Limit`），原厂已开放 `Form 0x0081`（`Memory Timings & Voltage Override`）；甜点版默认同步 `Overclocking Lock = Disable`、`Storage/Video = UEFI`、封装 `C2`、禁用 `C3`/`C6`/`DMI ASPM` 与 `Offset Prefix = [-]`（`L1 Substates`/`MemTest` 原厂默认已禁用），`_DEF` 原版默认版保持 CSM 开启等原厂默认值；完整保留原厂 `ACPI Sleep State = Suspend Disabled`（`Setup[0x0022]=0`，原厂 `Setup` 无 S3 睡眠选项）。
-- **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
+- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件占位替代，避免直接删文件引发的开机修复循环。
 
 ---
 
@@ -61,9 +61,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数，本版手动上限 `300W / 350W`）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第 3 步：Win11 微码开关与验证（仅 E5 v3 鸡血需要）
+### 第 3 步：Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
-1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 进 Windows 后右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版使用原厂原生 `PciBus` ReBAR，**无需运行 `ReBarState.exe`**。重启电脑后，在 CPU-Z / HWiNFO / GPU-Z 中即可确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -91,7 +91,7 @@ A：本板在 `Intel 平台设置 → PCH 配置 (PCH Configuration) → PCH 设
 A：
 * **退回刷机前备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f BACKUP_BIOS_PRE_JY8D4.BIN -bios`（若使用完整 16 MB 脚本，备份文件为 `BACKUP_PRE_JY8D4.BIN`，执行 `fptw64.exe -f BACKUP_PRE_JY8D4.BIN`）。
 * **退回原厂 16 MB 底包**：将 [`bak/J9984402_stock.bin`](bak/J9984402_stock.bin) 复制到当前目录后管理员终端执行 `fptw64.exe -f J9984402_stock.bin`（或编程器整片写入）。
-* **恢复 Win11 原版微码**：运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -140,7 +140,7 @@ Jingyue-X99-8D4-2.5G-V1.41/
 ├─ FLASH_WINDOWS_JY8D4_BIOS_ONLY.bat     # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_JY8D4_FULL.bat          # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_JY8D4.bat / X_JY8D4_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat             # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md              # 中英文说明文档
 └─ bak/

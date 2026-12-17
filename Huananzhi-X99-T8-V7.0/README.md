@@ -14,7 +14,7 @@
 - **单路全动态 E5 v3 鸡血 + IA/CLR/SA 三路负压 & 功耗墙解耦**：内置 `A134C001` v5.1 主引擎（`IntelSetup = 0x17A4`，诊断变量 `HnT8v70A134Dig`），支持核心（IA）、环形总线（CLR）与系统代理（SA）三路 `5–110 mV` 独立负压，并解耦 `PpmInitialize` 覆写使 PL1/PL2（默认 `Auto` 按出厂熔丝 TDP 运行，手动上限 `300W/350W`）可按菜单生效；**本板为单路主板**，不含任何 `*MpAll` 双路同步驱动。插 E5 v4 自动跳过倍频解锁并保留调压。
 - **原厂原生 Resizable BAR 开箱即用（免工具）**：原厂底包已内置原生 ReBAR `PciBus`，**保持原样未动、无需移植**；`Setup` 同时提供 **`Above 4G Decoding @ Setup[0x0037]`** 与 **`Re-Size BAR Support @ Setup[0x0038]`** 两个独立开关，甜点版默认同时开启并禁用 **`CSM Support @ Setup[0x0063]`**，**不需要运行 `ReBarState.exe`**。
 - **隐藏菜单解锁 + S3 / 节能调优 + 4 重默认同步**：解锁 `0x03F0`（`OverClocking Feature`）、`0x007D`（`Page Policy`）、`0x007E`（`Memory Training`）与 `0x0381`（`XE Ratio Limit`），原厂已开放 **`Form 0x0081`**（`Memory Timings & Voltage Override`）；甜点版默认将 `ACPI Sleep State` 由原厂禁用改为 `S3`（`Setup[0x002A]: 0 → 2`，`_DEF` 保持原厂 `0`），`Storage / Video / Other PCI devices` 统一设为 `UEFI`（其中 `Other PCI devices @ Setup[0x006B]: 2 → 1`），并调优 C-State（`Package C State limit = C2 state`、关闭 `CPU C3/C6 report`）、禁用 `PCH DMI ASPM` / `PCIe RP L1 Substates` / `MemTest`；同时清理底包遗留脏 NVAR（`FV[0]` + 擦空 `FV[1]`）并完成 **4 重默认存储同步**。
-- **Win11 24H2/25H2 微码安全旁路**：配套 `WIN11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件原位占位替代，避免直接删文件引发的开机修复循环。原厂底包已无 `0x306F2`，本固件保留 `0x306F1 (rev=0x80000013)`、`0x406F0 (rev=0x14)` 与 `0x406F1 (rev=0x0B00002E)` 并同步 `FIT`；**Win11 下使用 E5 v3 鸡血仍需运行该脚本旁路系统自带微码**。
+- **Win10/11 微码安全旁路**：配套 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用微软原厂 WHQL 签名文件原位占位替代，避免直接删文件引发的开机修复循环。原厂底包已无 `0x306F2`，本固件保留 `0x306F1 (rev=0x80000013)`、`0x406F0 (rev=0x14)` 与 `0x406F1 (rev=0x0B00002E)` 并同步 `FIT`；**Win10/11 下使用 E5 v3 鸡血仍需运行该脚本旁路系统自带微码**。
 
 ---
 
@@ -73,9 +73,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第 3 步：Win11 微码开关与验证（仅 E5 v3 鸡血需要）
+### 第 3 步：Win10/11 微码开关与验证（仅 E5 v3 鸡血需要）
 
-1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。本固件底包已无 `0x306F2`，但 **Win11 自带微码仍会阻止 E5 v3 全核鸡血，必须用此脚本旁路**。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
+1. 进 Windows 后右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。本固件底包已无 `0x306F2`，但 **Win10/11 自带微码仍会阻止 E5 v3 全核鸡血，必须用此脚本旁路**。若使用 E5 v4 或 Linux / ESXi 宿主机可跳过本步。
 2. 本版使用原厂原生 `PciBus` ReBAR，**无需运行 `ReBarState.exe`**。重启电脑后，在 CPU-Z / HWiNFO / GPU-Z 中即可确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -98,7 +98,7 @@ A：请依次检查：
 A：
 * **退回刷机前 8MB 备份**（最推荐）：在纯英文目录中用管理员终端执行 `fptw64.exe -f BACKUP_BIOS_PRE_T8V70.BIN -bios`（如使用 `FLASH_WINDOWS_T8V70_FULL.bat` 备份，对应命令为 `fptw64.exe -f BACKUP_PRE_T8V70.BIN`）。
 * **退回原厂 16MB 底包**：将 [`bak/T8V70stock.rom`](bak/T8V70stock.rom) 复制到当前目录后管理员终端执行 `fptw64.exe -f T8V70stock.rom`（或编程器整片写入）。
-* **恢复 Win11 原版微码**：运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -133,7 +133,7 @@ A：
 6. **精准微码基线（原厂已无 `0x306F2`，保留 E5 v4，同步 `FIT`，锁定 `MPDT`）**
    * 原厂底包已无 `0x306F2`（`removed=0`），本固件原样保留 `0x306F1 (rev=0x80000013)`、`0x406F0 (rev=0x14)` 与 `0x406F1 (rev=0x0B00002E)`；
    * 同步 `FIT` 中 `Type 0x01` 微码条目（共 3 条）并保持末尾 `MPDT` 锁定；
-   * 因 Win11 系统自带微码仍会限制 Haswell-EP 全核睿频，E5 v3 鸡血需配合 `WIN11_MCUPDATE_TOGGLE.bat` 旁路系统微码；E5 v4 可直插使用。
+   * 因 Win10/11 系统自带微码仍会限制 Haswell-EP 全核睿频，E5 v3 鸡血需配合 `WIN10_11_MCUPDATE_TOGGLE.bat` 旁路系统微码；E5 v4 可直插使用。
 
 </details>
 
@@ -153,7 +153,7 @@ Huananzhi-X99-T8-V7.0/
 ├─ FLASH_WINDOWS_T8V70_BIOS_ONLY.bat  # Windows 首选：提权 + 备份 BACKUP_BIOS_PRE_T8V70.BIN + 仅刷 8MB BIOS 区 + 回读校验（[1/2/3/4]）
 ├─ FLASH_WINDOWS_T8V70_FULL.bat       # Windows 备用：提权 + 备份 + 16MB 整片刷写（[1/2/3/4]）
 ├─ X_T8V70.bat / X_T8V70_NOBACKUP.bat # DOS：16MB 整片刷写脚本（[1/2/3/4]）
-├─ WIN11_MCUPDATE_TOGGLE.bat          # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md           # 中英文说明文档
 └─ bak/

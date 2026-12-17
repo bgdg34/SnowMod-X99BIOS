@@ -55,8 +55,8 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 Dual-Socket** 16
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Windows 11 Microcode Safe Bypass
-- Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode safe bypass (prevents OS updates from auto-loading `0x306F2` microcode and breaking E5 v3 turbo unlock; run it again to check status or press `R` to restore losslessly, and **NEVER manually delete `System32\mcupdate_GenuineIntel.dll`**).
+### Step 3: Enable Windows 10/11 Microcode Safe Bypass
+- Once in Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode safe bypass (prevents OS updates from auto-loading `0x306F2` microcode and breaking E5 v3 turbo unlock; run it again to check status or press `R` to restore losslessly, and **NEVER manually delete `System32\mcupdate_GenuineIntel.dll`**).
 - This build uses native `PciBus` Resizable BAR, so **no need to run `ReBarState.exe`** — check `Resizable BAR` status directly in GPU-Z once in Windows.
 
 ---
@@ -72,7 +72,7 @@ This custom BIOS is deeply built on the stock JINGSHA **X99-8D3 Dual-Socket** 16
 - **Q: How do I roll back to my pre-flash backup or the stock factory image?**
   - **Roll back to pre-flash backup**: Open an elevated command prompt in this directory and run `fptw64.exe -f BACKUP_BIOS_PRE_JS8D3.BIN -bios` to restore the 8 MB BIOS region.
   - **Roll back to stock factory image**: Copy [`bak/X99-8D3.rom`](bak/X99-8D3.rom) to the same directory and run `fptw64.exe -f X99-8D3.rom` (or flash with a programmer).
-  - **Restore original Windows Intel microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** again as Administrator and press **`R`** to restore losslessly.
+  - **Restore original Windows Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again as Administrator and press **`R`** to restore losslessly.
 
 ---
 
@@ -116,7 +116,7 @@ Jingsha-X99-8D3/
 ├─ FLASH_WINDOWS_JS8D3_BIOS_ONLY.bat     # Windows primary: UAC elevation + backup + 8MB BIOS-only flash + read-back verify
 ├─ FLASH_WINDOWS_JS8D3_FULL.bat          # Windows alternative: UAC elevation + backup + full 16MB flash
 ├─ X_JS8D3.bat / X_JS8D3_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat             # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ src/                                  # Dual-socket companion driver source & binaries (A134C001 / Js8d3MpAll)
 ├─ README.md                             # Chinese documentation

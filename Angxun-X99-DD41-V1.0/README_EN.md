@@ -13,7 +13,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 - **Dual-Socket Full-Dynamic E5 v3 Turbo Unlock + IA/CLR/SA 3-Rail Undervolt & Power-Limit Decoupling**: Built-in `A134C001` v5 main engine and `Dd41MpAll` dual-socket sync driver, supporting 3-rail `5–110 mV` independent negative offsets on Core (IA), Ring/Cache (CLR), and System Agent (SA), and decoupling `PpmInitialize` overwrites so menu PL1/PL2 (default fallback `205W/230W`, ceiling `300W/350W`) take effect; automatically skips multiplier unlock on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Single-Switch Native Resizable BAR**: Transplants the same-lineage `X99-DD31` native `PciBus` ReBAR engine bound to `Above 4G Decoding` (no standalone ReBAR item in the menu is expected by design), enabled out of the box with `CSM` disabled — no need to run `ReBarState.exe`.
 - **Out-of-the-Box Stability Tuning**: Master OC switch enabled and voltage offsets set to `0 mV` by default for zero-risk startup; Package C-State limited to `C2` with `C3/C6` disabled; ASPM/L1/MemTest disabled and hidden OC & memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
-- **Win11 24H2/25H2 Microcode Safe Bypass**: Bundled with `WIN11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
+- **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
 
@@ -61,11 +61,11 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win11 Microcode Toggle (E5 v3 Turbo Unlock Only)
+### Step 3: Enable Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
 > If you are using **E5 v4 processors**, you do not need the microcode bypass script and can skip directly to verifying in Windows.
 
-1. In Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
+1. In Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
 2. Reboot and open **HWiNFO / CPU-Z / GPU-Z** to verify dual-socket all-core turbo, 3-rail negative offsets, and Resizable BAR are active (no need to run `ReBarState.exe`).
 
 ---
@@ -82,7 +82,7 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** factory package [`bak
 - **Q: How do I roll back to my pre-flash backup or the official factory BIOS?**
   - **Restore pre-flash backup (recommended)**: Open an Administrator Command Prompt in the kit directory and flash the auto-generated backup: `fptw64.exe -f BACKUP_BIOS_PRE_DD41.BIN -bios`.
   - **Restore official factory BIOS**: Copy [`bak/X9D41005.bin`](bak/X9D41005.bin) to the kit root directory and run `fptw64.exe -f X9D41005.bin`.
-  - **Restore stock Win11 Intel microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** again and press **`R`** for one-click lossless restoration.
+  - **Restore stock Win10/11 Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
 
@@ -138,8 +138,8 @@ Deeply customized from Angxun's official **X99-DD41 V1.0** package (`X99DD41V1.0
    - **Setup UI**: Two hardcoded UTF-16LE constant strings in `AMITSE.efi` PE `.text` overwritten in-place to `SnowMod-X99BIOS | Aptio Setup Utility (C) %04x AMI` / `SnowMod-X99BIOS | Aptio V %x.%02x.%04x (C) %04x AMI` (preserving `%04x`, `%x.%02x.%04x` placeholders, zero-padded with `0x00`) with PE `CheckSum` recalculated; `AMITSE #23` boot prompt updated to `SnowMod-X99BIOS | 按 <DEL> 进入 BIOS，按 <F7> 进入启动菜单`; `Setup Main` `BIOS Version` displays `SnowMod-DD41-V1.0` from SMBIOS Type 0 at runtime;
    - **In-OS SMBIOS**: Injected `SnowModBrandDxe` (`5A90D301-99B1-4C53-A100-536E6F774D6F`, DEPEX on `EFI_SMBIOS_PROTOCOL`), updating Type 0 Str 1/2/3, Type 1 Str 2/3, **Type 2 Str 3 only** (preserving factory `INTEL / X99-DD41` manufacturer and product), and first Type 11 via `GetNext + UpdateString` at `ReadyToBoot`; `DAF4BF89` static table untouched byte-for-byte;
    - **Boot Splash Logo** (`7BB28B99`): Factory is `568×151`, `4bpp` BMP (`43,002` bytes); verified against `Angxun-X99-P8D3` to be **byte-for-byte identical** (MD5 `72dfdd793d0eed3ca1aeb5fd42dae2f6`), so the same-resolution/same-palette SnowMod Logo from `P8D3ZH.ROM` (MD5 `7f8ba5f632b3c1f0a262b213ae31eea5`) was reused in-place with zero pixel-format risk; FFS size `3,536 → 3,856` bytes after LZMA repack.
-10. **Windows 11 24H2 / 25H2 Microsoft-Signed Microcode Safe Bypass (`WIN11_MCUPDATE_TOGGLE.bat`)**:
-    - Replaces `mcupdate_GenuineIntel.dll` in-place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (with automatic dual backup and `TrustedInstaller` ACL restoration), avoiding Win11 signature check Automatic Repair loops.
+10. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**:
+    - Replaces `mcupdate_GenuineIntel.dll` in-place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (with automatic dual backup and `TrustedInstaller` ACL restoration), avoiding Win10/11 signature check Automatic Repair loops.
 
 ### 2. Verified `IntelSetup` Offsets (`DataSize = 0x17EC`)
 
@@ -206,7 +206,7 @@ Angxun-X99-DD41-V1.0/
 ├─ FLASH_WINDOWS_DD41_BIOS_ONLY.bat    # Windows preferred: UAC elevate + pre-check + backup + 8MB guard + BIOS-only flash + fc /b verify
 ├─ FLASH_WINDOWS_DD41_FULL.bat         # Windows fallback: UAC elevate + full 16MB backup and flash
 ├─ X_DD41.bat / X_DD41_NOBACKUP.bat    # DOS/FreeDOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat           # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat           # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                           # Chinese documentation
 ├─ src/                                # A134C001 / Dd41MpAll / SnowModBrandDxe source & .efi

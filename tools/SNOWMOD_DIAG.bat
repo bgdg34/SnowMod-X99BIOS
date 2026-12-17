@@ -311,7 +311,7 @@ if ($NativeLoaded) {
 }
 Add-Line ''
 
-# 4. Win11 Microcode Bypass Status
+# 4. Win10/11 Microcode Bypass Status
 Add-Line '[4/5] Windows Intel 微码旁路状态 / mcupdate_GenuineIntel.dll' 'Cyan'
 $Sys32 = Join-Path $env:SystemRoot 'System32'
 $IntelDll = Join-Path $Sys32 'mcupdate_GenuineIntel.dll'
@@ -323,10 +323,10 @@ if (Test-Path -LiteralPath $IntelDll) {
     if ($hAmd -and $hIntel -eq $hAmd) {
         Add-Line ('  mcupdate    : BYPASSED (已启用 AMD 签名占位旁路, orig backup=' + (Test-Path -LiteralPath $SysBak) + ')') 'Green'
     } else {
-        Add-Line ('  mcupdate    : STOCK ACTIVE (原版 Intel 微码加载器启用中; E5 v3 鸡血需运行 WIN11_MCUPDATE_TOGGLE.bat)') 'Yellow'
+        Add-Line ('  mcupdate    : STOCK ACTIVE (原版 Intel 微码加载器启用中; E5 v3 鸡血需运行 WIN10_11_MCUPDATE_TOGGLE.bat)') 'Yellow'
     }
 } else {
-    Add-Line '  mcupdate    : MISSING (mcupdate_GenuineIntel.dll 不存在，Win11 24H2/25H2 存在修复循环风险!)' 'Red'
+    Add-Line '  mcupdate    : MISSING (mcupdate_GenuineIntel.dll 不存在，Win10/11 存在修复循环风险!)' 'Red'
 }
 Add-Line ''
 

@@ -56,8 +56,8 @@ This modded BIOS is deeply customized from the `ZX-99EV3 V1.23` hardware-dumped 
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Windows 11 Microcode Safe Bypass & Resizable BAR
-- If Windows 11/10 reloads `306F2` microcode via built-in `mcupdate_GenuineIntel.dll` and disables turbo unlock, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → Run as administrator and press **`Y`** to enable the safe bypass (run again to check status or press `R` for lossless restore; **never manually delete `System32\mcupdate_GenuineIntel.dll`**).
+### Step 3: Enable Windows 10/11 Microcode Safe Bypass & Resizable BAR
+- If Windows 10/11 reloads `306F2` microcode via built-in `mcupdate_GenuineIntel.dll` and disables turbo unlock, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → Run as administrator and press **`Y`** to enable the safe bypass (run again to check status or press `R` for lossless restore; **never manually delete `System32\mcupdate_GenuineIntel.dll`**).
 - **Enable Resizable BAR**: Confirm **`大于 4G 地址解码` (`Above 4G Decoding`) = `启用` (`Enabled`)** and **`CSM 兼容支持` (`CSM Support`) = `禁用` (`Disabled`)** in BIOS, then right-click **`ReBarState.exe`** in the kit folder → Run as administrator, enter **`32`**, press Enter, and reboot; check GPU-Z in Windows to confirm `Resizable BAR` shows `Enabled` (re-run `ReBarState.exe` after clearing CMOS; if using `_DEF` on a UEFI GOP GPU, first set `Video = UEFI`, save & reboot, disable `CSM` and enable `Above 4G`, then run `ReBarState.exe`).
 
 ---
@@ -73,7 +73,7 @@ This modded BIOS is deeply customized from the `ZX-99EV3 V1.23` hardware-dumped 
 - **Q: How do I roll back to my pre-flash backup or the hardware-dumped base image?**
   - **Restore pre-flash backup**: Run `fptw64.exe -f BACKUP_BIOS_PRE_EV3_V123.BIN -bios` as Administrator in the kit directory to restore the 8 MB BIOS region (or `BACKUP_PRE_EV3_V123.BIN` if you used the `FULL` script).
   - **Restore hardware-dumped base image (`X99-TF / GHX99014`)**: Copy [`bak/ZX-99EV3_V1.23.bin`](bak/ZX-99EV3_V1.23.bin) to the same directory and run `fptw64.exe -f ZX-99EV3_V1.23.bin` (or flash using a CH341A / XGecu programmer).
-  - **Restore stock Windows Intel microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** again as Administrator and press **`R`** for a lossless restore.
+  - **Restore stock Windows Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again as Administrator and press **`R`** for a lossless restore.
 
 ---
 
@@ -118,7 +118,7 @@ Koenao-X99-EV3-V1.23/
 ├─ FLASH_WINDOWS_EV3_V123_BIOS_ONLY.bat # Windows preferred: elevation + backup + 8MB BIOS-only flash
 ├─ FLASH_WINDOWS_EV3_V123_FULL.bat      # Windows fallback: elevation + backup + full 16MB flash
 ├─ X_EV3_V123.bat / X_EV3_V123_NOBACKUP.bat # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ ReBarState.exe                       # ReBarDxe BAR size utility (run as Admin, enter 32)
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                            # Chinese documentation

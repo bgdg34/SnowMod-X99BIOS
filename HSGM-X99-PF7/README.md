@@ -12,7 +12,7 @@
 - 🚀 **双 ReBAR 方案随心选（支持免工具原生版）**：提供 **`PF7ZH_NATIVE` 原生版**（推荐，清 CMOS 后自动开箱生效，不用额外运行工具）和 **`PF7ZH` ReBarDxe 版**（进 Windows 用 `ReBarState.exe` 输入 `32` 启用）。
 - 🔓 **隐藏超频与内存菜单全开放**：直接解锁原本被隐藏的 `超频设置`、`内存时序与电压手动调节`（Form `0x0081`）、`页面策略 / 内存训练` 与 `XE 倍频限制` 菜单，调时序、调电压、调倍频更直观。
 - 🌐 **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；完整保留原厂中文界面、开机 Logo 与 `HSGM` 主板标识；全部字符 0 缺字。
-- 🛡️ **开箱甜点调优 + Win11 微码安全旁路**：默认已开鸡血总开关、关 S3 睡眠、优化 C2 状态防掉压重启；配套 `WIN11_MCUPDATE_TOGGLE.bat` 一键安全旁路 Win11 24H2/25H2 系统微码，避免误删系统文件导致无法开机。
+- 🛡️ **开箱甜点调优 + Win10/11 微码安全旁路**：默认已开鸡血总开关、关 S3 睡眠、优化 C2 状态防掉压重启；配套 `WIN10_11_MCUPDATE_TOGGLE.bat` 一键安全旁路 Win10/11 系统微码，避免误删系统文件导致无法开机。
 
 ## ⚠️ 刷前必看
 
@@ -55,9 +55,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Win11 微码安全旁路与确认 ReBAR
+### 第三步：开启 Win10/11 微码安全旁路与确认 ReBAR
 
-1. 进入 Windows 后，双击运行套件目录里的 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（针对 Win11 24H2/25H2 会自动恢复微码导致鸡血失效的问题；**千万不要手动去 `System32` 里直接删 `mcupdate_GenuineIntel.dll`**，容易触发开机修复循环）。
+1. 进入 Windows 后，双击运行套件目录里的 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（针对 Win10/11 会自动恢复微码导致鸡血失效的问题；**千万不要手动去 `System32` 里直接删 `mcupdate_GenuineIntel.dll`**，容易触发开机修复循环）。
 2. **ReBAR 启用方式（按你第一步选的版本区分）**：
    - 如果你刷的是 **`PF7ZH_NATIVE_8M.bin` / `PF7ZH_NATIVE.ROM`**（选项 `[3]`/`[4]`，原生 PciBus 版）：**不用运行 `ReBarState.exe`**，清 CMOS 后直接生效（`PF7ZH_NATIVE_DEF*` 需手动进 BIOS 开 Above 4G 并关 CSM）。
    - 如果你刷的是 **`PF7ZH_8M.bin` / `PF7ZH.ROM`**（选项 `[1]`/`[2]`，ReBarDxe 版）：请右键以管理员身份运行 **`ReBarState.exe`**，输入 **`32`** 回车写入设置。
@@ -76,7 +76,7 @@
    `fptw64.exe -f BACKUP_BIOS_PRE_PF7.BIN -bios`
 2. **方式二（刷回原已汉化底包）**：将 [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) 复制到当前纯英文目录并重命名为 `PF7_ORIG.rom`，执行：
    `fptw64.exe -f PF7_ORIG.rom`
-3. **还原 Win11 原版微码**：运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复系统原版 Intel 微码。
+3. **还原 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键无损恢复系统原版 Intel 微码。
 
 ## 🔧 技术细节、文件清单与校验值（进阶参考）
 
@@ -116,7 +116,7 @@
    - `CSM 兼容支持 (CSM Support) = 禁用`（`Setup+0x004A = 0`）
    - `ACPI 睡眠状态 (ACPI Sleep State / S3) = 禁用挂起`（`Setup+0x000A = 0`，防止 S3 唤醒丢失 MSR 状态）
    - **原版默认版（`*_DEF_*`）**：完整保留全部魔改功能，同时将四重默认存储全量恢复为原厂默认设置（默认开启 CSM、关闭 Above 4G/ReBAR 等）。
-7. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
+7. **Windows 10/11 微软签名级微码安全旁路 (`WIN10_11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名微码 DLL 导致的开机修复循环。
 
 </details>
@@ -138,7 +138,7 @@ HSGM-X99-PF7/
 ├─ FLASH_WINDOWS_PF7_FULL.bat      # Windows 备用：自动提权 + 备份 + 16MB 整片刷写
 ├─ X_PF7.bat / X_PF7_NOBACKUP.bat  # DOS：16MB 整片刷写脚本
 ├─ ReBarState.exe                  # ReBAR 启用工具（仅 PF7ZH 版需要，PF7ZH_NATIVE 版免用）
-├─ WIN11_MCUPDATE_TOGGLE.bat       # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat       # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                       # 本说明文档
 └─ bak/

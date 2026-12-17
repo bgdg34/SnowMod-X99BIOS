@@ -13,7 +13,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 - **E5 v3 All-Core Turbo Unlock + PowerCut Power-Limit Spoofing + Independent IA/CLR Undervolting**: Built-in `A134C001` full-dynamic engine with triple-gated `PowerCut` power-limit unlock (more stable under 18-core FPU full load), allowing independent Core (IA) and Ring/Cache (CLR) negative voltage offsets (`20–110 mV`); automatically skips multiplier unlock and PowerCut on E5 v4 CPUs while keeping dynamic voltage tuning.
 - **Official Native Resizable BAR**: Base `PciBus` already supports ReBAR natively; the firmware enables `Above 4G` and `Resizable BAR` while disabling `CSM` by default. No `ReBarState.exe` needed, and it survives CMOS clears.
 - **Out-of-the-Box Stability Tuning**: Master OC switch enabled and voltage offsets set to `0 mV` by default for zero-risk startup; Package C-State restored to factory-matching `C0/C1` with `C3/C6` disabled to prevent low-load droop freezes; hidden OC and memory menus unlocked. Includes a Stock-Defaults edition image for legacy GPUs without GOP.
-- **Win11 24H2/25H2 Microcode Safe Bypass**: Bundled with `WIN11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
+- **Win10/11 Microcode Safe Bypass**: Bundled with `WIN10_11_MCUPDATE_TOGGLE.bat`, using a Microsoft WHQL-signed placeholder replacement to avoid Automatic Repair boot loops caused by deleting system files directly.
 
 ---
 
@@ -57,11 +57,11 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win11 Microcode Toggle (E5 v3 Turbo Unlock Only)
+### Step 3: Enable Win10/11 Microcode Toggle (E5 v3 Turbo Unlock Only)
 
 > If you are using an **E5 v4 processor**, you do not need the microcode bypass script and can skip directly to verifying in Windows.
 
-1. In Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
+1. In Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` manually**).
 2. Reboot and open **HWiNFO / CPU-Z / GPU-Z** to verify all-core turbo, IA/CLR negative offsets, and Resizable BAR are active (no need to run `ReBarState.exe`).
 
 ---
@@ -84,7 +84,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base [`bak/X9XD300
 - **Q: How do I roll back to my pre-flash backup or the original localized base image?**
   - **Restore pre-flash backup (recommended)**: Open an Administrator Command Prompt in the kit directory and flash the auto-generated backup: `fptw64.exe -f BACKUP_BIOS_PRE_XD3.BIN -bios`.
   - **Restore original localized base image**: Copy [`bak/X9XD3003_ZH_16M.bin`](bak/X9XD3003_ZH_16M.bin) to the kit root directory and run `fptw64.exe -f X9XD3003_ZH_16M.bin`.
-  - **Restore stock Win11 Intel microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** again and press **`R`** for one-click lossless restoration.
+  - **Restore stock Win10/11 Intel microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** again and press **`R`** for one-click lossless restoration.
 
 ---
 
@@ -121,7 +121,7 @@ Deeply customized from the already-localized **X99-XD3** BIOS base `X9XD3003_ZH_
 7. **Hidden Overclocking & Memory Menu Unlocks (`Platform` IFR)**:
    - Removes the `SUPPRESS_IF` restriction for non-K Xeon E5 CPUs on **`超频功能总开关` (`OverClocking Feature`, Form `0x03F0`)** (`OverclockingSupport == 0 → 0xFF`), ensuring Xeon CPUs can access core/ring multiplier and voltage menus directly under `Intel 平台设置`;
    - Also removes hidden restrictions on **`页面策略 / 内存训练` (`Page Policy / Memory Training`, Form `0x007D`)** and **`XE 倍频限制` (`XE Ratio Limit`, Form `0x0381`)**.
-8. **Windows 11 24H2 / 25H2 Microsoft-Signed Microcode Safe Bypass (`WIN11_MCUPDATE_TOGGLE.bat`)**:
+8. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**:
    - Replaces `mcupdate_GenuineIntel.dll` in-place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (with automatic dual backup and `TrustedInstaller` ACL restoration), avoiding Automatic Repair loops caused by deleting or renaming the file directly.
 9. **Binary Revision Notes (Rev `2026-12-04`, only 5 FFS modified; remaining 307 FFS byte-identical)**:
    - In-place incremental patch to `A134C001` PE32: added an 83 B `PowerCut` gated stub in the trailing free space of `.text@0x403000` (`0x403180`, `VirtualSize 0x177 → 0x1E0 ≤ SizeOfRawData 0x200`), patched 5 B at `0x403144` to `jmp 0x403180` (moving the original `mov ecx, 0x194` to the end of the stub), and recalculated PE CheckSum (`0x69A6 → 0xFA50`); `MSR 0x610` fallback thresholds remain unchanged at `205W/230W` (`0x6E0/0x7D0`);
@@ -142,7 +142,7 @@ Angxun-X99-XD3/
 ├─ FLASH_WINDOWS_XD3_BIOS_ONLY.bat   # Windows preferred: auto-elevate + backup + 8MB BIOS-only flash
 ├─ FLASH_WINDOWS_XD3_FULL.bat        # Windows fallback: auto-elevate + backup + full 16MB flash
 ├─ X_XD3.bat / X_XD3_NOBACKUP.bat    # DOS: full 16MB flash scripts
-├─ WIN11_MCUPDATE_TOGGLE.bat         # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat         # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                         # Chinese documentation
 └─ bak/

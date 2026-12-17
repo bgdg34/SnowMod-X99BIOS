@@ -55,8 +55,8 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Windows 11 微码安全旁路
-- 进入 Windows 后，右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 并按 **`Y`** 启用微软签名微码安全旁路（防止系统更新自动加载 `0x306F2` 微码导致 E5 v3 鸡血失效；再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
+### 第三步：开启 Windows 10/11 微码安全旁路
+- 进入 Windows 后，右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 并按 **`Y`** 启用微软签名微码安全旁路（防止系统更新自动加载 `0x306F2` 微码导致 E5 v3 鸡血失效；再次运行可查看状态或按 `R` 无损还原，**切勿手动直接删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - 本版采用原生 `PciBus` Resizable BAR，**无需运行 `ReBarState.exe`**，进系统直接用 GPU-Z 查看 `Resizable BAR` 状态即可。
 
 ---
@@ -72,7 +72,7 @@
 - **Q：怎么回退到刷机前或官方原厂底包？**
   - **回退到刷机前备份**：以管理员身份打开命令行进入本目录，执行 `fptw64.exe -f BACKUP_BIOS_PRE_JS8D3.BIN -bios` 即可还原 8 MB BIOS 区。
   - **回退到官方原厂底包**：将 [`bak/X99-8D3.rom`](bak/X99-8D3.rom) 复制到同级目录并执行 `fptw64.exe -f X99-8D3.rom`（或使用编程器写入）。
-  - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 并按 **`R`** 即可无损还原。
+  - **恢复 Windows 原版 Intel 微码**：再次以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 并按 **`R`** 即可无损还原。
 
 ---
 
@@ -116,7 +116,7 @@ Jingsha-X99-8D3/
 ├─ FLASH_WINDOWS_JS8D3_BIOS_ONLY.bat     # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_JS8D3_FULL.bat          # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_JS8D3.bat / X_JS8D3_NOBACKUP.bat    # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat             # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat             # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ src/                                  # 双路伴随驱动源码与二进制（A134C001 / Js8d3MpAll）
 ├─ README.md                             # 本说明文档

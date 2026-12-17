@@ -33,7 +33,7 @@
 * ⚡ **全动态鸡血（动态北桥 + 三路 Offset 负压 + 功耗与 S3 唤醒控制）**：默认采用**动态北桥（Dynamic Uncore，`MSR 0x620` 保留低频下限）**，配合 **EIST / C-States 动态变频**与 **IA / CLR / SA 三路 Offset 动态负压**，兼顾轻载低功耗待机与重载核心 TDP 余量；（含此前 7 款已验证主板 `X99-AD3`、`X99M-PLUS D3 V4.1`、`X99-TI D3/D4 PLUS`、`X99-XD3`、`X99-DD31 V1.1`、`X99-PF7`、`X99-QD4`）；全仓 **69 款主板**已统一升级至 **`SnowMod v5.1`**（`A134C001` v5.1 + `A134S3Pei` 32 位 XIP S3 唤醒恢复驱动 + 统一 `PpmInitialize` 3 点补丁，仅 `X99-QD4`、`X99D4M4` 与 `X99M-DM3 V3.2` 按实机兼容性保留原厂 `PpmInitialize`；双路主板 `F8D PLUS V1.2/V1.3` / `F8D V2.0` / `T8D V2.4` / `DD41 V1.0` / `DD31 V1.1` / `精粤 8D3/2.5G` / `精粤 8D4/2.5G` / `劲鲨 8D3` / `劲鲨 X99 V1.0` 搭配同步升级 `Tau` 镜像的 `*MpAll` 伴随驱动），支持在 BIOS 菜单内直接调节 **CPU 核心（IA）**、**缓存/环形总线（CLR）** 与 **非核心/系统代理（SA）** 三路 `[-]` 负压（`5–110 mV`）、IFR `PL1 / PL2`（默认与原厂一致为 **`Auto`**，实际按 CPU 出厂熔丝 TDP 运行；手动指定时上限钳位 `300W / 350W`）、**`PL1 Tau` 长期功耗时间窗口（`1–56s`）**与 **`SVID` 通信直控**，并在支持 S3 的主板上默认开启 S3 唤醒全状态恢复。全仓库收敛基线见 [docs/CONVERGENCE_MATRIX.md](docs/CONVERGENCE_MATRIX.md)，详见下方 [⚡ 深度原理与方案对比](#power-limit-deep-dive)。
 * 🔓 **隐藏超频与内存菜单解锁**：开放 `OverClocking Feature`、`Page Policy`、`Memory Training`、`XE Ratio Limit` 及 `Memory Timings & Voltage Override` 等隐藏选项，部分型号同步调优 PCIe ASPM/L1 与内存稳定性默认值。
 * 🚀 **原生 ReBAR 为主（免工具）**：绝大多数型号保留或移植官方原生 `PciBus` 引擎，配合 `Above 4G Decoding` 开箱自动启用 Resizable BAR，清 CMOS 不失效；少数早期基底（`X99-TF V3.0` 初版、`X99-PF7`）采用 `ReBarDxe + ReBarState.exe` 方案。
-* 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN11_MCUPDATE_TOGGLE.bat`（Win11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
+* 🛠️ **微码精简与一键刷写套件**：多款型号已清理冗余 Haswell-EP（`0x306F2`）微码并同步更新 FIT 表（保留 Broadwell-EP V4 微码）；全系目录均随附 16MB `.ROM` 与 8MB `*_8M.bin` 双固件、FPT 工具、`*_BIOS_ONLY.bat` / `*_FULL.bat` 一键脚本及 `WIN10_11_MCUPDATE_TOGGLE.bat`（Win10/11 微码开关），`bak/` 目录保留原厂/初始底包供校验与回退。
 
 ---
 
@@ -41,7 +41,7 @@
 
 1. **[Step 1｜刷写 BIOS 与清 CMOS](#step-1-flash)**：在下表核对主板型号与批次（**华南 TF V1/V2/V3 严禁与 V6.0 互刷**），下载 `*-flash-kit.zip`，管理员运行 **`*_BIOS_ONLY.bat`**（现代卡选 `[1]` 甜点版，老卡/无 GOP/MBR 系统选 `[2]` `_DEF` 版），刷完断电清 CMOS 或载入优化默认。
 2. **[Step 2｜BIOS 超频降压与功耗 / SVID 设置](#step-2-bios-tuning)**：进 **`Intel 平台设置`** 调节 IA/CLR/SA 负压（**确认符号为 `[-]`**），按主板供电能力决定是否放宽 `PL1/PL2`、`长期功耗时间窗口` 或关闭 `SVID`（注：本版默认走安全熔丝 TDP、未默认开启社区 S3 鸡血的功耗欺骗，故初始单烤 FPU 频率更保守，详见下方说明）。
-3. **[Step 3｜Windows 微码安全旁路（E5 v3 必做）](#step-3-windows-microcode)**：管理员运行套件内 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名旁路并重启（**严禁手动删 DLL**；E5 v4 无需执行）。
+3. **[Step 3｜Windows 微码安全旁路（E5 v3 必做）](#step-3-windows-microcode)**：管理员运行套件内 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 `Y` 启用微软签名旁路并重启（**严禁手动删 DLL**；E5 v4 无需执行）。
 4. **[Step 4｜系统验证与满载 / 轻载稳定性测试](#step-4-stress-test)**：用 `SNOWMOD_DIAG.bat` / HWiNFO / GPU-Z 确认微码旁路、全核睿频、负压与 ReBAR 生效，再做 **Cinebench / AIDA64 FPU 满载 + 日常轻载/待机/睡眠切换** 双向稳态测试。
 
 > ✅ **玩家实测打卡与反馈入口**：刷入成功或遇到任何问题？欢迎反馈你的实机配置与点亮结果，帮助将 `⚠️ 未实机测试` 升级为 `✅ 社区已实测`！
@@ -1311,9 +1311,9 @@
 > [!WARNING]
 > 即使 BIOS 已删除 `0x306F2` 微码，Windows 开机仍会通过 `System32\mcupdate_GenuineIntel.dll` 动态重新注入新版微码，导致进系统后全核睿频与 OC Mailbox 调压失效或异常。**E5 v4（Broadwell-EP）用户无需执行此步**。
 
-1. 进入 Windows 后，在套件目录右键 **`WIN11_MCUPDATE_TOGGLE.bat`** → **以管理员身份运行**。
+1. 进入 Windows 后，在套件目录右键 **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **以管理员身份运行**。
 2. 按提示输入 **`Y`** 启用旁路，脚本会自动利用系统同目录微软 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限；随时可运行脚本按 **`R`** 一键无损还原）。
-3. **重启电脑**使旁路生效。**严禁手动直接删除或重命名 `mcupdate_GenuineIntel.dll`**，否则 Win11 24H2 / 25H2 会触发开机蓝屏修复循环。
+3. **重启电脑**使旁路生效。**严禁手动直接删除或重命名 `mcupdate_GenuineIntel.dll`**，否则 Win10/11 会触发开机蓝屏修复循环。
 
 <a id="step-4-stress-test"></a>
 

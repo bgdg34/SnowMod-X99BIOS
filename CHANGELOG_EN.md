@@ -114,8 +114,8 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
   * Verified on real hardware by GitHub user `GaleFu`: dual-socket boot ✅, 38x all-core turbo unlock ✅, native ReBAR variant ✅, normal thermals ✅ (~30x under full load with default `PL = Auto` is normal factory fused-TDP power-limit behavior).
 * **KINGBOX `Kingbox-X99-Ultra-D4` Promoted to `✅ Community-tested`** ([README](Kingbox-X99-Ultra-D4/README_EN.md)):
   * Verified on real hardware by Bilibili commenter `蓝雨地` (confirmed working without issues).
-* **Fixed `WIN11_MCUPDATE_TOGGLE.bat` Window Titles & Banners**:
-  * Fixed `Huananzhi-X99-F8D-PLUS-V1.3` showing `X99-F8 V5.0 (G3X99916)` (corrected to `HUANANZHI X99-F8D PLUS V1.3 (X9F8P009)`), and audited/corrected copy-pasted titles and banners in `WIN11_MCUPDATE_TOGGLE.bat` across 14 additional boards (`F8D-V2.0`, `Angxun-X99-XD4`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Aigo-X99L-D3`, `Angxun-X99-A3-V1.2`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-TF-V1.1`, `Huananzhi-X99-TF-V6.0`, `Jingsha-X99-V1.0`, `Koenao-X99-EV3-V2.0`, `Koenao-ZX-X99D3-V1.5`, `Koenao-ZX-X99D3-V2.0`, `Koenao-ZX-X99D3-V2.0-X99D3201`, and `Yingjie-ZX-X99D3M-V2.1`). **BIOS image binaries are untouched; existing users do not need to re-flash.**
+* **Fixed `WIN10_11_MCUPDATE_TOGGLE.bat` Window Titles & Banners**:
+  * Fixed `Huananzhi-X99-F8D-PLUS-V1.3` showing `X99-F8 V5.0 (G3X99916)` (corrected to `HUANANZHI X99-F8D PLUS V1.3 (X9F8P009)`), and audited/corrected copy-pasted titles and banners in `WIN10_11_MCUPDATE_TOGGLE.bat` across 14 additional boards (`F8D-V2.0`, `Angxun-X99-XD4`, `Jingyue-X99-TITANIUM-D4-V1.21`, `Aigo-X99L-D3`, `Angxun-X99-A3-V1.2`, `Huananzhi-X99-8M-T-V1.3`, `Huananzhi-X99-TF-V1.1`, `Huananzhi-X99-TF-V6.0`, `Jingsha-X99-V1.0`, `Koenao-X99-EV3-V2.0`, `Koenao-ZX-X99D3-V1.5`, `Koenao-ZX-X99D3-V2.0`, `Koenao-ZX-X99D3-V2.0-X99D3201`, and `Yingjie-ZX-X99D3M-V2.1`). **BIOS image binaries are untouched; existing users do not need to re-flash.**
 
 ### ✨ 4 New Boards Adapted (Total: 50 → 54 Boards)
 
@@ -157,7 +157,7 @@ Because each motherboard's one-click flash kit (`*-flash-kit.zip`) is updated in
 * **JGINYUE `Jingyue-X99-TITANIUM-D4-V1.21`** ([README](Jingyue-X99-TITANIUM-D4-V1.21/README_EN.md) · Issue #45):
   * Built on JGINYUE's 2024-05-08 ATX V1.21 `JGINYUE_X99M.bin` (`$FID = X99H8816`, `2023-12-06` 8-series desktop ME native ReBAR base; ⚠️ **NEVER cross-flash onto DDR3 or other shared-FID boards**).
   * Integrates `SnowMod v5.1` (`A134C001` v5.1 with `IntelSetup 0x17A4` + `A134S3Pei` + 3-site `sigB` `PpmInitialize` patch), stock native ReBAR (`69,440 B` `PciBus`), `0x306F2` microcode cleanup (preserving E5 v4 `0x0406F1` `0xB00002E`), full hidden menu unlocks, Sweet-Spot `TID4ZH` + Stock-Defaults `_DEF`, and SimSun 16px UI (`889` glyphs, 0 missing).
-* All 3 boards bundle `fparts.txt` with `FM25W128` definitions, Windows/DOS flash kits, `WIN11_MCUPDATE_TOGGLE.bat`, and CI Release workflow entries.
+* All 3 boards bundle `fparts.txt` with `FM25W128` definitions, Windows/DOS flash kits, `WIN10_11_MCUPDATE_TOGGLE.bat`, and CI Release workflow entries.
 
 > **Recommendation for existing users**: These 3 boards are newly added (`⚠️ Untested on real hardware`). Back up the stock BIOS first and prefer `*_BIOS_ONLY.bat` (8 MB BIOS region only).
 

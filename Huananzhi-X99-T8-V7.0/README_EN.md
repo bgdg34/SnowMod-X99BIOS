@@ -14,7 +14,7 @@ Deeply customized based on the stock base image [`bak/T8V70stock.rom`](bak/T8V70
 - **Single-Socket Dynamic E5 v3 Turbo Unlock + 3-Rail IA/CLR/SA Undervolt & Power-Limit Decoupling**: Integrates the `A134C001` v5.1 engine (`IntelSetup = 0x17A4`, diagnostic variable `HnT8v70A134Dig`) supporting independent `5–110 mV` undervolting for Core (IA), Ring/Cache (CLR), and System Agent (SA), plus decouples the `PpmInitialize` override so PL1/PL2 (default `Auto` fused TDP, manual cap `300W/350W`) apply from the BIOS menu; this is a **single-socket board**, so no `*MpAll` dual-socket sync driver is included. E5 v4 CPUs automatically skip turbo-multiplier unlock while retaining voltage tuning.
 - **Stock Native Resizable BAR Out of the Box (No Tool Required)**: The stock base image already contains a native ReBAR `PciBus`, which is **kept untouched** (no porting needed); `Setup` exposes both **`Above 4G Decoding @ Setup[0x0037]`** and **`Re-Size BAR Support @ Setup[0x0038]`** as independent toggles, and the Sweet-Spot builds enable both while disabling **`CSM Support @ Setup[0x0063]`** by default — **no `ReBarState.exe` is needed**.
 - **Hidden Menus Unlocked + S3 / Power-Saving Tuning + Four-Way Default Sync**: Unlocks `0x03F0` (`OverClocking Feature`), `0x007D` (`Page Policy`), `0x007E` (`Memory Training`), and `0x0381` (`XE Ratio Limit`); `Form 0x0081` (`Memory Timings & Voltage Override`) is already stock-exposed. The Sweet-Spot builds default `ACPI Sleep State = S3` from the stock disabled default (`Setup[0x002A]: 0 → 2`, while `_DEF` keeps stock `0`), set `Storage / Video / Other PCI devices` to `UEFI` (`Other PCI devices @ Setup[0x006B]: 2 → 1`), and tune C-State (`Package C State limit = C2 state`, `CPU C3/C6 report` disabled), disable `PCH DMI ASPM` / `PCIe RP L1 Substates` / `MemTest`, clean legacy dirty NVARs in `FV[0]` and wipe `FV[1]`, and complete **four-way default storage sync**.
-- **Win11 24H2/25H2 Microcode Safe Bypass**: Bundles `WIN11_MCUPDATE_TOGGLE.bat`, replacing the file in place with a Microsoft WHQL-signed placeholder to avoid the boot-repair loop caused by deleting it. The stock base already contains no `0x306F2`; this build keeps `0x306F1 (rev=0x80000013)`, `0x406F0 (rev=0x14)`, and `0x406F1 (rev=0x0B00002E)` and syncs `FIT`; **under Win11, E5 v3 turbo unlock still requires running this toggle to bypass the OS microcode**.
+- **Win10/11 Microcode Safe Bypass**: Bundles `WIN10_11_MCUPDATE_TOGGLE.bat`, replacing the file in place with a Microsoft WHQL-signed placeholder to avoid the boot-repair loop caused by deleting it. The stock base already contains no `0x306F2`; this build keeps `0x306F1 (rev=0x80000013)`, `0x406F0 (rev=0x14)`, and `0x406F1 (rev=0x0B00002E)` and syncs `FIT`; **under Win10/11, E5 v3 turbo unlock still requires running this toggle to bypass the OS microcode**.
 
 ---
 
@@ -73,9 +73,9 @@ Deeply customized based on the stock base image [`bak/T8V70stock.rom`](bak/T8V70
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Tau` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Win11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
+### Step 3: Win10/11 Microcode Toggle & Verification (E5 v3 Turbo Unlock Only)
 
-1. Once in Windows, right-click **`WIN11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win11 24H2/25H2 will enter an automatic repair BSOD boot loop). The stock base already contains no `0x306F2`, but **Win11's own microcode still blocks E5 v3 all-core turbo — you must run this toggle to bypass it**. E5 v4 CPUs or Linux / ESXi hosts can skip this step.
+1. Once in Windows, right-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** → **Run as administrator**, and press **`Y`** to enable the Microsoft-signed microcode bypass (**NEVER delete `System32\mcupdate_GenuineIntel.dll` directly**, or Win10/11 will enter an automatic repair BSOD boot loop). The stock base already contains no `0x306F2`, but **Win10/11's own microcode still blocks E5 v3 all-core turbo — you must run this toggle to bypass it**. E5 v4 CPUs or Linux / ESXi hosts can skip this step.
 2. This build uses the stock native `PciBus` ReBAR, so **you do NOT need to run `ReBarState.exe`**. Reboot and verify all-core turbo, negative voltage offsets, and `Resizable BAR = Enabled` in CPU-Z / HWiNFO / GPU-Z.
 
 ---
@@ -98,7 +98,7 @@ A: Check the following in order:
 A:
 * **Restore pre-flash 8MB backup** (recommended): From an elevated terminal in an ASCII-only folder, run `fptw64.exe -f BACKUP_BIOS_PRE_T8V70.BIN -bios` (if you used `FLASH_WINDOWS_T8V70_FULL.bat`, run `fptw64.exe -f BACKUP_PRE_T8V70.BIN`).
 * **Restore stock 16MB image**: Copy [`bak/T8V70stock.rom`](bak/T8V70stock.rom) to the current directory and run `fptw64.exe -f T8V70stock.rom` in an elevated terminal (or write via SPI programmer).
-* **Restore original Win11 microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
+* **Restore original Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** to restore losslessly.
 
 ---
 
@@ -133,7 +133,7 @@ Deeply customized based on the stock base image `bak/T8V70stock.rom` from the op
 6. **Precision Microcode Baseline (Stock Already Free of `0x306F2`, E5 v4 Kept, `FIT` Synced, `MPDT` Locked)**
    * The stock base already contains no `0x306F2` (`removed=0`); this firmware keeps `0x306F1 (rev=0x80000013)`, `0x406F0 (rev=0x14)`, and `0x406F1 (rev=0x0B00002E)` intact;
    * Syncs the `FIT` `Type 0x01` microcode entries (3 entries total) and keeps the trailing `MPDT` locked;
-   * Because Win11's built-in microcode still limits Haswell-EP all-core turbo, E5 v3 turbo unlock requires `WIN11_MCUPDATE_TOGGLE.bat` to bypass the OS microcode; E5 v4 drop-in works directly.
+   * Because Win10/11's built-in microcode still limits Haswell-EP all-core turbo, E5 v3 turbo unlock requires `WIN10_11_MCUPDATE_TOGGLE.bat` to bypass the OS microcode; E5 v4 drop-in works directly.
 
 </details>
 
@@ -153,7 +153,7 @@ Huananzhi-X99-T8-V7.0/
 ├─ FLASH_WINDOWS_T8V70_BIOS_ONLY.bat  # Windows primary: elevation + BACKUP_BIOS_PRE_T8V70.BIN + 8MB BIOS-only flash + read-back verify ([1/2/3/4])
 ├─ FLASH_WINDOWS_T8V70_FULL.bat       # Windows alternative: elevation + backup + full 16MB flash ([1/2/3/4])
 ├─ X_T8V70.bat / X_T8V70_NOBACKUP.bat # DOS: full 16MB flash scripts ([1/2/3/4])
-├─ WIN11_MCUPDATE_TOGGLE.bat          # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md / README_EN.md           # Chinese & English documentation
 └─ bak/

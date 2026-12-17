@@ -16,7 +16,7 @@
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；嵌入 `SimSun 16px` 点阵字库，保留精粤双路专有风扇、双 2.5G 网卡与电源唤醒控制，所有提示文字 0 缺字显示。
 - **原生 Resizable BAR 开箱即用（免工具）**：主板原厂 `PciBus` 已原生支持 Resizable BAR，本版默认启用 `Above 4G` 与 `Re-Size BAR Support` 并关闭 `CSM`，清 CMOS 后自动生效，**不需要再运行 `ReBarState.exe`**。
 - **解锁隐藏菜单 + 降压防冻屏调优**：解锁被原厂隐藏的超频设置、内存页面策略/训练和 XE 倍频限制；默认设为封装 `C2` 状态并关闭 `C3/C6`，降低大幅降压后轻载待机掉压重启或冻屏的概率。
-- **保留原厂底层 + Win11 防蓝屏脚本**：前 8 MB（IFD/ME）与官方原片逐字节一致，完整保留板载双 2.5G 网卡、声卡与智能温控；随附 `WIN11_MCUPDATE_TOGGLE.bat` 一键安全旁路系统热加载微码。
+- **保留原厂底层 + Win10/11 防蓝屏脚本**：前 8 MB（IFD/ME）与官方原片逐字节一致，完整保留板载双 2.5G 网卡、声卡与智能温控；随附 `WIN10_11_MCUPDATE_TOGGLE.bat` 一键安全旁路系统热加载微码。
 
 ---
 
@@ -59,8 +59,8 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Windows 11 微码安全旁路与核验
-- **Windows 11 用户**：右键以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat)，按 `Y` 启用微软签名级微码旁路（防止系统更新把 Haswell-EP `0x306F2` 微码热加载回来导致鸡血失效；**切勿直接手动删除 `System32\mcupdate_GenuineIntel.dll`**）。
+### 第三步：开启 Windows 10/11 微码安全旁路与核验
+- **Windows 10/11 用户**：右键以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat)，按 `Y` 启用微软签名级微码旁路（防止系统更新把 Haswell-EP `0x306F2` 微码热加载回来导致鸡血失效；**切勿直接手动删除 `System32\mcupdate_GenuineIntel.dll`**）。
 - **ReBAR 说明**：本版使用原生 `PciBus` Resizable BAR，**无需再运行 `ReBarState.exe`**，进系统用 GPU-Z 查看 `Resizable BAR` 显示 `Enabled` 即可。
 
 ---
@@ -81,7 +81,7 @@
 - **Q：怎么回退到刷机前或官方原厂底包？**
   - **退回刷机前备份**：在管理员命令行中执行 `fptw64.exe -f BACKUP_BIOS_PRE_8D3.BIN -bios` 即可刷回刷写前自动保存的 8 MB BIOS 区。
   - **退回官方原厂底包**：将 [`bak/J9984301.bin`](bak/J9984301.bin) 复制到当前目录后执行 `fptw64.exe -f J9984301.bin`（或使用 `-bios` 刷写截取的后 8 MB），或在 DOS 下执行 `fpt.exe -f bak\J9984301.bin` 全片恢复；若已无法点亮，可使用 CH341A 等编程器烧录 16 MB [`bak/J9984301.bin`](bak/J9984301.bin)。
-  - **恢复 Win11 原版微码**：再次以管理员身份运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可无损还原。
+  - **恢复 Win10/11 原版微码**：再次以管理员身份运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可无损还原。
 
 ---
 
@@ -93,7 +93,7 @@
 1. **双路全核睿频解锁 + 三路独立负压降压（`A134C001` v5 + `J8d3MpAll` v5）**
    - 移植并重编译偏移适配 `J9984301`（`IntelSetup` 长度 `0x17C5`，`OverClocking Feature` 偏移 `0x1619`，`PL1/PL2` 偏移 `0x13B0/0x13B7`，Core 偏移 `0x163F`/`0x1641`，CLR 偏移 `0x167A`/`0x167C`，SA 偏移 `0x167F`/`0x1681`）的超频解锁驱动 `A134C001` v5 与双路 Socket 1 同步伴随驱动 [`src/J8d3MpAll.efi`](src/J8d3MpAll.efi)（详见 [`src/README.md`](src/README.md)，完整保留原厂未改动的 `PpmInitialize`）。
    - 在主板固件使用的 `EFI_MP_SERVICES_PROTOCOL` GUID `{3FDDA605-A76E-4F46-AD29-12F4531B3D08}`（兼容回退 `…3C08`）上同步双路 Socket 0 / Socket 1 的 MSR `0x610`（PL1/PL2）、双路 PCU CSR `0x0A0040E8/EC`、`0x1AD..0x1AF`（倍频墙）、`0x620`（Ring 倍频）、`0x194` 与 Core/CLR/SA OC Mailbox 负压设置（`5` 至 `110 mV`，Domain 3 先以 `0x80000310` 探测）。
-   - **已移除 `0x000306F2`（Haswell-EP）微码并同步更新 FIT 表**（保留 `0x406F1 rev 0x0B00002E`、`0x406F0`、`0x306F1`、`0x306F0`）；Windows 11 用户若需屏蔽系统热加载微码可配合 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat)。
+   - **已移除 `0x000306F2`（Haswell-EP）微码并同步更新 FIT 表**（保留 `0x406F1 rev 0x0B00002E`、`0x406F0`、`0x306F1`、`0x306F0`）；Windows 10/11 用户若需屏蔽系统热加载微码可配合 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat)。
    - 诊断 EFI 变量：`J8d3Dig` / `J8d3Log`（GUID `{425CA10D-E3B7-0A4F-9C3D-5E7A1B2C4D6E}`）。
 2. **原生 Resizable BAR + 纯 UEFI 开箱即用（免工具）**
    - 经反汇编确认原厂 `PciBus`（`3C1DE39F`）已原生内置 PCIe Ext Cap `0x15`（读取 `Setup+0x34` Above 4G 与 `Setup+0x35` Re-Size BAR Support），无需注入额外 `ReBarDxe` 或在系统下运行工具。
@@ -121,7 +121,7 @@ Jingyue-X99-8D3-2.5G/
 ├─ FLASH_WINDOWS_8D3_BIOS_ONLY.bat    # Windows 管理员推荐：备份 + 仅刷 8MB BIOS 区
 ├─ FLASH_WINDOWS_8D3_FULL.bat         # Windows 备用：整片 16MB 刷写
 ├─ X_8D3.bat / X_8D3_NOBACKUP.bat     # DOS / FreeDOS 整片 16MB 刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat          # Windows 11 一键禁用/恢复系统级 mcupdate_GenuineIntel.dll
+├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 一键禁用/恢复系统级 mcupdate_GenuineIntel.dll
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                          # 本说明文档
 ├─ src/                               # 双路伴随驱动源码与编译打包脚本
@@ -144,6 +144,6 @@ Jingyue-X99-8D3-2.5G/
 - [`FLASH_WINDOWS_8D3_BIOS_ONLY.bat`](FLASH_WINDOWS_8D3_BIOS_ONLY.bat)：**Windows 管理员推荐**（先备份原厂 BIOS 到 `BACKUP_BIOS_PRE_8D3.BIN`，再通过 `fptw64.exe -bios` 仅刷入 `8D3ZH_8M.bin` 或 `8D3ZH_DEF_8M.bin`，不触碰 ME/IFD）。
 - [`FLASH_WINDOWS_8D3_FULL.bat`](FLASH_WINDOWS_8D3_FULL.bat)：Windows 下刷写完整 16 MB `8D3ZH.ROM` / `8D3ZH_DEF.ROM`（仅在 ME/IFD 解锁时适用，通常优先选 `_BIOS_ONLY`）。
 - [`X_8D3.bat`](X_8D3.bat) / [`X_8D3_NOBACKUP.bat`](X_8D3_NOBACKUP.bat)：DOS / FreeDOS 下使用精粤原版 `fpt.exe` + `fparts.txt` 刷写 16 MB 镜像。
-- [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat)：Windows 11 一键禁用/恢复系统级 `mcupdate_GenuineIntel.dll`（供 `0x306F2` Haswell-EP 处理器鸡血调试使用）。
+- [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat)：Windows 10/11 一键禁用/恢复系统级 `mcupdate_GenuineIntel.dll`（供 `0x306F2` Haswell-EP 处理器鸡血调试使用）。
 
 </details>

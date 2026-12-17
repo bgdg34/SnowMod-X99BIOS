@@ -12,7 +12,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 - 🚀 **Dual ReBAR Editions (Including Tool-Free Native Edition)**: Offers both **`PF7ZH_NATIVE` Native Edition** (recommended, active out of the box after clearing CMOS with no extra tool required) and **`PF7ZH` ReBarDxe Edition** (run `ReBarState.exe` in Windows and enter `32` to enable).
 - 🔓 **Hidden Overclocking & Memory Menus Unlocked**: Directly unlocks the previously hidden `超频设置` (`OverClocking Feature`), `内存时序与电压手动调节` (`Memory Timings & Voltage Override`, Form `0x0081`), `页面策略 / 内存训练` (`Page Policy / Memory Training`), and `XE 倍频限制` (`XE Ratio Limit`) menus for intuitive timing, voltage, and multiplier tuning.
 - 🌐 **Player-Focused Chinese–English Reference & Annotation UI**: Concise professional Chinese in the left pane; the right pane pins `[Original English Name]` on the top line, with practical `[本固件]` ("This Firmware") notes on key items. Completely preserves the stock Chinese UI, boot Logo, and `HSGM` board branding with 0 missing glyphs across all characters.
-- 🛡️ **Out-of-the-Box Sweet-Spot Tuning + Win11 Microcode Safe Bypass**: Enables the master turbo switch by default, disables S3 sleep, and optimizes the C2 state to prevent voltage-droop reboots; bundled with `WIN11_MCUPDATE_TOGGLE.bat` for one-click safe Win11 24H2/25H2 microcode bypass without risking unbootable OS repairs from deleting system files.
+- 🛡️ **Out-of-the-Box Sweet-Spot Tuning + Win10/11 Microcode Safe Bypass**: Enables the master turbo switch by default, disables S3 sleep, and optimizes the C2 state to prevent voltage-droop reboots; bundled with `WIN10_11_MCUPDATE_TOGGLE.bat` for one-click safe Win10/11 microcode bypass without risking unbootable OS repairs from deleting system files.
 
 ## ⚠️ Must-Read Before Flashing
 
@@ -55,9 +55,9 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
 > [!CAUTION]
 > **⚡ v5.1 VRM & Power Delivery Safety Warning (Mandatory Read)**: `v5.1` keeps `PL1 / PL2` at **`Auto`** by default (**CPU factory fused TDP** `1.0x / 1.2x`) with **`PL1 Time Window (Tau)` defaulting to `1 s`**. **If you want higher clocks during single FPU / AVX2 stress tests, you must manually raise both the power limits (PL1 / PL2 wattage) and the duration window (`PL1 Tau`, e.g., `56 s`) in BIOS**, which significantly raises clocks, power draw, and heat. **On X99 motherboards with weak VRM cooling, no direct airflow, or aging MOSFETs, NEVER blindly extend PL1 Tau or disable SVID for prolonged stress tests — doing so risks burning out the VRM!** Air-cooled or older/budget boards should keep the default `1 s` window and `SVID = Enabled` (or manually cap PL1/PL2 lower).
 
-### Step 3: Enable Win11 Microcode Safe Bypass & Verify ReBAR
+### Step 3: Enable Win10/11 Microcode Safe Bypass & Verify ReBAR
 
-1. In Windows, double-click **`WIN11_MCUPDATE_TOGGLE.bat`** in the kit directory and press **`Y`** to enable the Microsoft-signed microcode bypass (solves Win11 24H2/25H2 automatically restoring microcode and breaking turbo unlock; **NEVER delete `mcupdate_GenuineIntel.dll` directly in `System32`**, or you risk an Automatic Repair loop).
+1. In Windows, double-click **`WIN10_11_MCUPDATE_TOGGLE.bat`** in the kit directory and press **`Y`** to enable the Microsoft-signed microcode bypass (solves Win10/11 automatically restoring microcode and breaking turbo unlock; **NEVER delete `mcupdate_GenuineIntel.dll` directly in `System32`**, or you risk an Automatic Repair loop).
 2. **Enabling ReBAR (depends on your choice in Step 1)**:
    - If you flashed **`PF7ZH_NATIVE_8M.bin` / `PF7ZH_NATIVE.ROM`** (options `[3]`/`[4]`, Native `PciBus` edition): **Do not run `ReBarState.exe`** — it takes effect directly after clearing CMOS (`PF7ZH_NATIVE_DEF*` requires manually enabling Above 4G and disabling CSM in BIOS).
    - If you flashed **`PF7ZH_8M.bin` / `PF7ZH.ROM`** (options `[1]`/`[2]`, `ReBarDxe` edition): Right-click **`ReBarState.exe`** → **Run as administrator**, enter **`32`**, and press Enter.
@@ -76,7 +76,7 @@ Deeply customized from the already-localized HSGM X99-PF7 firmware [`bak/火神�
    `fptw64.exe -f BACKUP_BIOS_PRE_PF7.BIN -bios`
 2. **Method 2 (flash back the original localized base)**: Copy [`bak/火神革命X99_PF7_ZH_16M.rom`](bak/火神革命X99_PF7_ZH_16M.rom) to the current ASCII-only directory, rename it to `PF7_ORIG.rom`, and run:
    `fptw64.exe -f PF7_ORIG.rom`
-3. **Restore stock Win11 microcode**: Run **`WIN11_MCUPDATE_TOGGLE.bat`** and press **`R`** for one-click lossless restoration of the stock Intel microcode.
+3. **Restore stock Win10/11 microcode**: Run **`WIN10_11_MCUPDATE_TOGGLE.bat`** and press **`R`** for one-click lossless restoration of the stock Intel microcode.
 
 ## 🔧 Technical Details, File Manifest & Checksums (Advanced Reference)
 
@@ -116,7 +116,7 @@ Deeply customized from the already-localized firmware `火神革命X99_PF7_ZH_16
    - `CSM 兼容支持 (CSM Support) = 禁用` (`Setup+0x004A = 0`)
    - `ACPI 睡眠状态 (ACPI Sleep State / S3) = 禁用挂起` (`Setup+0x000A = 0`, prevents S3 wake from losing MSR state)
    - **Stock-Defaults Editions (`*_DEF_*`)**: Preserve all modded features while restoring all 4 default stores to factory defaults (CSM enabled, Above 4G/ReBAR disabled, etc.).
-7. **Windows 11 24H2 / 25H2 Microsoft-Signed Microcode Safe Bypass (`WIN11_MCUPDATE_TOGGLE.bat`)**:
+7. **Windows 10/11 Microsoft-Signed Microcode Safe Bypass (`WIN10_11_MCUPDATE_TOGGLE.bat`)**:
    - Replaces `mcupdate_GenuineIntel.dll` in-place with Microsoft's native WHQL-signed `mcupdate_AuthenticAMD.dll` (dual backup and `TrustedInstaller` ACL restoration), avoiding Automatic Repair loops caused by deleting or renaming the microcode DLL directly.
 
 </details>
@@ -138,7 +138,7 @@ HSGM-X99-PF7/
 ├─ FLASH_WINDOWS_PF7_FULL.bat      # Windows fallback: auto-elevate + backup + full 16MB flash
 ├─ X_PF7.bat / X_PF7_NOBACKUP.bat  # DOS: full 16MB flash scripts
 ├─ ReBarState.exe                  # ReBAR enable utility (only needed for PF7ZH edition, not PF7ZH_NATIVE)
-├─ WIN11_MCUPDATE_TOGGLE.bat       # Windows 11 24H2/25H2 Microsoft-signed microcode bypass script
+├─ WIN10_11_MCUPDATE_TOGGLE.bat       # Windows 10/11 Microsoft-signed microcode bypass script
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                       # Chinese documentation
 └─ bak/

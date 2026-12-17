@@ -114,7 +114,7 @@
   * GitHub 玩家 `GaleFu` 实机验证通过：双路正常点亮 ✅、E5 v3 鸡血解锁 38x ✅、原生 ReBAR 版 ✅、温度正常 ✅（默认 `PL = Auto` 下满载 ~30x 属 CPU 出厂熔丝功耗墙正常行为）。
 * **黑金刚 `Kingbox-X99-Ultra-D4` 晋级 `✅ 社区已实测`**（[说明](Kingbox-X99-Ultra-D4/README.md)）：
   * B 站评论玩家 `蓝雨地` 实机验证通过（反馈黑金刚 X99 Ultra D4 使用正常无问题）。
-* **修正 `WIN11_MCUPDATE_TOGGLE.bat` 标题栏与 Banner 错写**：
+* **修正 `WIN10_11_MCUPDATE_TOGGLE.bat` 标题栏与 Banner 错写**：
   * 修正 `Huananzhi-X99-F8D-PLUS-V1.3` 脚本错写为 `X99-F8 V5.0 (G3X99916)` 的问题（更正为 `HUANANZHI X99-F8D PLUS V1.3 (X9F8P009)`），并同步排查修正仓库内另外 14 款主板（`F8D-V2.0`、`Angxun-X99-XD4`、`Jingyue-X99-TITANIUM-D4-V1.21`、`Aigo-X99L-D3`、`Angxun-X99-A3-V1.2`、`Huananzhi-X99-8M-T-V1.3`、`Huananzhi-X99-TF-V1.1`、`Huananzhi-X99-TF-V6.0`、`Jingsha-X99-V1.0`、`Koenao-X99-EV3-V2.0`、`Koenao-ZX-X99D3-V1.5`、`Koenao-ZX-X99D3-V2.0`、`Koenao-ZX-X99D3-V2.0-X99D3201`、`Yingjie-ZX-X99D3M-V2.1`）同脚本的标题栏/Banner 文本。**BIOS 镜像二进制文件未作任何改动，已刷机用户无需重刷。**
 
 ### ✨ 批量新增适配 4 款主板（仓库主板总数 50 → 54）
@@ -157,7 +157,7 @@
 * **精粤 `Jingyue-X99-TITANIUM-D4-V1.21`**（[说明](Jingyue-X99-TITANIUM-D4-V1.21/README.md) · Issue #45）：
   * 基于精粤官方 2024-05-08 大板 V1.21 包 `JGINYUE_X99M.bin`（`$FID = X99H8816`、`2023-12-06` 桌面 8 系 ME 原生 ReBAR 底包，⚠️ **严禁与 DDR3 / 其他同 FID 主板混刷**）；
   * 集成 `SnowMod v5.1`（`A134C001` v5.1 `IntelSetup 0x17A4` + `A134S3Pei` + `PpmInitialize` `sigB` 3 处补丁）、原厂原生 ReBAR（69,440 B `PciBus`）、`0x306F2` 微码清理（保留 E5 v4 `0x0406F1` `0xB00002E`）、隐藏菜单全解锁、甜点版 `TID4ZH` + 兼容 `_DEF` 与 SimSun 16px 双语菜单（`889` 字形、0 缺字）。
-* 3 款主板均同步内置包含 `FM25W128` 等颗粒定义的 `fparts.txt`、Windows/DOS 一键刷写脚本与 `WIN11_MCUPDATE_TOGGLE.bat`，并已加入 CI Release 构建工作流。
+* 3 款主板均同步内置包含 `FM25W128` 等颗粒定义的 `fparts.txt`、Windows/DOS 一键刷写脚本与 `WIN10_11_MCUPDATE_TOGGLE.bat`，并已加入 CI Release 构建工作流。
 
 > **老用户重刷建议**：以上 3 款为全新适配主板（当前状态为 `⚠️ 未实机测试`），刷前请先备份原厂固件并优先使用 `*_BIOS_ONLY.bat` 仅刷写 8 MB BIOS 区域。
 

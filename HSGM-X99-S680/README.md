@@ -13,7 +13,7 @@
 * **E5 v3 全核鸡血 + IA/CLR/SA 独立降压 + S3 休眠恢复 (`SnowMod v5.1`)**：免外挂 EFI 驱动，内置 `A134C001` v5.1 引擎（诊断变量 `Sm17CBA134D`，针对本板 `IntelSetup` 总长 `0x17CB` 适配）以及 32 位 XIP `A134S3Pei` S3 唤醒恢复驱动，直接在 BIOS 中调节核心（IA）、缓存（CLR）、非核心/系统代理（SA）负压（`5–110 mV`）与功耗墙/倍频，默认 `0 mV` 零风险起步；插 E5 v4 也可直插使用。
 * **移植原生 ReBAR 开箱即用（免工具）**：移植 `Huananzhi-X99-TF-V3.0-ReBAR-Native` 的原生 ReBAR `PciBus` 引擎（重定位 `Setup=0x72`，绑定至 `Above 4G Decoding @ Setup[0x3A]`），甜点版默认开启 `大于 4G 地址解码` 与 `Resizable BAR 支持` 并关闭 `CSM`，清 CMOS 后直接生效，**不需要再运行 `ReBarState.exe`**。
 * **隐藏菜单解锁 + NVRAM 清理 + 开箱稳定性优化**：解锁隐藏超频/内存菜单；本板 `0x0081` 内存时序与电压手动调节原厂已原生开放，无需额外插入 15 字节 `EFI_IFR_REF`；甜点版默认开启 `ACPI Sleep State = S3`；实机提取遗留的脏 NVRAM 已清理为单一有效 `StdDefaults`（`FV[0]` 重建，`FV[1]` 清空为 `0xFF`）。
-* **配套 Win11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN11_MCUPDATE_TOGGLE.bat`，完美适配 Win11 24H2 / 25H2。
+* **配套 Win10/11 防蓝屏微码开关**：附带微软签名级微码旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`，完美适配 Win10/11。
 
 ---
 
@@ -59,9 +59,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Win11 微码安全旁路与验证
+### 第三步：开启 Win10/11 微码安全旁路与验证
 
-1. 进 Windows 后右键以管理员身份运行 **`WIN11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会进开机修复蓝屏循环）。
+1. 进 Windows 后右键以管理员身份运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`**，按 **`Y`** 启用微软签名微码旁路（**切勿直接删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会进开机修复蓝屏循环）。
 2. 本版已移植原生 `PciBus` ReBAR，**无需运行 `ReBarState.exe`**。重启电脑后，在 CPU-Z / HWiNFO / GPU-Z 中即可确认全核鸡血、负压与 `Resizable BAR = Enabled`。
 
 ---
@@ -81,7 +81,7 @@ A：请依次检查：
 A：
 * **退回刷机前备份**（最推荐）：使用刷写脚本自动生成的刷前备份文件，按 `FLASH_WINDOWS_HSS680_BIOS_ONLY.bat` / `FLASH_WINDOWS_HSS680_FULL.bat` 的刷写流程写回（或使用编程器整片写回）。
 * **退回原厂 16MB 底包**：将 [`bak/x99s680.rom`](bak/x99s680.rom) 通过 `FLASH_WINDOWS_HSS680_FULL.bat` 整片刷回，或用编程器整片写入。
-* **恢复 Win11 原版微码**：运行 **`WIN11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
+* **恢复 Win10/11 原版微码**：运行 **`WIN10_11_MCUPDATE_TOGGLE.bat`** 按 **`R`** 即可一键还原。
 
 ---
 
@@ -142,7 +142,7 @@ HSGM-X99-S680/
 ├─ FLASH_WINDOWS_HSS680_BIOS_ONLY.bat   # Windows 首选：提权 + 备份 + 仅刷 8MB BIOS 区 + 回读校验
 ├─ FLASH_WINDOWS_HSS680_FULL.bat        # Windows 备用：提权 + 备份 + 16MB 整片刷写
 ├─ X_HSS680.bat / X_HSS680_NOBACKUP.bat # DOS：16MB 整片刷写脚本
-├─ WIN11_MCUPDATE_TOGGLE.bat            # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat            # Windows 10/11 微软签名微码旁路脚本
 ├─ README.md / README_EN.md             # 中英文说明文档
 └─ bak/
    └─ x99s680.rom                       # 原厂 16MB 底包（$FID = FLX99011，2022-05-07）

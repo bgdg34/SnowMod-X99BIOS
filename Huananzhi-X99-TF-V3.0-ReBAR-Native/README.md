@@ -14,7 +14,7 @@
 - **三路独立负压调节（SnowMod v5）**：支持处理器核心（IA）、环形总线（CLR）与非核心/系统代理（SA）三路独立负压降压（`5–110 mV`，`5 mV` 步进），默认 `0 mV` 零风险起步且**`偏移符号` 已默认设为 `[-]`**。
 - **移植 V6.0 原生 Resizable BAR（免工具）**：移除外挂 `ReBarDxe`，开机默认启用 `大于 4G 地址解码` 与 `显存智取支持 (ReBAR)` 并关闭 CSM；即使扣电池清 CMOS，进系统后也**无需再运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置 `SimSun 16px` 点阵字库，显示锐利清晰、全固件 0 缺字。
-- **V3.0 稳定硬件底座 + V6.0 稳定性优化**：完整保留 2021 版 Realtek 网卡驱动、NVMe 与 `NCT5532D` 温控风扇链路，同时默认关闭 `PCH DMI ASPM`、`PCIe L1 Substates` 与 `MemTest`，附带微软签名级 Win11 24H2/25H2 微码旁路脚本。
+- **V3.0 稳定硬件底座 + V6.0 稳定性优化**：完整保留 2021 版 Realtek 网卡驱动、NVMe 与 `NCT5532D` 温控风扇链路，同时默认关闭 `PCH DMI ASPM`、`PCIe L1 Substates` 与 `MemTest`，附带微软签名级 Win10/11 微码旁路脚本。
 
 ---
 
@@ -64,9 +64,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Win11 微码安全旁路
+### 第三步：开启 Win10/11 微码安全旁路
 
-1. 进入 Windows 后，运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 并按 `Y` 启用微软签名微码旁路（**切勿直接手动删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会触发开机蓝屏修复循环）。
+1. 进入 Windows 后，运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `Y` 启用微软签名微码旁路（**切勿直接手动删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会触发开机蓝屏修复循环）。
 2. 本版已内置 V6.0 原生 ReBAR，**无需再运行 `ReBarState.exe`**。重启电脑后，用 GPU-Z、HWiNFO 或 FanControl 确认 ReBAR 显示 `Enabled` 及全核频率、温度风扇正常即可。
 
 ---
@@ -92,7 +92,7 @@ A：
   ```bat
   fptw64.exe -f TFV30JX.bin
   ```
-- **还原 Windows 原版微码**：运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可一键无损恢复。
+- **还原 Windows 原版微码**：运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可一键无损恢复。
 
 ---
 
@@ -148,8 +148,8 @@ A：
    - 同步写入 `FV0 NVAR`、`9221315B`、`FE612B72`（`$SPF`）与 `ABBCE13D`/`Setup` IFR 四套默认存储，清 CMOS 后即自动加载全套甜点配置：
    - **超频与低负载稳压预设**：默认开启 `OverClocking Feature`、`Overclocking Lock = Disable`、`CPU C State = Enable`、`Package C State limit = C2 state`（防止大幅负压下轻重负载切换掉压冻屏）、`CPU C6 report = Disable`、`CSM Support = Disabled`、`Above 4G Decoding = Enabled`、`ACPI Sleep State = S3 (挂起到内存)`（甜点版；`_DEF` 保持禁用挂起）；
    - **同步 V6.0 PCIe / 内存稳定性默认项**：默认关闭 `PCH DMI ASPM` 与 `PCIe Root Port 1~8 L1 Substates`（降低独显与 NVMe 节能状态切换延迟及掉卡风险），默认设置 `MemTest = Disable` 与 `Command Timing = Auto`（加快大容量多通道内存自检启动并提升兼容性）。
-6. **配套 Win11 24H2 / 25H2 微软签名级微码旁路脚本**
-   - 附带 `WIN11_MCUPDATE_TOGGLE.bat`，采用系统同目录微软 WHQL 内核签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），彻底规避 Win11 新版系统直接删改微码 DLL 导致的开机蓝屏修复循环。
+6. **配套 Win10/11 微软签名级微码旁路脚本**
+   - 附带 `WIN10_11_MCUPDATE_TOGGLE.bat`，采用系统同目录微软 WHQL 内核签名的 `mcupdate_AuthenticAMD.dll` 原位覆盖 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），彻底规避 Win10/11 新版系统直接删改微码 DLL 导致的开机蓝屏修复循环。
 7. **实机诊断结果**
    - 已在 HUANANZHI X99-TF V3.0 与 X99-TF V1.1 实机刷入并验证通过——开机自动开启 Resizable BAR，无需运行 `ReBarState.exe`；V3.0 网卡、NVMe、NCT5532D 风扇/温度监控与`高级 → NCT5532D 监控芯片配置 → 断电恢复状态`（来电自启）全部正常；**SnowMod v5** 实机诊断 `TFV3RA134Dg = 0x000013BE`（IA/CLR/SA 三路负压、`MSR 0x610` + PCU CSR `0x0A0040E8/EC` 同步、全核睿频与 `OC_LOCK` 全部命中且无锁定标志）。
    - **2026-12-15 `$SPF` 64 位条件指针与 PCH 断电自启修复**：修正此前 `$SPF` (`FE612B72`) 同步 `Setup` (`899407D7`) 偏移时 `Form 0x2711[5]`（`构建日期和时间`）的 64 位 `ControlConditionalPtr` 被按 32 位写入（`0x00000000FFFFFFFC` → 修正为 `-4` / `0xFFFFFFFFFFFFFFFC`）的问题，并同步解锁 `Intel 平台设置 → PCH 芯片组配置 → PCH 设备 → 断电恢复后的 AC 电源状态`（`Form 0x0060 @0x0099D: 46 → 47`），使断电来电自启选项在 PCH 菜单中直接可见可调。
@@ -169,7 +169,7 @@ Huananzhi-X99-TF-V3.0-ReBAR-Native/
 ├─ TFZH_V3R_DEF_8M.bin              # 原版默认版 8MB BIOS 区（保持原厂默认，老显卡兼容）
 ├─ FLASH_WINDOWS_V3R_BIOS_ONLY.bat  # Windows 推荐：备份并仅刷写 8MB BIOS 区
 ├─ FLASH_WINDOWS_V3R_FULL.bat       # Windows 整片：备份并刷写 16MB 完整镜像
-├─ WIN11_MCUPDATE_TOGGLE.bat        # Windows 11 24H2/25H2 微软签名微码安全旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat        # Windows 10/11 微软签名微码安全旁路脚本
 ├─ fpt.exe / fptw64.exe / ...       # 官方 FPT 9.1 刷写工具链
 ├─ screenshots/                      # 实机 BIOS 界面效果图（8 张）
 ├─ README.md / README_EN.md         # 中英文说明文档

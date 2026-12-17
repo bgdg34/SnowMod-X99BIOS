@@ -14,7 +14,7 @@
 - **三路独立负压调节 + 隐藏菜单解锁**：内置 `A134C001` v5 引擎（配合 `PpmInitialize` 3 点补丁解除功耗墙锁定，与 `X99-T8 V6.0` 一致），支持核心（IA）、环形总线（CLR）与非核心/系统代理（SA）独立负压调节（`-5 ~ -110 mV`，`5 mV` 步进，默认 `0 mV` 起步），并解锁 Xeon E5 被隐藏的 `超频功能总开关`、`页面策略 / 内存训练` 与 `XE 倍频限制` 菜单。
 - **V6.0 官方原生 Resizable BAR（免工具）**：启用 V6.0 `PciBus` 原生 ReBAR 引擎（`Setup[0x42] Above 4G` / `Setup[0x43] Re-Size BAR`），甜点版（`TFZH_V60`）默认开启 `Above 4G` 与 `Re-Size BAR 显存智取`、关闭 CSM，并把 **`Storage / Video / Other PCI OpROM` 全部设为 `UEFI`**，清 CMOS 后开箱生效，**无需运行 `ReBarState.exe`**。
 - **专为玩家重构的中英对照与批注菜单**：左栏精简专业中文，右栏首行置顶 `[Original English Name]` 英文原名对照，关键项补充 `[本固件]` 实效批注；内置同源 `SimSun 16px` 点阵字库，全固件 **0 缺字**。
-- **完整保留 V6.0 原厂特性 + Win11 旁路脚本**：原厂 `DAF4BF89` SMBIOS 静态数据（`HUANANZHI / X99-TF / V6.0 / HNZ-202604172026`）与主板 DMI 标识保持不变，TPM / SmartFan / RTC 定时开机 / NVMe 信息页等 V6.0 原厂功能模块全部保留，并附带微软签名级 Win11 24H2/25H2 微码安全旁路脚本 `WIN11_MCUPDATE_TOGGLE.bat`。
+- **完整保留 V6.0 原厂特性 + Win10/11 旁路脚本**：原厂 `DAF4BF89` SMBIOS 静态数据（`HUANANZHI / X99-TF / V6.0 / HNZ-202604172026`）与主板 DMI 标识保持不变，TPM / SmartFan / RTC 定时开机 / NVMe 信息页等 V6.0 原厂功能模块全部保留，并附带微软签名级 Win10/11 微码安全旁路脚本 `WIN10_11_MCUPDATE_TOGGLE.bat`。
 
 ---
 
@@ -62,9 +62,9 @@
 > [!CAUTION]
 > **⚡ v5.1 供电与散热安全警告（必读）**：`v5.1` 默认 `PL1 / PL2` 与原厂一致为 **`Auto`**（即 **CPU 出厂熔丝 TDP** `1.0x / 1.2x`），`长期功耗时间窗口 (PL1 Tau)` **默认 `1s`**。**若单烤 FPU / AVX2 想跑出更高频率，需要在 BIOS 中同时手动修改功率（PL1 / PL2 瓦数）和拉长时间窗口（如设为 `56s`）**，满载频率与功耗会显著上升（升温极快）；**供电散热较弱、无风道直吹或 MOS 管已老化的 X99 主板，严禁盲目拉长时间窗口或关闭 SVID 通信长时间烤机，否则有烧供电风险！** 建议风冷或老旧/入门主板保持默认 `1s` 窗口与 `SVID = 启用`，或手动限低功耗。
 
-### 第三步：开启 Win11 微码安全旁路
+### 第三步：开启 Win10/11 微码安全旁路
 
-1. 进入 Windows 后，双击运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 并按 `Y` 启用微软签名微码旁路（**切勿直接手动删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win11 24H2/25H2 会触发开机修复循环）。
+1. 进入 Windows 后，双击运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `Y` 启用微软签名微码旁路（**切勿直接手动删除 `System32\mcupdate_GenuineIntel.dll`**，否则 Win10/11 会触发开机修复循环）。
 2. 本版采用 V6.0 原生 ReBAR，**无需运行 `ReBarState.exe`**。重启电脑后，用 HWiNFO / CPU-Z / GPU-Z 确认全核睿频、独立负压与 Resizable BAR 均已生效即可。
 
 ---
@@ -90,7 +90,7 @@ A：
   ```bat
   fptw64.exe -f TFV60.bin
   ```
-- **还原 Windows 原版微码**：运行 [`WIN11_MCUPDATE_TOGGLE.bat`](WIN11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可一键无损恢复。
+- **还原 Windows 原版微码**：运行 [`WIN10_11_MCUPDATE_TOGGLE.bat`](WIN10_11_MCUPDATE_TOGGLE.bat) 并按 `R` 即可一键无损恢复。
 
 ---
 
@@ -135,7 +135,7 @@ A：
 8. **解锁隐藏超频与内存菜单（`Platform` IFR）**：
    - 解除 Xeon E5 非 K 处理器下对 **`超频功能总开关`（`OverClocking Feature`）** 的 `SUPPRESS_IF` 隐藏限制（`OverclockingSupport == 0 → 0xFF`），确保至强处理器在 `Intel 平台设置` 下可直接进入核心/环形总线倍频与调压菜单；
    - 同步解除 **`页面策略 / 内存训练`（`Page Policy / Memory Training`）** 与 **`XE 倍频限制`（`XE Ratio Limit`，Form `0x0381`）** 的隐藏限制，并开放 `内存时序与电压手动调节`（Form `0x0081`）。
-9. **Windows 11 24H2 / 25H2 微软签名级微码安全旁路 (`WIN11_MCUPDATE_TOGGLE.bat`)**：
+9. **Windows 10/11 微软签名级微码安全旁路 (`WIN10_11_MCUPDATE_TOGGLE.bat`)**：
    - 原位使用微软原生 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 占位替代 `mcupdate_GenuineIntel.dll`（自动双备份并恢复 `TrustedInstaller` 权限），避免直接删/改名导致的开机修复循环。
 
 </details>
@@ -152,7 +152,7 @@ Huananzhi-X99-TF-V6.0/
 ├─ FLASH_WINDOWS_TF_V60_BIOS_ONLY.bat # Windows 首选：自动提权 + 备份 + 仅刷 8MB BIOS 区 + fc /b 回读
 ├─ FLASH_WINDOWS_TF_V60_FULL.bat      # Windows 备用：自动提权 + 备份 + 16MB 整片刷写 + fc /b 回读
 ├─ X_TF_V60.bat / X_TF_V60_NOBACKUP.bat # DOS：16MB 整片刷写脚本（可选备份）
-├─ WIN11_MCUPDATE_TOGGLE.bat          # Windows 11 24H2/25H2 微软签名微码旁路脚本
+├─ WIN10_11_MCUPDATE_TOGGLE.bat          # Windows 10/11 微软签名微码旁路脚本
 ├─ fpt.exe / fptw64.exe / fparts.txt / idrvdll32e.DLL / pmxdll32e.DLL
 ├─ README.md                          # 本说明文档
 └─ bak/
