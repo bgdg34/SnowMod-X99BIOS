@@ -37,35 +37,6 @@
 
 ---
 
-### 📢 最近更新
-
-* **2026-12-16（批量新增 3 款主板适配：Issue #42 / #55 / #57）**：新增 [华南金牌 X99-T8 V7.0](Huananzhi-X99-T8-V7.0/README.md)（Issue #42，`$FID = HN368206` · `2026-09-11` DDR3 · 非 C612 `ME 9.1.40.1000` 家族 · `NCT6796D` · **同包提供双语版 `T8V70ZH*` 与纯英文伴随版 `T8V70EN*`**）、[精粤 X99-8D4/2.5G 双路大板 V1.41](Jingyue-X99-8D4-2.5G-V1.41/README.md)（Issue #55，`$FID = J9984402` · `2024-09-19` DDR4 8 槽双路 · C612 `SPS` · `Jy8d4MpAll` 双路同步 · 基于官方“量产BIOS”重构 · 原厂 `Setup` 无 S3）与 [巨械师 X99-V9S](Juxieshi-X99-V9S/README.md)（Issue #57，`$FID = G796K010` · `2025-09-05` DDR4 · 非 C612 `ME 9.1.40.1000` 家族 · S3 保活）；三板均保留/启用原厂原生 `PciBus` ReBAR（免 `ReBarState.exe`）、集成 `A134C001 v5.1`、`PpmInitialize` 3 点补丁、`A134S3Pei`、隐藏菜单解锁、四重默认同步、`SimSun 16px` 0 缺字汉化（`T8V70EN*` 保留原厂纯英文界面与字库）与 `_DEF` 伴随版，全仓收录扩至 **11 品牌 / 69 款主板**。
-* **2026-12-15（批量新增 2 款华南双路 C612 主板适配）**：新增 [华南金牌 X99-F8D PLUS V1.2 双路](Huananzhi-X99-F8D-PLUS-V1.2/README.md)（`$FID = X9F8P003` · `2022-12-10` DDR4 · C612 `SPS 3.1.3.72` · 双 Realtek 千兆网卡 · `F8dp12MpAll`）与 [华南金牌 X99-T8D V2.4 双路](Huananzhi-X99-T8D-V2.4/README.md)（`$FID = X9T8D003` · `2022-07-12` DDR3 · C612 `SPS 3.1.3.72` · 扩容 `Platform` `.rsrc` 补回 `0x0081` · 甜点版默认启用 S3 · `T8d24MpAll`）；两板均移植 `X99-F8D V2.0` 原生 `PciBus` ReBAR（与原机同为 `Setup=0x7D`，零偏移绑定 `Above 4G`、免 `ReBarState.exe`），集成 `A134C001 v5.1` + `*MpAll` 双路同步 + `PpmInitialize` 3 点补丁 + `A134S3Pei`、清理 `0x306F2` 并保留 `FIT`/`MPDT` 与 WOL、内置 `SimSun 16px` `921` 字形 0 缺字汉化与 `_DEF` 伴随版，全仓收录扩至 **11 品牌 / 66 款主板**。
-* **2026-12-15（批量新增 4 款同源移植原生 ReBAR 单路主板适配）**：新增 [火神革命 X99-S680](HSGM-X99-S680/README.md)（`$FID = FLX99011` DDR3）、[科脑 ZX-X99D3T V1.01](Koenao-ZX-X99D3T-V1.01/README.md)（`$FID = X993T001` DDR3 · 原厂无 S3）、[科脑 ZX-X99D3 V1.2](Koenao-ZX-X99D3-V1.2/README.md)（`$FID = KLX99109` 仅 8MB BIOS 区 DDR3 · 扩容 `Platform` `.rsrc` 补回 `0x0081`）与 [华南金牌 X99-TF V1.0](Huananzhi-X99-TF-V1.0/README.md)（`$FID = G3X99016` `tfjix30.bin` · 清理 `XFMod` 并修复 2021 年残缺 `FIT`）；四板均经 `capstone` 反汇编重定位移植 `X99-TF V3R` 原生 `PciBus` ReBAR（免 `ReBarState.exe`），同步集成 `A134C001 v5.1`、`PpmInitialize` 3 点补丁、`A134S3Pei`、脏 NVRAM 清理（前 3 板）、Koenao `800×600` 对齐、隐藏菜单解锁与 `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版，全仓收录扩至 **11 品牌 / 64 款主板**。
-* **2026-12-15（批量新增 6 款原生 ReBAR 单路主板适配）**：新增 [精粤 X99M-PLUS D3 V5.1](Jingyue-X99M-PLUS-D3-V5.1/README.md)（`$FID = X9MP2014` DDR3 独立底包，无原厂 S3）、[昂迅 X99-DS4 V1.6](Angxun-X99-DS4-V1.6/README.md)（`X9DS4006`）、[昂迅 X99-DS3 V4.0](Angxun-X99-DS3-V4.0/README.md)（`X9DS3009` Clean S3 基线）、[精粤 X99M-PLUS V1.0](Jingyue-X99M-PLUS-V1.0/README.md)（`X9MPS002` C612）、[巨械师 X99-K9-D3 V1.0](Juxieshi-X99-K9-D3/README.md)（`X9XK9007` C612）与 [华南金牌 X99-4MT PLUS V1.0](Huananzhi-X99-4MT-PLUS-V1.0/README.md)（`X94TP001` C612）；全系清理 `0x306F2` 并锁定 `MPDT`/`FIT`，集成 `A134C001 v5.1`、`PpmInitialize` 3 点补丁、`A134S3Pei`（5 款含 S3 主板）、原厂原生 `PciBus` ReBAR、隐藏超频/内存菜单解锁、四重默认同步与 `SimSun 16px` 0 缺字汉化，全仓收录扩至 **11 品牌 / 60 款主板**。
-* **2026-12-15（社区实测同步：华南金牌 X99-BD3）**：[华南金牌 X99-BD3](Huananzhi-X99-BD3/README.md) 晋级 `✅ 社区已实测`（GitHub 玩家 [zhenghwen04](https://github.com/snow930/SnowMod-X99BIOS/discussions/28) 实测打卡：`2666v3` + DDR3 1600 16GB×4 + GTX 1080，Win10 专业版 UEFI，甜点默认版点亮，全核 3.5 GHz，IA/CLR/SA 调压 -70/-20/0 mV；GPU-Z Resizable BAR 未开启，GTX 1080 属显卡自身不支持）；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
-* **2026-12-15（新增主板适配：华南金牌 X99-AD4 V2.3）**：新增 [华南金牌 X99-AD4 V2.3](Huananzhi-X99-AD4-V2.3/README.md)（`$FID = X9AD4010`、`2023-11-21`、正统 C612 服务器南桥 `SPS 3.1.3.72` / DDR4 / `NCT5532D`，移除 `0x306F2` 并锁定 `MPDT` 末尾 + `A134C001` v5.1 + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点补丁 + 原厂原生 `PciBus` ReBAR + `FV_MAIN` 零挪动原地 `PAD` 封装 + `SimSun 16px` 927 字形 0 缺字汉化 + `_DEF` 伴随版），全仓收录扩至 **11 品牌 / 54 款主板**。
-* **2026-12-15（社区实测同步：精粤 X99-8D3/2.5G & 华南金牌 X99-TF V6.0；含 7 款详情行残留修正）**：[精粤 X99-8D3/2.5G](Jingyue-X99-8D3-2.5G/README.md) 与 [华南金牌 X99-TF V6.0](Huananzhi-X99-TF-V6.0/README.md) 晋级 `✅ 社区已实测`；并修正 7 款已实测主板详情下载行残留的 `⚠️ 暂未实机测试` 文案（不涉及 BIOS 镜像改动）。
-* **2026-12-15（社区实测同步：黑金刚 X99 Ultra D3、巨械师 F-X9D-D4）**：[黑金刚 X99Ultra-D3](Kingbox-X99-Ultra-D3/README.md) 与 [巨械师 MACHINIST F-X9D-D4](Juxieshi-F-X9D-D4/README.md) 晋级 `✅ 社区已实测`；本次仅更新验证状态，不涉及 BIOS 镜像改动，已刷机用户无需重刷。
-* **2026-12-15（`TFZH_V3R` `$SPF` 偏移修复 & 关闭 `X99-TF V1.1` 子项目）**：修正 [华南金牌 X99-TF V3.0 (V3R)](Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md)（`TFZH_V3R` / `TFZH_V3R_DEF`）中 `$SPF` (`FE612B72`) 遗漏同步 `Setup` (`899407D7`) IFR 主菜单 `+5` 字节偏移的问题，恢复 `高级 → NCT5532D 监控芯片配置 → 断电恢复状态`（来电自启）等全部 313 个受影响表单控件（324/324 全部对齐）；同时因实测确认 `X99-TF V1.1` 直接使用 `TFZH_V3R` 完全正常，关闭并合并 `Huananzhi-X99-TF-V1.1` 子项目至 `V3R`（全仓收录调整为 **11 品牌 / 53 款主板**）。
-* **2026-12-14（劲鲨 `X99-D8I+ / X99-D8I` `v5.3` 修复卡 POST `79` 晋级实测 & 全仓 3 板 `MPDT` 修复）**：[劲鲨 X99-D8I+ / X99-D8I](Jingsha-X99-D8I-PLUS/README.md)（`$FID = X99-D007`）基于原厂底包重构为 **`FV[2]` 零挪动原地 `PAD (0xF0)` 封装**、修正 `MPDT` 尾标留回微码 FFS 末尾 `0xeaa260` 并补齐 `AMITSE` `DataDirectory[2].Size`，彻底解决旧版卡 POST `79` 问题，完整原生 `PciBus` ReBAR + `A134C001 v5.1` 实机点亮正常并晋级 `✅ 社区已实测`；同步修复全仓其余 3 款存在同款 `MPDT` 偏离隐患的未测主板（[昂迅 X99-P8D3](Angxun-X99-P8D3/README.md)、[华南 X99-F8 V5.0](Huananzhi-X99-F8-V5.0/README.md)、[科脑 X99-EV3 V1.23](Koenao-X99-EV3-V1.23/README.md)），全仓 54 板 `MPDT` 异常归零。
-* **2026-12-14（社区实测同步 & 微码开关脚本标题修正）**：[华南金牌 X99-F8D PLUS V1.3 双路](Huananzhi-X99-F8D-PLUS-V1.3/README.md)（[Issue #34](https://github.com/snow930/SnowMod-X99BIOS/issues/34#issuecomment-7691423453) 玩家 GaleFu 实测反馈双路点亮、鸡血解锁 38x、原生 ReBAR 与温度均正常，默认 `PL Auto` 下满载 ~30x 属出厂熔丝功耗墙正常行为）与 [黑金刚 X99 Ultra D4](Kingbox-X99-Ultra-D4/README.md)（B 站评论玩家「蓝雨地」反馈实机正常无问题）晋级 `✅ 社区已实测`；同步修正 `F8D PLUS V1.3` 及仓库内另外 14 款主板 `WIN11_MCUPDATE_TOGGLE.bat` 标题栏与 Banner 错写问题（不涉及 BIOS 镜像改动，已刷机用户无需重刷）。
-* **2026-12-14（批量新增 4 款主板适配）**：新增 [华南金牌 X99-TF V1.1](Huananzhi-X99-TF-V1.1/README.md)（`$FID = GHX99014`、`2020-05-25` 早期 ME `9.1.37.1002`、同源移植原生 ReBAR + S3 保活）、[华南金牌 X99-8M-T V1.3](Huananzhi-X99-8M-T-V1.3/README.md)（`$FID = X98MT005`、`2022-12-01` DDR3、`NCT5532D + ALC897`、同源移植原生 ReBAR + 补回 `Form 0x0081` 时序菜单）、[科脑 ZX-X99D3 V1.5](Koenao-ZX-X99D3-V1.5/README.md)（`$FID = KLX99117`、8MB 纯 BIOS 区、原厂原生 ReBAR、清理 1,606 条脏 NVAR、`800×600` 对齐 + 补回 `0x0081`）与 [爱国者 X99L D3 V1.0](Aigo-X99L-D3/README.md)（`$FID = AGX99111`、DDR3、清理 494 条脏 NVAR、同源移植原生 ReBAR + 补回 `0x0081`）；四板均集成 `SnowMod v5.1`（`A134C001` v5-C + `A134S3Pei` + `PpmInitialize` 3 点补丁）、`0x306F2` 微码精简与 `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版，全仓收录扩至 **11 品牌 / 54 款主板**。
-* **2026-12-14（新增主板适配：鹰捷 ZX-X99D3M V2.1 / Issue #24）**：新增 [鹰捷 ZX-X99D3M V2.1](Yingjie-ZX-X99D3M-V2.1/README.md)（`$FID = 9D3MR202`、`2026-01-29`、8 系芯片组 ME `9.1.37.1002` / DDR3 四通道，清理 186 条脏 NVAR 并移除 `0x306F2` + 维护 `FIT`/`MPDT` + `A134C001` v5-C + `A134S3Pei` + `PpmInitialize` 3 点补丁 + 原厂原生 ReBAR + 补回 `Form 0x0081` 时序菜单与 `$SPF` 同步 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版），全仓收录扩至 **11 品牌 / 50 款主板**。
-* **2026-12-14（新增主板适配：火神革命 X99-YF3）**：新增 [火神革命 X99-YF3](HSGM-X99-YF3/README.md)（`$FID = G3X99911`、`2021-06-28`，`A134C001` v5.1 + `A134S3Pei` S3 唤醒恢复 + `PpmInitialize` 3 点解耦 + 移植同源原生 ReBAR + 补回 `Form 0x0081` 时序菜单与 `$SPF` 同步 + `SimSun 16px` 0 缺字汉化 + `_DEF` 伴随版），全仓收录主板扩至 **49 款**。
-* **2026-12-14（新增 3 款主板适配：Issue #34 / #40 / #45）**：新增 [华南金牌 X99-F8D PLUS V1.3 双路](Huananzhi-X99-F8D-PLUS-V1.3/README.md)（`X9F8P009`，`A134C001` v5.1 + `F8dpMpAll` 双路同步 + 原生 ReBAR + S3 保活）、[昂迅 X99-XD4 V2.0](Angxun-X99-XD4/README.md)（`X9XD4001`，`A134C001` v5.1 + 原生 ReBAR）与 [精粤 X99 TITANIUM D4 大板 V1.21](Jingyue-X99-TITANIUM-D4-V1.21/README.md)（`X99H8816`，`2023-12-06` 原生 ReBAR 底包，`A134C001` v5.1），三板均已完成 `0x306F2` 微码精简、`PpmInitialize` 3 点解耦、`SimSun 16px` 0 缺字汉化与 `_DEF` 伴随版构建，全仓收录主板扩至 **48 款**。
-* **2026-12-13（社区实测同步 & `fparts.txt` 补全 `FM25W128`）**：根据 B 站视频 [BV1mQCqz5ExC](https://www.bilibili.com/video/BV1mQCqz5ExC) 评论区社区实测反馈，新增 7 款主板晋级 `✅ 社区已实测`：[精粤 X99M GAMING D3/ARGB](Jingyue-X99M-GAMING-D3-ARGB/README.md)（肆肆幺零）、[精粤 X99M-PLUS D3 V3.1 / V4.0](Jingyue-X99M-PLUS-D3-V4.0/README.md)（Destroy毁海 / 本心依旧在）、[华南金牌 X99-T8 GAMING V6.0](Huananzhi-X99-T8-V6.0/README.md)（z栎樗z）、[科脑 X99-D3M4](Koenao-X99-D3M4/README.md)（米咻丶 / 新时代的废弃物 / 起笔就很愁）、[科脑 ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README.md)（大西瓜没你甜）、[科脑 X99D4M4](Koenao-X99D4M4/README.md)（激棍浩克）与 [科脑 X99-EV3](Koenao-X99-EV3/README.md)（梅麗阿泰斯）；另记录 [昂迅 X99-XD3](Angxun-X99-XD3/README.md)（魔力小鱼人 / 我的一切呢 / 柳橙飞）、[精粤 X99-TI D3 PLUS](Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS/README.md)（评论不存在ljbz）与 [华南金牌 X99-AD3](Huananzhi-X99-AD3/README.md)（修理锅的钢）等主板复测打卡；同时向仓库内此前缺失 `FM25W128` 等 16MB SPI 芯片定义的 13 个主板目录 `fparts.txt` 统一补全 `FM25W128`（`0xA12818`）等芯片条目，修复 Windows 刷写时可能出现的 FPT Error 103。
-* **2026-12-12（全仓 45 款主板统一升级 `v5.1`）**：全仓 **45 款主板**（含此前 7 款已验证经典主板，移除冗余 `*_V5` 分支，全系统一为单一 `v5.1`）及 `_DEF` 镜像统一升级至 **`SnowMod v5.1`**（日期 `12/12/2026`）——`PL1 / PL2` 改为与原厂一致的 **`Auto`**（按 `MSR 0x614` CPU 出厂熔丝 TDP 1.0x / 1.2x 自动运行，手动指定时上限 `300W / 350W`；双路同步 Socket 1 PCU CSR `Tau` 镜像）；修复 `PL1 Tau` 时间窗口（`1–56s`）与 `SVID` 通信直控；在 `FV[2]` 注入 32 位 XIP `A134S3Pei` 实现 S3 睡眠唤醒全状态恢复（并在支持 S3 选项的甜点版默认开启 S3）；同步补充供电散热安全警告。
-* **2026-12-11（全仓收敛与修复）**：全部 **38 款 `v5` 主镜像**、`_DEF` 及 **7 个可选 `*_V5` 镜像**升级至修复 `MSR 0x620` 动态北桥字节序的 `A134C001` v5-C，统一 `PpmInitialize` 3 点补丁与 PE 校验和，并完成全系 **45 款主板**活跃 NVRAM 同步（`v5` 用户建议按需重刷 8MB BIOS 区；7 款已验证 Classic 主镜像运行稳定无需重刷）。
-* **2026-12-11（新增主板与工具）**：新增 [华南金牌 X99-F8D V2.0 双路](Huananzhi-X99-F8D-V2.0/README.md) 与 [科脑 ZX-99EV3 V2.0](Koenao-X99-EV3-V2.0/README.md)；新增 Windows 免 UEFI Shell 诊断脚本 [`tools/SNOWMOD_DIAG.bat`](tools/SNOWMOD_DIAG.bat)，并在下方补充 E5 熔丝功耗墙与动态北桥深度对比。
-* **2026-12-10**：新增 [科脑 ZX-X99D3 V2.0（`X99D3201`）](Koenao-ZX-X99D3-V2.0-X99D3201/README.md)、[科脑 ZX-X99D3 V2.0](Koenao-ZX-X99D3-V2.0/README.md) 与 [昂迅 X99-A3 V1.2](Angxun-X99-A3-V1.2/README.md)。
-* **2026-12-09**：新增 [科脑 X99-EV3 V1.23](Koenao-X99-EV3-V1.23/README.md)；标记 [华南金牌 X99-AD3 V3.0](Huananzhi-X99-AD3-V3.0/README.md) 为 `✅ 社区已实测`。
-* **2026-12-07 ～ 12-08**：全系新增 `_DEF` 原版默认伴随版（开启 CSM 兼容无 GOP 老显卡）；批量新增 13 款主板，并将 `X99-TF V3R` 等升级至 `SnowMod v5`。
-
-> 👉 [查看完整更新记录（CHANGELOG.md）](CHANGELOG.md) ｜ [官网更新公告 ↗](https://snow930.github.io/changelog/) ｜ [全仓收敛审计基线](docs/CONVERGENCE_MATRIX.md)
-
----
-
 ### 🚀 完整上手流程（4 步走）
 
 1. **[Step 1｜刷写 BIOS 与清 CMOS](#step-1-flash)**：在下表核对主板型号与批次（**华南 TF V1/V2/V3 严禁与 V6.0 互刷**），下载 `*-flash-kit.zip`，管理员运行 **`*_BIOS_ONLY.bat`**（现代卡选 `[1]` 甜点版，老卡/无 GOP/MBR 系统选 `[2]` `_DEF` 版），刷完断电清 CMOS 或载入优化默认。
@@ -79,6 +50,37 @@
 > - **提交原厂 BIOS 求适配**：[发起求适配贴 ↗](https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E9%80%82%E9%85%8D%E9%9C%80%E6%B1%82-board-requests&title=%5B%E6%B1%82%E9%80%82%E9%85%8D%5D+%E4%B8%BB%E6%9D%BF%E5%93%81%E7%89%8C%E4%B8%8E%E5%9E%8B%E5%8F%B7+%28%24FID%29&body=%23%23+%E4%B8%BB%E6%9D%BF%E4%BF%A1%E6%81%AF%0A-+%E5%93%81%E7%89%8C%E4%B8%8E%E5%9E%8B%E5%8F%B7%EF%BC%9A%0A-+FID%EF%BC%88%E5%A6%82%E5%B7%B2%E6%9C%89%EF%BC%89%EF%BC%9A%0A-+PCB+%E5%9E%8B%E5%8F%B7%E4%B8%8E%E7%89%88%E6%9C%AC%EF%BC%9A%E8%AF%B7%E6%8F%90%E4%BE%9B+PCB+%E4%B8%9D%E5%8D%B0%E5%8F%8A%E6%B8%85%E6%99%B0%E7%85%A7%E7%89%87%0A-+CPU+%2F+%E5%86%85%E5%AD%98+%2F+%E6%98%BE%E5%8D%A1%E9%85%8D%E7%BD%AE%EF%BC%9A%0A%0A%23%23+%E5%8E%9F%E5%8E%82+BIOS%0A-+%E5%8E%9F%E5%8E%82+BIOS+%E7%89%88%E6%9C%AC%E4%B8%8E%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80%EF%BC%9A%0A-+%E5%8E%9F%E5%8E%82+BIOS+%E6%96%87%E4%BB%B6%EF%BC%9A%E8%AF%B7%E6%89%93%E5%8C%85%E4%B8%BA+.zip+%E5%90%8E%E4%B8%8A%E4%BC%A0%0A-+%E5%BD%93%E5%89%8D+BIOS+%E5%AD%98%E5%9C%A8%E7%9A%84%E9%97%AE%E9%A2%98%EF%BC%9A%0A%0A%23%23+%E5%A4%87%E4%BB%BD%E4%B8%8E%E9%80%82%E9%85%8D%E9%9C%80%E6%B1%82%0A-+%E6%98%AF%E5%90%A6%E5%B7%B2%E4%BD%BF%E7%94%A8%E7%BC%96%E7%A8%8B%E5%99%A8%E5%AE%8C%E6%95%B4%E5%A4%87%E4%BB%BD%EF%BC%9A%0A-+%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%EF%BC%9A%E8%AF%B7%E6%89%93%E5%8C%85%E4%B8%BA+.zip+%E5%90%8E%E4%B8%8A%E4%BC%A0%EF%BC%8C%E5%88%B7%E5%86%99%E5%89%8D%E5%8A%A1%E5%BF%85%E4%BF%9D%E7%95%99%E5%8E%9F%E5%8E%82%E5%A4%87%E4%BB%BD%0A-+%E5%B8%8C%E6%9C%9B%E9%80%82%E9%85%8D%E7%9A%84%E5%8A%9F%E8%83%BD%EF%BC%9A%0A-+%E5%85%B6%E4%BB%96%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%97%A5%E5%BF%97%EF%BC%9A) ｜ **Bug / 异常反馈**：[提交 GitHub Issue ↗](https://github.com/snow930/SnowMod-X99BIOS/issues/new)
 > - **图形化固件检索 & 教程站**：[固件库](https://snow930.github.io/boards/) · [防变砖图文教程](https://snow930.github.io/guides/) · [更新公告](https://snow930.github.io/changelog/)
 > - **QQ 交流群**：<code>1137521727</code>（Snow X99 玩家交流 · 刷机互助 · 问题反馈）
+
+---
+
+### 📢 最近更新
+
+> 以下每条为固定长度摘要（正文 ≤ 80 字），完整更新见 [CHANGELOG.md](CHANGELOG.md)。
+
+* **2026-12-16**：新增华南 X99-T8 V7.0、精粤 X99-8D4/2.5G V1.41、巨械师 X99-V9S，全仓 69 款。
+* **2026-12-15**：新增华南 X99-F8D PLUS V1.2 双路、华南 X99-T8D V2.4 双路，全仓 66 款。
+* **2026-12-15**：新增火神革命 X99-S680、科脑 ZX-X99D3T V1.01、ZX-X99D3 V1.2、华南 X99-TF V1.0，全仓 64 款。
+* **2026-12-15**：新增 6 款原生 ReBAR 单路主板（精粤 X99M-PLUS D3 V5.1 等），全仓 60 款。
+* **2026-12-15**：华南金牌 X99-BD3 晋级社区已实测；仅更新验证状态。
+* **2026-12-15**：新增华南金牌 X99-AD4 V2.3，全仓 54 款。
+* **2026-12-15**：精粤 X99-8D3/2.5G、华南金牌 X99-TF V6.0 晋级社区已实测，并修正 7 款详情行。
+* **2026-12-15**：黑金刚 X99 Ultra D3、巨械师 F-X9D-D4 晋级社区已实测。
+* **2026-12-15**：修复 TFZH_V3R `$SPF` 偏移；关闭 X99-TF V1.1 子项目，全仓 53 款。
+* **2026-12-14**：劲鲨 X99-D8I+ / X99-D8I v5.3 修复 POST 79 并晋级实测；全仓 3 板 MPDT 修复。
+* **2026-12-14**：华南 X99-F8D PLUS V1.3 双路、黑金刚 X99 Ultra D4 晋级社区已实测；修正微码开关脚本标题。
+* **2026-12-14**：新增华南 X99-TF V1.1、X99-8M-T V1.3、科脑 ZX-X99D3 V1.5、爱国者 X99L D3 V1.0，全仓 54 款。
+* **2026-12-14**：新增鹰捷 ZX-X99D3M V2.1（Issue #24），全仓 50 款。
+* **2026-12-14**：新增火神革命 X99-YF3，全仓 49 款。
+* **2026-12-14**：新增 3 款：华南 X99-F8D PLUS V1.3 双路、昂迅 X99-XD4 V2.0、精粤 X99 TITANIUM D4 V1.21，全仓 48 款。
+* **2026-12-13**：7 款主板晋级社区已实测；13 个 fparts.txt 补全 FM25W128。
+* **2026-12-12**：全仓 45 款主板统一升级 SnowMod v5.1。
+* **2026-12-11**：全仓收敛与修复：A134C001 v5-C、PpmInitialize 3 点补丁、全系 NVRAM 同步。
+* **2026-12-11**：新增华南 X99-F8D V2.0 双路、科脑 ZX-99EV3 V2.0 及 SNOWMOD_DIAG.bat。
+* **2026-12-10**：新增科脑 ZX-X99D3 V2.0（X99D3201 版）、ZX-X99D3 V2.0、昂迅 X99-A3 V1.2。
+* **2026-12-09**：新增科脑 X99-EV3 V1.23；华南 X99-AD3 V3.0 晋级社区已实测。
+* **2026-12-07 ～ 12-08**：全系新增 _DEF 原版默认版，批量新增 13 款主板，升级 SnowMod v5。
+
+> 👉 [查看完整更新记录（CHANGELOG.md）](CHANGELOG.md) ｜ [官网更新公告 ↗](https://snow930.github.io/changelog/) ｜ [全仓收敛审计基线](docs/CONVERGENCE_MATRIX.md)
 
 ---
 
